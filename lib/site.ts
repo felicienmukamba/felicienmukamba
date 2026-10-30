@@ -98,12 +98,12 @@ export const projects: ProjectMeta[] = [
     led: true,
     org: "Aumsoft Technology",
     screenshots: [
-      { src: "/images/projects/maago.jpg", kind: "landing", url: "maago.aumsoft.net" },
-      { src: "/images/projects/maago-dashboard.jpg", kind: "dashboard", url: "maago.aumsoft.net/products" },
+      { src: "/images/projects/maago.jpg", kind: "landing", url: "maago.shop" },
+      { src: "/images/projects/maago-dashboard.jpg", kind: "dashboard", url: "maago.shop/products" },
       { src: "/images/projects/maago-pos.jpg", kind: "pos", url: "Maago POS — Windows" },
     ],
     cover: "saas",
-    links: { live: "https://maago.aumsoft.net/marketplace-bientot" },
+    links: { live: "https://maago.shop/marketplace-bientot" },
     stats: [
       { value: "3", key: "currencies" },
       { value: "3", key: "wallets" },
