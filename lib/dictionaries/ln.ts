@@ -316,6 +316,22 @@ export const ln: Dictionary = {
     },
     liveBadge: "En ligne",
     visitLabel: "Fungola plateforme",
+    galleryLabel: "Bililingi ya plateforme",
+    shotLabels: {
+      shop: "Ba boutiques",
+      catalog: "Catalogue",
+      featured: "Biloko",
+      dashboard: "Tableau de bord",
+      students: "Bayekoli",
+      sync: "Sync hors-ligne",
+      grants: "Conventions",
+      budget: "Budget",
+      production: "Production",
+      royalties: "Redevances",
+      laptops: "Laptops & PC",
+      accessories: "Écrans",
+      smartphones: "Smartphones",
+    } as Record<string, string>,
     items: {
       business: {
         name: "SOSIDE Business",

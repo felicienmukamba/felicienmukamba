@@ -166,16 +166,25 @@ export const projects: ProjectMeta[] = [
 
 export type EcosystemId = "business" | "school" | "ong" | "mine" | "store"
 
+export type EcosystemShot = {
+  src: string
+  url: string
+  key: string
+  fit?: "top" | "center" | "contain"
+}
+
 export type EcosystemPlatformMeta = {
   id: EcosystemId
   domain: string
   url: string
+  screenshots: EcosystemShot[]
 }
 
 export const sosideHub = {
   name: "SOSIDE",
   domain: "www.soside.org",
   url: "https://www.soside.org/",
+  image: "/images/ecosystem/soside-hub.png",
   divisions: ["Technologies", "Consulting", "Ventures", "Projects", "SDG · Impact", "Academy"],
 } as const
 
@@ -184,26 +193,51 @@ export const ecosystemPlatforms: EcosystemPlatformMeta[] = [
     id: "business",
     domain: "business.soside.org",
     url: "https://business.soside.org/",
+    screenshots: [
+      { src: "/images/ecosystem/business-3.jpg", url: "business.soside.org", key: "shop", fit: "center" },
+      { src: "/images/ecosystem/business-1.jpg", url: "business.soside.org/products", key: "catalog", fit: "contain" },
+      { src: "/images/ecosystem/business-2.jpg", url: "business.soside.org/products", key: "featured", fit: "center" },
+    ],
   },
   {
     id: "school",
     domain: "school.soside.org",
     url: "https://school.soside.org/",
+    screenshots: [
+      { src: "/images/ecosystem/school-dashboard.png", url: "school.soside.org", key: "dashboard", fit: "top" },
+      { src: "/images/ecosystem/school-students.png", url: "school.soside.org/eleves", key: "students", fit: "top" },
+      { src: "/images/ecosystem/school-sync.png", url: "school.soside.org/sync", key: "sync", fit: "top" },
+    ],
   },
   {
     id: "ong",
     domain: "ong.soside.org",
     url: "https://ong.soside.org/",
+    screenshots: [
+      { src: "/images/ecosystem/ong-dashboard.webp", url: "ong.soside.org", key: "dashboard", fit: "top" },
+      { src: "/images/ecosystem/ong-conventions.webp", url: "ong.soside.org/conventions", key: "grants", fit: "top" },
+      { src: "/images/ecosystem/ong-budget.webp", url: "ong.soside.org/budget", key: "budget", fit: "top" },
+    ],
   },
   {
     id: "mine",
     domain: "mine.soside.org",
     url: "https://mine.soside.org/",
+    screenshots: [
+      { src: "/images/ecosystem/mine-dashboard.webp", url: "mine.soside.org", key: "dashboard", fit: "top" },
+      { src: "/images/ecosystem/mine-production.webp", url: "mine.soside.org/production", key: "production", fit: "top" },
+      { src: "/images/ecosystem/mine-royalties.webp", url: "mine.soside.org/redevances", key: "royalties", fit: "top" },
+    ],
   },
   {
     id: "store",
     domain: "store.soside.org",
     url: "https://store.soside.org/",
+    screenshots: [
+      { src: "/images/ecosystem/store-laptop.webp", url: "store.soside.org/laptops", key: "laptops", fit: "center" },
+      { src: "/images/ecosystem/store-accessory.webp", url: "store.soside.org/accessoires", key: "accessories", fit: "center" },
+      { src: "/images/ecosystem/store-phone.webp", url: "store.soside.org/smartphones", key: "smartphones", fit: "contain" },
+    ],
   },
 ]
 

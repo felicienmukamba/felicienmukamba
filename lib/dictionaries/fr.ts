@@ -323,6 +323,22 @@ export const fr: Dictionary = {
     },
     liveBadge: "En ligne",
     visitLabel: "Ouvrir la plateforme",
+    galleryLabel: "Aperçus de la plateforme",
+    shotLabels: {
+      shop: "Boutiques",
+      catalog: "Catalogue",
+      featured: "Produits",
+      dashboard: "Tableau de bord",
+      students: "Élèves",
+      sync: "Sync hors-ligne",
+      grants: "Conventions",
+      budget: "Budget",
+      production: "Production",
+      royalties: "Redevances",
+      laptops: "Laptops & PC",
+      accessories: "Écrans & matos",
+      smartphones: "Smartphones",
+    } as Record<string, string>,
     items: {
       business: {
         name: "SOSIDE Business",

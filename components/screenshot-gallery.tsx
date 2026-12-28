@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { easeOutExpo } from "@/components/motion"
 import { cn } from "@/lib/utils"
 
-export type GalleryShot = { src: string; url: string; label: string }
+export type GalleryShot = { src: string; url: string; label: string; fit?: "top" | "center" | "contain" }
 
 /** Real product screenshots in a browser frame, with a thumbnail switcher when there is more than one. */
 export function ScreenshotGallery({ shots, alt, groupLabel }: { shots: GalleryShot[]; alt: string; groupLabel: string }) {
@@ -42,7 +42,13 @@ export function ScreenshotGallery({ shots, alt, groupLabel }: { shots: GallerySh
                 alt={`${alt} — ${shot.label}`}
                 fill
                 sizes="(min-width: 1024px) 38rem, 100vw"
-                className="object-cover object-left-top"
+                className={cn(
+                  shot.fit === "contain"
+                    ? "object-contain p-2"
+                    : shot.fit === "center"
+                      ? "object-cover object-center"
+                      : "object-cover object-left-top",
+                )}
               />
             </motion.div>
           </AnimatePresence>
@@ -65,7 +71,13 @@ export function ScreenshotGallery({ shots, alt, groupLabel }: { shots: GallerySh
               )}
             >
               <span className="relative size-7 overflow-hidden rounded-full border border-line">
-                <Image src={s.src} alt="" fill sizes="28px" className="object-cover object-left-top" />
+                <Image
+                  src={s.src}
+                  alt=""
+                  fill
+                  sizes="28px"
+                  className={s.fit === "center" || s.fit === "contain" ? "object-cover object-center" : "object-cover object-left-top"}
+                />
               </span>
               {s.label}
             </button>

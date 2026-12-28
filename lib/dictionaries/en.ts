@@ -320,6 +320,22 @@ export const en = {
     },
     liveBadge: "Live",
     visitLabel: "Open platform",
+    galleryLabel: "Platform previews",
+    shotLabels: {
+      shop: "Local shops",
+      catalog: "Catalog",
+      featured: "Products",
+      dashboard: "Dashboard",
+      students: "Students",
+      sync: "Offline sync",
+      grants: "Donor grants",
+      budget: "Budget",
+      production: "Production",
+      royalties: "Royalties",
+      laptops: "Laptops & PCs",
+      accessories: "Displays & gear",
+      smartphones: "Smartphones",
+    } as Record<string, string>,
     items: {
       business: {
         name: "SOSIDE Business",
