@@ -16,7 +16,7 @@ export function Faq({ t }: { t: Dictionary }) {
     <Section id="faq" labelledBy="faq-title" className="pb-0 md:pb-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <SectionHeading id="faq-title" index="09" kicker={faq.kicker} title={faq.title} accent={faq.titleAccent} intro={faq.intro} />
+        <SectionHeading id="faq-title" index="10" kicker={faq.kicker} title={faq.title} accent={faq.titleAccent} intro={faq.intro} />
         <Reveal>
           <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
             {faq.items.map((item, i) => (

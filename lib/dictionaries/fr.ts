@@ -38,6 +38,7 @@ export const fr: Dictionary = {
     about: "À propos",
     ai: "IA",
     services: "Services",
+    ecosystem: "Écosystème",
     experience: "Parcours",
     projects: "Projets",
     skills: "Compétences",
@@ -233,10 +234,10 @@ export const fr: Dictionary = {
         description:
           "Des briques logicielles pré-conçues et éprouvées sur le terrain congolais pour répondre immédiatement aux exigences spécifiques de votre secteur d'activité.",
         deliverables: [
-          "PME & Commerces : gestion des stocks avec seuils d'alerte, facturation sans ressaisie",
-          "ONG & Bailleurs : suivi terrain par formulaires mobiles et rapports bailleurs automatisés",
-          "Écoles (GEVAPOM) : frais scolaires, bulletins numériques et suivi des présences",
-          "Cliniques & Santé (HMS) : dossier patient informatisé, rendez-vous et pharmacie",
+          "PME & Commerces (SOSIDE Business) : boutiques en ligne, panier unique et facturation",
+          "ONG & Bailleurs (SOSIDE ONG) : conventions, budgets et états SYCEBNL / US GAAP",
+          "Écoles (SOSIDE School · GEVAPOM) : frais en USD/CDF, bulletins officiels PDF et paie",
+          "Mines & Santé (SOSIDE Mine · HMS) : production & redevances SAEMAPE ou dossier patient",
         ],
         tags: ["PME & Boutiques", "ONG Humanitaires", "Écoles & Universités", "Santé & Cliniques"],
         cta: "Découvrir la solution adaptée",
@@ -303,6 +304,66 @@ export const fr: Dictionary = {
       waButton: "Discuter sur WhatsApp",
       emailButton: "Décrire mon projet",
       waMessage: "Bonjour Félicien, je souhaite échanger au sujet de vos services et obtenir une proposition personnalisée.",
+    },
+  },
+
+  ecosystem: {
+    kicker: "Écosystème SOSIDE",
+    title: "Des plateformes actives,",
+    titleAccent: "déployées sur le terrain.",
+    intro:
+      "Au-delà du conseil sur mesure, je conçois et opère l'écosystème SOSIDE — une suite de plateformes numériques et de services dédiés aux entreprises, écoles, ONG, sites miniers et commerces en RDC.",
+    hub: {
+      badge: "Écosystème principal · En ligne",
+      title: "SOSIDE — Solution side with AI",
+      description:
+        "Un écosystème international de solutions réunissant technologie, intelligence artificielle, conseil, gestion de projets, impact durable (ODD/ESG), formation et incubation autour d'un seul objectif : des résultats mesurables.",
+      divisionsLabel: "6 divisions stratégiques",
+      cta: "Explorer www.soside.org",
+    },
+    liveBadge: "En ligne",
+    visitLabel: "Ouvrir la plateforme",
+    items: {
+      business: {
+        name: "SOSIDE Business",
+        subtitle: "Boutiques locales & panier unique",
+        badge: "Commerce · Marketplace",
+        description:
+          "Les boutiques près de chez vous réunies dans un seul panier. Les clients commandent sans compte et paient à la réception, par ville.",
+        tags: ["Panier unique", "Paiement à la réception", "Sans compte requis", "Commerce local"],
+      },
+      school: {
+        name: "SOSIDE School",
+        subtitle: "Gestion scolaire hors-ligne (RDC)",
+        badge: "Éducation · Offline-First",
+        description:
+          "Toute votre école dans une seule application, même sans Internet : inscriptions en 6 étapes, import Excel, notes, repêchage, bulletins officiels en PDF, frais en USD et CDF, horaires, présences et paie.",
+        tags: ["Hors-ligne", "Bulletins PDF", "Frais USD & CDF", "Accès par rôle"],
+      },
+      ong: {
+        name: "SOSIDE ONG",
+        subtitle: "Comptabilité ONG & conventions bailleurs",
+        badge: "ONG · SYCEBNL & US GAAP",
+        description:
+          "Toute la comptabilité des ONG et associations du terrain au siège : conventions des bailleurs, suivi budgétaire ligne par ligne, caisse multi-devises, cotisations et états financiers SYCEBNL / US GAAP prêts pour l'audit.",
+        tags: ["SYCEBNL · US GAAP", "Conventions & budgets", "Hors-ligne", "Windows & Android"],
+      },
+      mine: {
+        name: "SOSIDE Mine",
+        subtitle: "Exploitation minière & redevances",
+        badge: "Mines · SAEMAPE",
+        description:
+          "Pour les coopératives et sociétés minières sur un ou plusieurs sites : production journalière (lots, puits, teneurs), caisse en espèces et Mobile Money, redevances Mines & SAEMAPE, partenariats et rapports officiels.",
+        tags: ["Production journalière", "Mines & SAEMAPE", "Mobile Money", "Terrain hors-ligne"],
+      },
+      store: {
+        name: "SOSIDE Store",
+        subtitle: "Laptops, smartphones & gadgets",
+        badge: "E-commerce · Goma · Bukavu · Uvira",
+        description:
+          "Laptops pro, smartphones (iPhone, Google Pixel, Samsung) et accessoires authentiques, testés et garantis aux meilleurs prix. Livraison rapide en 24–48 h à Goma, Bukavu et Uvira avec paiement à la livraison.",
+        tags: ["Laptops & PC", "Smartphones", "Livraison 24–48 h", "Paiement à la livraison"],
+      },
     },
   },
 
@@ -695,6 +756,7 @@ export const fr: Dictionary = {
   footer: {
     designed: "Conçu et développé par",
     built: "Construit avec Next.js, TypeScript, Tailwind CSS, Framer Motion & Three.js",
+    ecosystemLabel: "Écosystème SOSIDE",
     backToTop: "Retour en haut",
   },
 

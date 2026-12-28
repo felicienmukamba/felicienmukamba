@@ -164,12 +164,56 @@ export const projects: ProjectMeta[] = [
   },
 ]
 
+export type EcosystemId = "business" | "school" | "ong" | "mine" | "store"
+
+export type EcosystemPlatformMeta = {
+  id: EcosystemId
+  domain: string
+  url: string
+}
+
+export const sosideHub = {
+  name: "SOSIDE",
+  domain: "www.soside.org",
+  url: "https://www.soside.org/",
+  divisions: ["Technologies", "Consulting", "Ventures", "Projects", "SDG · Impact", "Academy"],
+} as const
+
+export const ecosystemPlatforms: EcosystemPlatformMeta[] = [
+  {
+    id: "business",
+    domain: "business.soside.org",
+    url: "https://business.soside.org/",
+  },
+  {
+    id: "school",
+    domain: "school.soside.org",
+    url: "https://school.soside.org/",
+  },
+  {
+    id: "ong",
+    domain: "ong.soside.org",
+    url: "https://ong.soside.org/",
+  },
+  {
+    id: "mine",
+    domain: "mine.soside.org",
+    url: "https://mine.soside.org/",
+  },
+  {
+    id: "store",
+    domain: "store.soside.org",
+    url: "https://store.soside.org/",
+  },
+]
+
 export type ExperienceId = "soside" | "aumsoft" | "gevapom" | "gdsc"
 
 export const experience: { id: ExperienceId; company: string; url?: string; tech?: string[] }[] = [
   {
     id: "soside",
     company: "SOSIDE COMPANY SAS",
+    url: "https://www.soside.org/",
     tech: ["Next.js", "Spring Boot", "LLM Agents", "Docker", "Rust"],
   },
   {

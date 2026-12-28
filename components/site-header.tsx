@@ -10,7 +10,7 @@ import { CvDownloadButton, type CvLabels } from "@/components/cv-download-button
 import { localeCookie, localeMeta, locales, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-export type NavKey = "about" | "ai" | "services" | "experience" | "projects" | "skills" | "lab" | "contact"
+export type NavKey = "about" | "ai" | "services" | "ecosystem" | "experience" | "projects" | "skills" | "lab" | "contact"
 
 type HeaderLabels = {
   nav: Record<NavKey, string>
@@ -23,7 +23,7 @@ type HeaderLabels = {
   cta: string
 }
 
-const sections: NavKey[] = ["services", "projects", "about", "ai", "experience", "skills", "lab", "contact"]
+const sections: NavKey[] = ["services", "ecosystem", "projects", "about", "ai", "experience", "skills", "lab", "contact"]
 
 function rememberLocale(locale: Locale) {
   document.cookie = `${localeCookie}=${locale}; path=/; max-age=31536000; samesite=lax`
@@ -153,7 +153,7 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
                     href={`${base}#${key}`}
                     aria-current={active === key ? "location" : undefined}
                     className={cn(
-                      "relative block whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12.5px] transition-colors xl:px-3.5 xl:text-[13px]",
+                      "relative block whitespace-nowrap rounded-full px-2 py-1.5 text-[12px] transition-colors xl:px-3 xl:text-[13px]",
                       active === key ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >

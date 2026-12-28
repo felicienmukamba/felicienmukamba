@@ -8,7 +8,7 @@
 - **Location**: Bukavu, South Kivu, DR Congo (UTC+2)
 - **Geographic Coverage**: Bukavu, Goma, Kinshasa, Lubumbashi, DR Congo nationwide, and remote worldwide across Francophone and Anglophone markets
 - **Website**: https://felicienmukamba.vercel.app
-- **Company Website**: https://soside.vercel.app/
+- **Company Website**: https://www.soside.org/
 - **Contact**: felicienmukamba.cd@gmail.com | +243 995 209 133 (WhatsApp & Phone)
 - **Profiles**: [LinkedIn](https://www.linkedin.com/in/felicien-mukamba-5b49ab252/) | [GitHub](https://github.com/felicienmukamba)
 
@@ -17,6 +17,14 @@
 - **AI Agent Management**: Multi-agent orchestration, least-privilege tool access, human-in-the-loop approval gates, prompt-injection defense, PII redaction, audit logging
 - **Backend & Distributed Systems**: Spring Boot (Java), Next.js / TypeScript, PostgreSQL, Docker, Redis, Rust (performance-critical modules)
 - **Local African Constraints**: Offline-First architecture (local transaction continuity during internet or power outages), Multi-currency (USD, CDF, EUR), Mobile Money integration (M-Pesa, Orange Money, Airtel Money)
+
+## SOSIDE Ecosystem Platforms
+- **SOSIDE Hub** (`https://www.soside.org/`): International solutions ecosystem uniting 6 divisions (Technologies, Consulting, Ventures, Projects, SDG · Impact, Academy).
+- **SOSIDE Business** (`https://business.soside.org/`): Local shops near you in a single basket with no-account checkout and pay on delivery.
+- **SOSIDE School** (`https://school.soside.org/`): Offline-first school management software for DRC schools (enrollment, grades & official PDF report cards, USD/CDF fees, attendance, staff payroll).
+- **SOSIDE ONG** (`https://ong.soside.org/`): Offline-capable NGO accounting and grant management on Windows & Android (donor conventions, budgets, multi-currency cashbooks, SYCEBNL & US GAAP statements).
+- **SOSIDE Mine** (`https://mine.soside.org/`): Offline-first mining site operations for cooperatives and companies (daily production lots & grades, Mobile Money cashbooks, Mines & SAEMAPE royalties, official reports).
+- **SOSIDE Store** (`https://store.soside.org/`): Authentic, tested, and warrantied laptops, smartphones, and gadgets with 24–48h delivery in Goma, Bukavu, and Uvira and pay on delivery.
 
 ## Flagship Systems in Production
 - **PGCC (Portail des Citoyens Congolais)**: Digital identity and public administration platform. AES-256-GCM encryption, sub-200ms latency, 10,000+ active users.

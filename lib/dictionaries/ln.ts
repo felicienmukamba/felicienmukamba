@@ -35,6 +35,7 @@ export const ln: Dictionary = {
     about: "Mpo na ngai",
     ai: "IA",
     services: "Services",
+    ecosystem: "Écosystème",
     experience: "Parcours",
     projects: "Ba projets",
     skills: "Mayele",
@@ -230,10 +231,10 @@ export const ln: Dictionary = {
         description:
           "Ba systèmes oyo esili kosalema mpe oyo emonani malamu na RDC mpo na kobanda kozanga kozela ntango molai.",
         deliverables: [
-          "PME & Boteki : kobatela stock, kokata ba factures kozanga kotiama na maboko",
-          "ONG : kolandela misala ya bilanga mpe kosala ba rapports ya ba bailleurs",
-          "Kelasi (GEVAPOM) : mbongo ya kelasi, ba bulletins mpe kotala bana",
-          "Lopitalo (HMS) : mikanda ya bato ya maladi (DPI), ba rendez-vous mpe kisi",
+          "PME & Boteki (SOSIDE Business) : ba boutiques na ligne, panier moko mpe facturation",
+          "ONG (SOSIDE ONG) : ba conventions ya bailleurs, budget mpe rapports SYCEBNL / US GAAP",
+          "Kelasi (SOSIDE School · GEVAPOM) : mbongo na USD/CDF, ba bulletins PDF mpe paie",
+          "Mines & Santé (SOSIDE Mine · HMS) : production & redevances SAEMAPE to dossier ya mobeli",
         ],
         tags: ["PME & Magasin", "ONG", "Kelasi", "Lopitalo & Santé"],
         cta: "Tala solution oyo ebongi",
@@ -296,6 +297,66 @@ export const ln: Dictionary = {
       waButton: "Solola na WhatsApp",
       emailButton: "Limbolá projet na ngai",
       waMessage: "Mbote Félicien, nalingi tosolola mpo na misala na bino mpe tozwana talo ya malamu.",
+    },
+  },
+
+  ecosystem: {
+    kicker: "Écosystème SOSIDE",
+    title: "Ba plateformes ya solo,",
+    titleAccent: "oyo ezali kosala lelo.",
+    intro:
+      "Longola mosala ya conseil, natongaka mpe nakambaka écosystème SOSIDE — ba plateformes numériques mpo na ba entreprises, ba kelasi, ba ONG, ba sites miniers mpe mombongo na RDC.",
+    hub: {
+      badge: "Écosystème ya liboso · En ligne",
+      title: "SOSIDE — Solution side with AI",
+      description:
+        "Écosystème international ya ba solutions oyo esangisi technologie, intelligence artificielle, conseil, gestion ya ba projets, impact durable (ODD/ESG), formation mpe incubation mpo na matomba ya solosolo.",
+      divisionsLabel: "Ba divisions 6",
+      cta: "Tala www.soside.org",
+    },
+    liveBadge: "En ligne",
+    visitLabel: "Fungola plateforme",
+    items: {
+      business: {
+        name: "SOSIDE Business",
+        subtitle: "Ba boutiques pembeni na yo na panier moko",
+        badge: "Mombongo · Marketplace",
+        description:
+          "Ba boutiques pembeni na yo esangani na panier moko. Bakiliya basombaka kozanga kosala compte mpe bafutaka na tango ya kozwa biloko.",
+        tags: ["Panier moko", "Kofuta na livraison", "Kozanga compte", "Mombongo ya mboka"],
+      },
+      school: {
+        name: "SOSIDE School",
+        subtitle: "Kokamba kelasi ata internet ezali te",
+        badge: "Kelasi · Offline-First",
+        description:
+          "Kelasi na yo mobimba na application moko, ata réseau ezali te : inscriptions, import Excel, ba points, ba bulletins officiels PDF, frais na USD na CDF, horaires, présences mpe paie.",
+        tags: ["Hors-ligne", "Bulletins PDF", "Frais USD & CDF", "Accès na rôle"],
+      },
+      ong: {
+        name: "SOSIDE ONG",
+        subtitle: "Comptabilité ya ba ONG & ba bailleurs",
+        badge: "ONG · SYCEBNL & US GAAP",
+        description:
+          "Comptabilité mobimba ya ba ONG kobanda na terrain tii na siège : conventions ya ba bailleurs, budget ligne na ligne, caisse multi-devises mpe états financiers SYCEBNL / US GAAP.",
+        tags: ["SYCEBNL · US GAAP", "Ba bailleurs", "Hors-ligne", "Windows & Android"],
+      },
+      mine: {
+        name: "SOSIDE Mine",
+        subtitle: "Kokamba ba sites miniers & redevances",
+        badge: "Mines · SAEMAPE",
+        description:
+          "Mpo na ba coopératives mpe ba sociétés minières : production ya mokolo na mokolo, caisse na espèces mpe Mobile Money, redevances Mines & SAEMAPE, partenariats mpe ba rapports officiels.",
+        tags: ["Production ya mokolo", "Mines & SAEMAPE", "Mobile Money", "Terrain hors-ligne"],
+      },
+      store: {
+        name: "SOSIDE Store",
+        subtitle: "Laptops, smartphones & gadgets",
+        badge: "E-commerce · Goma · Bukavu · Uvira",
+        description:
+          "Ba laptops, ba smartphones (iPhone, Google Pixel, Samsung) mpe ba accessoires ya solo na garantie. Livraison na 24–48 h na Goma, Bukavu mpe Uvira na kofuta na livraison.",
+        tags: ["Laptops & PC", "Smartphones", "Livraison 24–48 h", "Kofuta na livraison"],
+      },
     },
   },
 
@@ -688,6 +749,7 @@ export const ln: Dictionary = {
   footer: {
     designed: "Esalemi mpe etongami na",
     built: "Etongami na Next.js, TypeScript, Tailwind CSS, Framer Motion & Three.js",
+    ecosystemLabel: "Écosystème SOSIDE",
     backToTop: "Zonga likolo",
   },
 

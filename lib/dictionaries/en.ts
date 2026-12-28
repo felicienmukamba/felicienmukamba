@@ -35,6 +35,7 @@ export const en = {
     about: "About",
     ai: "AI",
     services: "Services",
+    ecosystem: "Ecosystem",
     experience: "Experience",
     projects: "Work",
     skills: "Skills",
@@ -230,10 +231,10 @@ export const en = {
         description:
           "Pre-engineered software modules battle-tested on the ground in DR Congo to immediately meet the specific operational demands of your industry.",
         deliverables: [
-          "SMEs & Retail: inventory with low-stock alerts, fast invoicing without re-entry",
-          "NGOs & Donors: field mobile data collection and automated donor reporting",
-          "Schools (GEVAPOM): tuition fee tracking, digital report cards, and attendance",
-          "Cliniques & Healthcare (HMS): electronic patient records, appointments, and pharmacy",
+          "SMEs & Retail (SOSIDE Business): inventory, unified local storefront, and fast invoicing",
+          "NGOs & Donors (SOSIDE ONG): donor conventions, budget tracking, and SYCEBNL / US GAAP reports",
+          "Schools (SOSIDE School · GEVAPOM): tuition fee tracking, official PDF report cards, and payroll",
+          "Mining & Clinics (SOSIDE Mine · HMS): daily extraction & royalties or electronic patient records",
         ],
         tags: ["SME & Retail", "Humanitarian NGOs", "Schools & Higher Ed", "Healthcare & Clinics"],
         cta: "Explore sector solution",
@@ -300,6 +301,66 @@ export const en = {
       waButton: "Chat on WhatsApp",
       emailButton: "Describe my project",
       waMessage: "Hello Félicien, I would like to discuss your services and receive a customized proposal.",
+    },
+  },
+
+  ecosystem: {
+    kicker: "SOSIDE Ecosystem",
+    title: "Platforms built",
+    titleAccent: "and live in production.",
+    intro:
+      "Beyond client consulting, I build and operate the SOSIDE ecosystem — a suite of specialized digital platforms and services engineered for businesses, schools, NGOs, mining operations, and retail in DR Congo.",
+    hub: {
+      badge: "Main ecosystem · Live",
+      title: "SOSIDE — Solution side with AI",
+      description:
+        "An international solutions ecosystem uniting technology, artificial intelligence, consulting, project management, sustainable impact (SDG/ESG), and incubation around one goal: measurable operational outcomes.",
+      divisionsLabel: "6 strategic divisions",
+      cta: "Explore www.soside.org",
+    },
+    liveBadge: "Live",
+    visitLabel: "Open platform",
+    items: {
+      business: {
+        name: "SOSIDE Business",
+        subtitle: "Local shops & unified checkout",
+        badge: "Commerce · Marketplace",
+        description:
+          "Local shops near you in a single basket. Customers order without creating an account and pay on delivery, while merchants manage catalogs and orders by city.",
+        tags: ["Unified basket", "Pay on delivery", "No-account checkout", "Local retail"],
+      },
+      school: {
+        name: "SOSIDE School",
+        subtitle: "Offline-first school management (DRC)",
+        badge: "Education · Offline-First",
+        description:
+          "Complete school operations even without internet: 6-step enrollment, Excel import, grades & official PDF report cards, class promotion, USD/CDF fees, attendance, and staff payroll.",
+        tags: ["Offline-first", "Official PDF cards", "USD & CDF fees", "Role-based access"],
+      },
+      ong: {
+        name: "SOSIDE ONG",
+        subtitle: "NGO accounting & donor reporting",
+        badge: "Non-Profit · SYCEBNL & US GAAP",
+        description:
+          "End-to-end accounting from field to HQ: donor grants, line-by-line budget execution, multi-currency cashbooks, member contributions, and audit-ready SYCEBNL / US GAAP statements.",
+        tags: ["SYCEBNL · US GAAP", "Donor grants", "Offline sync", "Windows & Android"],
+      },
+      mine: {
+        name: "SOSIDE Mine",
+        subtitle: "Mining operations & compliance",
+        badge: "Mining · Mines & SAEMAPE",
+        description:
+          "Built for mining cooperatives and companies across one or multiple sites: daily production lots & grades, Mobile Money cashbooks, Mines & SAEMAPE royalties, partnerships, and official reports.",
+        tags: ["Daily production", "Mines & SAEMAPE", "Mobile Money", "Offline field app"],
+      },
+      store: {
+        name: "SOSIDE Store",
+        subtitle: "Laptops, smartphones & gadgets",
+        badge: "E-commerce · Goma · Bukavu · Uvira",
+        description:
+          "Authentic, tested, and warrantied laptops, smartphones (iPhone, Google Pixel, Samsung), and accessories at competitive prices — delivered in 24–48h across Goma, Bukavu, and Uvira with pay on delivery.",
+        tags: ["Laptops & PCs", "Smartphones", "24–48h delivery", "Pay on delivery"],
+      },
     },
   },
 
@@ -692,6 +753,7 @@ export const en = {
   footer: {
     designed: "Designed & engineered by",
     built: "Built with Next.js, TypeScript, Tailwind CSS, Framer Motion & Three.js",
+    ecosystemLabel: "SOSIDE Ecosystem",
     backToTop: "Back to top",
   },
 

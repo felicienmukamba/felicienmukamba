@@ -1,6 +1,6 @@
 import { getDictionary } from "@/lib/dictionaries"
 import { localeMeta, type Locale } from "@/lib/i18n"
-import { site } from "@/lib/site"
+import { ecosystemPlatforms, site, sosideHub } from "@/lib/site"
 
 const faqsByLang: Record<Locale, Array<{ question: string; answer: string }>> = {
   fr: [
@@ -180,7 +180,8 @@ export function JsonLd({ lang }: { lang: Locale }) {
         name: "SOSIDE COMPANY SAS",
         alternateName: "SOSIDE",
         slogan: "Solution Side with AI",
-        url: "https://soside.vercel.app/",
+        url: sosideHub.url,
+        sameAs: [sosideHub.url, ...ecosystemPlatforms.map((platform) => platform.url)],
         logo: `${site.url}/icon.png`,
         image: `${site.url}/logo.png`,
         email: site.email,
@@ -332,6 +333,19 @@ export function JsonLd({ lang }: { lang: Locale }) {
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
       },
+      ...ecosystemPlatforms.map((platform) => {
+        const item = t.ecosystem.items[platform.id]
+        return {
+          "@type": platform.id === "store" ? "Store" : "SoftwareApplication",
+          "@id": `${platform.url}#app`,
+          name: item.name,
+          url: platform.url,
+          description: item.description,
+          applicationCategory: item.badge,
+          provider: { "@id": orgId },
+          creator: { "@id": personId },
+        }
+      }),
     ],
   }
 

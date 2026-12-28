@@ -26,7 +26,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
 
           <div className="relative">
             <p className="flex items-center justify-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-subtle-foreground">
-              <span className="text-accent">10</span>
+              <span className="text-accent">11</span>
               <span aria-hidden className="h-px w-8 bg-line-strong" />
               {t.contact.kicker}
             </p>

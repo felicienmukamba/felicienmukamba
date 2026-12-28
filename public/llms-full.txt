@@ -9,7 +9,7 @@
 - **Languages**: French (native/fluent), English (professional), Swahili (fluent), Lingala (fluent)
 - **Contact**: felicienmukamba.cd@gmail.com | +243 995 209 133
 - **Portfolio**: https://felicienmukamba.vercel.app
-- **Company**: SOSIDE (Solution Side with AI) — https://soside.vercel.app
+- **Company**: SOSIDE (Solution Side with AI) — https://www.soside.org/
 
 ## 2. Who is Félicien Mukamba?
 Félicien Mukamba is a software and artificial intelligence engineer based in Bukavu, DR Congo. He is known for building mission-critical distributed platforms across Central Africa, specializing in digital citizen identity, hospital operations, academic SaaS, and retail commerce.
@@ -20,7 +20,15 @@ As founder of SOSIDE COMPANY SAS, he guides private enterprises, NGOs, schools, 
 - Mobile Money payment gateways (M-Pesa, Orange Money, Airtel Money)
 - Data sovereignty and confidentiality
 
-## 3. Production Track Record & Case Studies
+## 3. SOSIDE Ecosystem Platforms
+1. **SOSIDE Hub (`https://www.soside.org/`)**: Main international ecosystem combining Technologies, Consulting, Ventures, Projects, SDG/Impact, and Academy.
+2. **SOSIDE Business (`https://business.soside.org/`)**: Local commerce marketplace bringing nearby shops into a single unified basket with pay-on-delivery checkout.
+3. **SOSIDE School (`https://school.soside.org/`)**: Offline-first school management system for DR Congo (nursery, primary, secondary): 6-step enrollment, Excel import, grades & official PDF report cards, USD/CDF tuition fees, schedules, and payroll.
+4. **SOSIDE ONG (`https://ong.soside.org/`)**: Offline-capable NGO accounting on Windows and Android: donor grant conventions, line-by-line budget tracking, multi-currency cashbooks, and SYCEBNL / US GAAP financial statements.
+5. **SOSIDE Mine (`https://mine.soside.org/`)**: Mining operations and compliance platform for cooperatives and companies: daily production lots and grades, Mobile Money cashbooks, Mines & SAEMAPE royalties, partnerships, and official reporting.
+6. **SOSIDE Store (`https://store.soside.org/`)**: Online tech hardware store serving Goma, Bukavu, and Uvira with tested and warrantied laptops, smartphones, and accessories, 24–48h delivery, and cash on delivery.
+
+## 4. Production Track Record & Case Studies
 1. **PGCC (Portail des Citoyens Congolais)**:
    - Challenge: Secure citizen identity and public administrative paperwork across DR Congo.
    - Technology: Spring Boot, Next.js, PostgreSQL, Biometrics integration, AES-256-GCM encryption.
@@ -41,7 +49,7 @@ As founder of SOSIDE COMPANY SAS, he guides private enterprises, NGOs, schools, 
    - Challenge: Manual fee tracking and handwritten report cards in schools.
    - Results: 8 schools fully digitized, 60% reduction in administrative hours, 50+ educators trained.
 
-## 4. Services Offered by SOSIDE & Félicien Mukamba
+## 5. Services Offered by SOSIDE & Félicien Mukamba
 All pricing is 100% negotiable and customized without rigid fees:
 
 ### Service A: Digital & AI Diagnostic Audit
@@ -76,7 +84,7 @@ All pricing is 100% negotiable and customized without rigid fees:
 - Outcome: Continuous 24/7 server monitoring, automated daily cloud backups, disaster recovery, security patches, and direct WhatsApp/email support backed by a formal Service Level Agreement.
 - Pricing: Flexible monthly/quarterly retainer, negotiable.
 
-## 5. Frequently Asked Questions (FAQ)
+## 6. Frequently Asked Questions (FAQ)
 
 **Q: Where are you located and what regions do you serve?**
 A: We are headquartered in Bukavu, South Kivu, DR Congo. We serve clients across all provinces of the DRC (Goma, Kinshasa, Lubumbashi, etc.) and collaborate remotely with organizations worldwide across the Francophone and Anglophone space.
@@ -90,8 +98,8 @@ A: We design our software systems with an Offline-First approach. Essential oper
 **Q: How do you guarantee the confidentiality of business data with AI?**
 A: We employ private vector databases (pgvector), local or dedicated API endpoints, PII masking, and role-based access controls. Proprietary organizational data is never shared with third-party foundation models for public training.
 
-## 6. How to Reach Out
+## 7. How to Reach Out
 - WhatsApp: +243 995 209 133
 - Email: felicienmukamba.cd@gmail.com
 - Main Site: https://felicienmukamba.vercel.app
-- SOSIDE: https://soside.vercel.app/
+- SOSIDE: https://www.soside.org/

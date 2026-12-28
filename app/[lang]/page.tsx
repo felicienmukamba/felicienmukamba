@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site-header"
 import { About } from "@/components/sections/about"
 import { AiSection } from "@/components/sections/ai"
 import { Contact } from "@/components/sections/contact"
+import { Ecosystem } from "@/components/sections/ecosystem"
 import { Education } from "@/components/sections/education"
 import { Experience } from "@/components/sections/experience"
 import { Faq } from "@/components/sections/faq"
@@ -33,6 +34,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Marquee items={stack} />
         </div>
         <Services lang={lang} t={t} />
+        <Ecosystem t={t} />
         <Projects t={t} />
         <About t={t} />
         <AiSection t={t} />
