@@ -295,6 +295,57 @@ export const cvProfiles: CvProfile[] = [
     references: ["ref-bivunga", "ref-ibucwa", "ref-mbilizi"],
   },
   {
+    id: "ngo-bdd-se",
+    audience: "ngo",
+    name: "ONG — Responsable base de données & suivi-évaluation",
+    target: "Projets de santé, nutrition et urgence (AFEDEM, ONG nationales et internationales)",
+    description: "Pour les postes qui réunissent la tenue de la base de données du projet et le suivi des indicateurs. DHIS2 et SINUT n'y figurent pas : à ajouter seulement après une prise en main réelle.",
+    lang: "fr",
+    template: "sidebar",
+    density: "comfortable",
+    accent: "#0f766e",
+    showPhoto: true,
+    headline: {
+      en: "Database & Monitoring-Evaluation Manager",
+      fr: "Responsable base de données & suivi-évaluation",
+    },
+    summary: {
+      en: "Management information systems graduate and database developer working in monitoring and evaluation with local organizations in South Kivu. I cover the full data cycle: form design (KoboCollect), database modelling (PostgreSQL), quality checks and cleaning (Excel, Python), analysis and dashboards (Power BI), and training of the people who enter the data. Data Manager for an education NGO: 8 schools, 50+ teachers trained. Trained on the ERM package by OCHA and REACH Initiative (PSEA, AAP, sampling and analysis).",
+      fr: "Informaticien de gestion et concepteur de bases de données, je travaille au suivi-évaluation avec des organisations locales du Sud-Kivu. Je couvre tout le cycle de la donnée : formulaires (KoboCollect), modélisation de la base (PostgreSQL), contrôle de qualité et nettoyage (Excel, Python), analyse et tableaux de bord (Power BI), formation des personnes qui saisissent. Data Manager en ONG éducative : 8 écoles, plus de 50 enseignants formés. Formé au package ERM par OCHA et REACH Initiative (PSEA, AAP, échantillonnage et analyse).",
+    },
+    sections: ["summary", "experience", "skills", "education", "certifications", "projects", "languages", "references"],
+    experience: [
+      {
+        id: "gevapom",
+        bullets: [
+          {
+            en: "Designed the tracking database, entry tools and dashboards covering 8 schools.",
+            fr: "Conception de la base de suivi, des outils de saisie et des tableaux de bord couvrant 8 établissements scolaires.",
+          },
+          {
+            en: "Trained 50+ teachers in data entry and in using the tools.",
+            fr: "Formation de plus de 50 enseignants à la saisie des données et à l'utilisation des outils.",
+          },
+          {
+            en: "Cut administrative time by 60% by digitizing collection and reporting.",
+            fr: "Réduction de 60 % du temps administratif grâce à la digitalisation de la collecte et du reporting.",
+          },
+        ],
+      },
+      { id: "aumsoft" },
+      { id: "soside" },
+    ],
+    projects: ["mazingira", "ums", "hms"],
+    skills: ["data", "security", "product", "architecture"],
+    skillItems: {
+      data: {
+        en: "PostgreSQL, Database design, KoboCollect, Advanced Excel, Power BI, Python (Pandas), R, Data quality, Dashboards",
+        fr: "PostgreSQL, Modélisation de bases de données, KoboCollect, Excel avancé, Power BI, Python (Pandas), R, Qualité des données, Tableaux de bord",
+      },
+    },
+    references: ["ref-bivunga", "ref-muhindo", "ref-mbilizi"],
+  },
+  {
     id: "ngo-meal",
     audience: "ngo",
     name: "ONG — MEAL / Information Management Officer (IMO)",

@@ -61,6 +61,18 @@ export const INITIAL_APPLICATIONS: ApplicationEntry[] = [
     updatedAt: Date.now(),
   },
   {
+    id: "app-afedem-bdd-se",
+    roleTitle: "Responsable base de données et suivi-évaluation",
+    company: "AFEDEM asbl",
+    sector: "ngo",
+    location: "Nord-Kivu (Rutshuru, Rwanguba, Binza, Kibirizi, Kibua, Itebero)",
+    status: "draft",
+    cvProfileId: "ngo-bdd-se",
+    referencesProvided: ["Bivunga Missy (GEVAPOM)", "MUHINDO Dieudonné (Aumsoft)", "Prof. Mbilizi (ISP)"],
+    notes: "Date limite : 3 janvier 2027, 16 h 30 (heure de Goma). Dépôt par le formulaire en ligne uniquement, un seul PDF de 10 Mo maximum. À joindre : copies des diplômes et attestations de service.",
+    updatedAt: Date.now(),
+  },
+  {
     id: "app-fullstack-fintech",
     roleTitle: "Senior Fullstack Engineer (Java / Spring Boot / Next.js)",
     company: "FinTech Scale-up",

@@ -343,6 +343,20 @@ export const TARGET_CATEGORIES: TargetCategory[] = [
           "Formé au nouveau package ERM par OCHA et REACH Initiative, j'intègre rigoureusement la redevabilité (AAP) et la protection (PSEA) dans les outils de suivi-évaluation, tout en automatisant le reporting terrain pour réduire les délais de décision.",
       },
       {
+        id: "db-me-manager",
+        title: "Responsable base de données et suivi-évaluation",
+        titleEn: "Database & M&E Manager",
+        sector: "ngo",
+        category: "meal",
+        categoryTitle: "Gestion de l'Information & Suivi-Évaluation",
+        missions:
+          "Tenue de la base de données du projet, contrôle de la complétude et de la qualité des données transmises par les zones de santé, suivi des indicateurs, analyse, tableaux de bord et rapports périodiques, formation des équipes à la collecte.",
+        keyTools: ["KoboToolbox", "Excel avancé", "Power BI", "PostgreSQL", "DHIS2 (à acquérir)", "SINUT (à acquérir)"],
+        recommendedProfileId: "ngo-bdd-se",
+        pitch:
+          "Je conçois la base, les formulaires et les contrôles de qualité, puis je forme les équipes qui saisissent : c'est ce que j'ai fait pour 8 écoles avec GEVAPOM ASBL. Je le mets au service d'un projet où une donnée fiable, transmise à temps, oriente la prise en charge.",
+      },
+      {
         id: "humanitarian-data-analyst",
         title: "Analyste de Données Humanitaires (Data Analyst / Data Manager)",
         titleEn: "Humanitarian Data Analyst",
