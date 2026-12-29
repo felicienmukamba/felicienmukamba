@@ -47,7 +47,7 @@ export function Ecosystem({ t }: { t: Dictionary }) {
 
       {/* Main SOSIDE Hub card */}
       <Reveal className="mt-12">
-        <Spotlight className="card relative overflow-hidden rounded-[2rem] border-accent/40 bg-[linear-gradient(155deg,var(--accent-soft),transparent_60%)] p-6 md:p-8">
+        <Spotlight className="card relative overflow-hidden rounded-xl border-accent/40 bg-[linear-gradient(155deg,var(--accent-soft),transparent_60%)] p-6 md:p-8">
           <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-45" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.25fr_0.95fr]">
             <div>
@@ -87,7 +87,7 @@ export function Ecosystem({ t }: { t: Dictionary }) {
                   href={sosideHub.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-[14px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-[9px] bg-foreground px-6 text-[14px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
                 >
                   <Globe className="size-4" aria-hidden />
                   {ecosystem.hub.cta}
@@ -101,7 +101,7 @@ export function Ecosystem({ t }: { t: Dictionary }) {
               href={sosideHub.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative block overflow-hidden rounded-[1.4rem] border border-line bg-surface-2 shadow-sm transition-transform duration-300 hover:scale-[1.01]"
+              className="group relative block overflow-hidden rounded-xl border border-line bg-surface-2 shadow-sm transition-transform duration-300 hover:scale-[1.01]"
             >
               <div className="flex h-8 items-center gap-3 border-b border-line px-4">
                 <span aria-hidden className="flex gap-1.5">
@@ -143,7 +143,7 @@ export function Ecosystem({ t }: { t: Dictionary }) {
 
           return (
             <Reveal key={platform.id} delay={i * 0.05} className={cn("h-full", bentoSpan(i))}>
-              <Spotlight className="card flex h-full flex-col justify-between rounded-[2rem] p-4 md:p-5 transition-all duration-300">
+              <Spotlight className="card flex h-full flex-col justify-between rounded-xl p-4 md:p-5 transition-all duration-300">
                 <div>
                   <ScreenshotGallery
                     shots={shots}
@@ -191,7 +191,7 @@ export function Ecosystem({ t }: { t: Dictionary }) {
                       href={platform.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex w-full items-center justify-between rounded-2xl border border-line bg-surface-2/60 px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-surface-2"
+                      className="group flex w-full items-center justify-between rounded-lg border border-line bg-surface-2/60 px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:border-accent/40 hover:bg-surface-2"
                     >
                       <span>{ecosystem.visitLabel} · {platform.domain}</span>
                       <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />

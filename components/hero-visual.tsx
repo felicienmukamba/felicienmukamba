@@ -168,7 +168,7 @@ export function HeroVisual({
       </motion.div>
 
       <div style={intro(1100)} className={`absolute bottom-[3%] left-1/2 z-10 -translate-x-1/2 ${rise}`}>
-        <div className="card flex flex-col items-center gap-1 rounded-2xl px-4 py-2.5 shadow-lg">
+        <div className="card flex flex-col items-center gap-1 rounded-lg px-4 py-2.5 shadow-lg">
           <RoleTicker roles={roles} label={rolesLabel} />
           <p className="flex items-center gap-1.5 text-[11px] text-subtle-foreground">
             <MapPin className="size-3" aria-hidden />

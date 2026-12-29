@@ -1,61 +1,53 @@
-import { BrainCircuit, Code2, Database, Layers, Network, PenTool, ShieldCheck } from "lucide-react"
-import { Reveal, Spotlight } from "@/components/motion"
-import { Section, SectionHeading, Tag } from "@/components/ui-kit"
+import { Reveal } from "@/components/motion"
+import { Section, SectionHeading } from "@/components/ui-kit"
 import type { Dictionary } from "@/lib/dictionaries"
 import { cn } from "@/lib/utils"
 
-const icons = [BrainCircuit, Network, Layers, PenTool, Code2, Database, ShieldCheck]
-
-/** Bento on a 12-column grid: two wide AI cards, a row of three, then a row of two. */
-function span(i: number, highlight: boolean) {
-  if (highlight) return "lg:col-span-6"
-  return i < 5 ? "lg:col-span-4" : "lg:col-span-6"
-}
-
+/**
+ * Skills as an index, like the contents page of a field notebook:
+ * a number, the discipline, one plain sentence, then the tools.
+ */
 export function Skills({ t }: { t: Dictionary }) {
   return (
     <Section id="skills" labelledBy="skills-title">
       <SectionHeading id="skills-title" index="07" kicker={t.skills.kicker} title={t.skills.title} accent={t.skills.titleAccent} />
 
-      <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
-        {t.skills.categories.map((category, i) => {
-          const Icon = icons[i]
-          return (
+      <ol className="mt-14 border-t border-line-strong">
+        {t.skills.categories.map((category, i) => (
+          <li key={category.name} className="border-b border-line-strong">
             <Reveal
-              key={category.name}
-              delay={(i % 2) * 0.08}
-              className={span(i, category.highlight)}
+              delay={(i % 3) * 0.05}
+              className="group grid gap-4 py-8 transition-colors md:grid-cols-[4rem_minmax(0,18rem)_1fr] md:gap-10 md:py-9"
             >
-              <Spotlight
+              <span
+                aria-hidden
                 className={cn(
-                  "card h-full rounded-3xl p-7",
-                  category.highlight && "bg-[linear-gradient(160deg,var(--accent-soft),transparent_55%)]",
+                  "font-display text-[1.6rem] font-semibold leading-none tabular-nums tracking-[-0.03em] transition-colors",
+                  category.highlight ? "text-accent" : "text-subtle-foreground group-hover:text-accent",
                 )}
               >
-                <div className="flex items-center gap-3">
-                  <span
-                    className={cn(
-                      "grid size-10 place-items-center rounded-xl border",
-                      category.highlight ? "border-accent/30 bg-accent-soft text-accent" : "border-line bg-surface-2 text-muted-foreground",
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.02em]">{category.name}</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-muted-foreground">{category.description}</p>
+              </div>
+              <ul className="flex flex-wrap content-start gap-x-1 gap-y-2 text-[15px] md:pt-1">
+                {category.items.map((skill, j) => (
+                  <li key={skill} className="inline-flex items-center">
+                    {skill}
+                    {j < category.items.length - 1 && (
+                      <span aria-hidden className="mx-2 text-accent/70">
+                        /
+                      </span>
                     )}
-                  >
-                    <Icon className="size-5" aria-hidden />
-                  </span>
-                  <h3 className="text-lg font-semibold tracking-[-0.02em]">{category.name}</h3>
-                </div>
-                <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{category.description}</p>
-                <ul className="mt-6 flex flex-wrap gap-1.5">
-                  {category.items.map((skill) => (
-                    <Tag key={skill} tone={category.highlight ? "accent" : "neutral"}>
-                      {skill}
-                    </Tag>
-                  ))}
-                </ul>
-              </Spotlight>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
-          )
-        })}
-      </div>
+          </li>
+        ))}
+      </ol>
     </Section>
   )
 }

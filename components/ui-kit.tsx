@@ -76,12 +76,11 @@ export function Tag({ children, tone = "neutral" }: { children: ReactNode; tone?
   return (
     <li
       className={cn(
-        "rounded-full border px-2.5 py-1 font-mono text-[11px] leading-none tracking-wide",
-        tone === "accent"
-          ? "border-accent/30 bg-accent-soft text-accent"
-          : "border-line bg-surface-2/60 text-muted-foreground",
+        "inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-1 text-[12px] leading-none",
+        tone === "accent" ? "border-accent/35 text-foreground" : "border-line-strong text-muted-foreground",
       )}
     >
+      <span aria-hidden className={cn("size-1 rotate-45", tone === "accent" ? "bg-accent" : "bg-subtle-foreground")} />
       {children}
     </li>
   )

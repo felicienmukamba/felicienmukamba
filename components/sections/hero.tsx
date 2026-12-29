@@ -95,7 +95,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
             <Magnetic>
               <a
                 href="#brief"
-                className="group relative inline-flex h-13 items-center gap-2 overflow-hidden rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-transform duration-300 active:scale-[0.98]"
+                className="group relative inline-flex h-13 items-center gap-2 overflow-hidden rounded-[9px] bg-foreground px-7 text-[15px] font-medium text-background transition-transform duration-300 active:scale-[0.98]"
               >
                 <span aria-hidden className="absolute inset-0 translate-y-full rounded-full bg-accent transition-transform duration-500 ease-out-expo group-hover:translate-y-0" />
                 <span className="relative">{t.hero.ctaPrimary}</span>
@@ -107,7 +107,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
               href={whatsappUrl(t.hero.waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong bg-surface/70 px-5 text-[15px] font-medium backdrop-blur transition-colors hover:border-[#25D366] hover:text-foreground"
+              className="inline-flex h-12 items-center gap-2 rounded-[9px] border border-line-strong bg-surface/70 px-5 text-[15px] font-medium backdrop-blur transition-colors hover:border-[#25D366] hover:text-foreground"
             >
               <MessageCircle className="size-4 text-[#25D366]" aria-hidden />
               {t.hero.ctaWhatsapp}
@@ -159,7 +159,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
       </div>
 
       <div className="container-page mt-20 md:mt-24">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-4">
           {t.metrics.map((metric, i) => (
             <div
               key={metric.label}

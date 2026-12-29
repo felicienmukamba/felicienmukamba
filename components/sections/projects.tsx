@@ -31,7 +31,7 @@ function ProjectLinks({ project, t }: { project: ProjectMeta; t: Dictionary }) {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            "group inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-all duration-300",
+            "group inline-flex h-10 items-center gap-2 rounded-[9px] px-4 text-[14px] font-medium transition-all duration-300",
             primary
               ? "bg-foreground text-background hover:scale-[1.03]"
               : "border border-line-strong hover:bg-surface-2",
@@ -48,7 +48,7 @@ function ProjectLinks({ project, t }: { project: ProjectMeta; t: Dictionary }) {
 
 function MyRole({ t }: { t: Dictionary }) {
   return (
-    <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-line bg-surface-2/60 px-3.5 py-2.5 text-[13px] leading-snug">
+    <p className="mt-4 flex items-start gap-2.5 rounded-lg border border-line bg-surface-2/60 px-3.5 py-2.5 text-[13px] leading-snug">
       <UserRound className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
       <span>
         <span className="font-medium">{t.projects.roleLabel}</span>
@@ -68,7 +68,7 @@ function FeaturedProject({ project, index, t }: { project: ProjectMeta; index: n
 
   return (
     <Reveal>
-      <Spotlight className="card rounded-[2rem] p-3 md:p-4">
+      <Spotlight className="card rounded-xl p-3 md:p-4">
         <article aria-labelledby={`project-${project.id}`} className="grid gap-6 lg:grid-cols-2 lg:gap-10">
           <div className={cn("lg:flex lg:flex-col lg:self-stretch", reversed && "lg:order-2")}>
             <ProjectCover
@@ -81,11 +81,13 @@ function FeaturedProject({ project, index, t }: { project: ProjectMeta; index: n
           </div>
 
           <div className="px-3 pb-4 lg:self-center lg:px-2 lg:py-6">
-            <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-subtle-foreground">
-              0{index + 1}
-              {project.org && ` · ${project.org}`}
+            <p className="flex items-baseline gap-3 text-[13px] text-muted-foreground">
+              <span className="font-display text-[2.4rem] font-bold leading-none tracking-[-0.05em] text-accent tabular-nums">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {project.org}
             </p>
-            <h3 id={`project-${project.id}`} className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] md:text-[2rem]">
+            <h3 id={`project-${project.id}`} className="font-display mt-4 text-[1.9rem] font-bold leading-tight tracking-[-0.035em] md:text-[2.3rem]">
               {item.title}
             </h3>
             <p className="mt-1.5 text-[15px] text-accent">{item.subtitle}</p>
@@ -98,18 +100,18 @@ function FeaturedProject({ project, index, t }: { project: ProjectMeta; index: n
                   <dd className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{block.text}</dd>
                 </div>
               ))}
-              <div className="rounded-2xl border border-accent/25 bg-accent-soft p-4">
+              <div className="border-l-2 border-accent pl-4">
                 <dt className="text-[13px] font-medium text-accent">{t.projects.labels.impact}</dt>
-                <dd className="mt-1 text-[15px] leading-relaxed">{item.impact}</dd>
+                <dd className="mt-1 font-display text-[17px] leading-snug tracking-[-0.01em]">{item.impact}</dd>
               </div>
             </dl>
 
             {project.stats && (
-              <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+              <dl className="mt-7 grid grid-cols-3 divide-x divide-line-strong border-y border-line-strong">
                 {project.stats.map((stat) => (
-                  <div key={stat.key} className="flex flex-col-reverse">
-                    <dt className="text-[12px] text-subtle-foreground">{t.projects.statLabels[stat.key]}</dt>
-                    <dd className="text-2xl font-semibold tracking-tight tabular-nums">{stat.value}</dd>
+                  <div key={stat.key} className="flex flex-col-reverse gap-1 px-3 py-3 first:pl-0">
+                    <dt className="text-[12.5px] leading-snug text-muted-foreground">{t.projects.statLabels[stat.key]}</dt>
+                    <dd className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] tabular-nums">{stat.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -161,7 +163,7 @@ export function Projects({ t }: { t: Dictionary }) {
           const item = t.projects.items[project.id]
           return (
             <Reveal key={project.id}>
-              <Spotlight className="card h-full rounded-[2rem] p-3 md:p-4">
+              <Spotlight className="card h-full rounded-xl p-3 md:p-4">
                 <article aria-labelledby={`project-${project.id}`} className="flex h-full flex-col gap-5">
                   <ProjectCover
                     project={project}
@@ -171,7 +173,7 @@ export function Projects({ t }: { t: Dictionary }) {
                   />
                   <div className="flex flex-1 flex-col px-3 pb-3">
                     <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-subtle-foreground">{item.subtitle}</p>
-                    <h3 id={`project-${project.id}`} className="mt-2 text-xl font-semibold tracking-[-0.02em]">
+                    <h3 id={`project-${project.id}`} className="font-display mt-2 text-[1.45rem] font-semibold tracking-[-0.025em]">
                       {item.title}
                     </h3>
                     {project.led && <MyRole t={t} />}
@@ -198,7 +200,7 @@ export function Projects({ t }: { t: Dictionary }) {
             href={site.social.github}
             target="_blank"
             rel="noopener noreferrer me"
-            className="group flex h-full min-h-48 flex-col justify-between rounded-[2rem] border border-dashed border-line-strong p-8 transition-colors hover:border-accent/50 hover:bg-accent-soft"
+            className="group flex h-full min-h-48 flex-col justify-between rounded-xl border border-dashed border-line-strong p-8 transition-colors hover:border-accent/50 hover:bg-accent-soft"
           >
             <Github className="size-7 text-muted-foreground transition-colors group-hover:text-accent" aria-hidden />
             <span className="flex items-end justify-between gap-4">

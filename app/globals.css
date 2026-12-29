@@ -310,9 +310,30 @@
     -webkit-backdrop-filter: blur(20px) saturate(1.6);
   }
 
+  /* A "sheet": crisp hairline, small radius and surveyor's crop marks in the corners. */
   .card {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--line-strong);
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    pointer-events: none;
+    border-radius: inherit;
+    --m: color-mix(in oklch, var(--accent) 55%, transparent);
+    background:
+      linear-gradient(var(--m), var(--m)) top left / 9px 1px no-repeat,
+      linear-gradient(var(--m), var(--m)) top left / 1px 9px no-repeat,
+      linear-gradient(var(--m), var(--m)) top right / 9px 1px no-repeat,
+      linear-gradient(var(--m), var(--m)) top right / 1px 9px no-repeat,
+      linear-gradient(var(--m), var(--m)) bottom left / 9px 1px no-repeat,
+      linear-gradient(var(--m), var(--m)) bottom left / 1px 9px no-repeat,
+      linear-gradient(var(--m), var(--m)) bottom right / 9px 1px no-repeat,
+      linear-gradient(var(--m), var(--m)) bottom right / 1px 9px no-repeat;
+    opacity: 0.8;
   }
 
   /* Survey-map dot matrix with a cross every fourth point, fading to the edges. */

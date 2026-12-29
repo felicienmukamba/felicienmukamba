@@ -196,9 +196,8 @@ export const ecosystemPlatforms: EcosystemPlatformMeta[] = [
     domain: "business.soside.org",
     url: "https://business.soside.org/",
     screenshots: [
-      { src: "/images/ecosystem/business-3.jpg", url: "business.soside.org", key: "shop", fit: "center" },
-      { src: "/images/ecosystem/business-1.jpg", url: "business.soside.org/products", key: "catalog", fit: "contain" },
-      { src: "/images/ecosystem/business-2.jpg", url: "business.soside.org/products", key: "featured", fit: "center" },
+      { src: "/images/ecosystem/business-app.webp", url: "business.soside.org", key: "pos", fit: "top" },
+      { src: "/images/ecosystem/business-market.webp", url: "business.soside.org/marche", key: "market", fit: "top" },
     ],
   },
   {
@@ -236,9 +235,8 @@ export const ecosystemPlatforms: EcosystemPlatformMeta[] = [
     domain: "store.soside.org",
     url: "https://store.soside.org/",
     screenshots: [
-      { src: "/images/ecosystem/store-laptop.webp", url: "store.soside.org/laptops", key: "laptops", fit: "center" },
-      { src: "/images/ecosystem/store-accessory.webp", url: "store.soside.org/accessoires", key: "accessories", fit: "center" },
-      { src: "/images/ecosystem/store-phone.webp", url: "store.soside.org/smartphones", key: "smartphones", fit: "contain" },
+      { src: "/images/ecosystem/store-home.webp", url: "store.soside.org", key: "storeHome", fit: "top" },
+      { src: "/images/ecosystem/store-catalog.webp", url: "store.soside.org/produits", key: "storeCatalog", fit: "top" },
     ],
   },
 ]

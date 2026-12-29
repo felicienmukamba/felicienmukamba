@@ -24,7 +24,7 @@ const fillClass = "lg:aspect-auto lg:h-full lg:min-h-[22rem]"
 
 function Frame({ from, to, fill, children }: { from: string; to: string; fill?: boolean; children: ReactNode }) {
   return (
-    <div className={`relative aspect-[16/10] overflow-hidden rounded-[1.4rem] ${fill ? fillClass : ""}`} style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}>
+    <div className={`relative aspect-[16/10] overflow-hidden rounded-xl ${fill ? fillClass : ""}`} style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}>
       {children}
     </div>
   )

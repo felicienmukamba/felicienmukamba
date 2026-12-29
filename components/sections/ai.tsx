@@ -86,7 +86,7 @@ export function AiSection({ t }: { t: Dictionary }) {
           const Icon = roleIcons[i]
           return (
             <Reveal key={role.badge} delay={i * 0.1} className="h-full">
-              <Spotlight className="card h-full rounded-3xl p-7 md:p-9">
+              <Spotlight className="card h-full rounded-xl p-7 md:p-9">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 font-mono text-[12px] tracking-wide text-accent">
                     <Icon className="size-3.5" aria-hidden />
@@ -110,7 +110,7 @@ export function AiSection({ t }: { t: Dictionary }) {
       </div>
 
       <Reveal delay={0.1} className="mt-5">
-        <figure className="card overflow-hidden rounded-3xl">
+        <figure className="card overflow-hidden rounded-xl">
           <div className="flex items-center justify-between border-b border-line px-6 py-4 md:px-9">
             <h3 className="text-[15px] font-medium">{pipeline.title}</h3>
             <span aria-hidden className="flex gap-1.5">

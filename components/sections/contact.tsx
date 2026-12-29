@@ -18,7 +18,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="container-page py-24 md:py-32">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-line bg-surface px-6 py-16 text-center md:px-16 md:py-24">
+        <div className="relative overflow-hidden rounded-xl border border-line bg-surface px-6 py-16 text-center md:px-16 md:py-24">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-70" />
           <KivuContours rings={16} className="absolute -right-48 -top-48 size-[36rem] opacity-40 md:-right-32" />
           <KivuContours rings={10} spin={false} className="absolute -bottom-56 -left-56 size-[30rem] opacity-25" />
@@ -46,7 +46,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
             <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={`mailto:${site.email}`}
-                className="group inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-[14px] font-medium transition-colors hover:bg-surface-2"
+                className="group inline-flex h-11 items-center gap-2 rounded-[9px] border border-line-strong px-5 text-[14px] font-medium transition-colors hover:bg-surface-2"
               >
                 <Mail className="size-4" aria-hidden />
                 {t.contact.cta}
@@ -55,7 +55,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
             </div>
 
             <dl className="mx-auto mt-12 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
-              <div className="rounded-2xl border border-line bg-background/60 p-4 backdrop-blur">
+              <div className="rounded-lg border border-line bg-background/60 p-4 backdrop-blur">
                 <dt className="flex items-center gap-2 text-[12px] text-subtle-foreground">
                   <Mail className="size-3.5" aria-hidden />
                   {t.contact.emailLabel}
@@ -66,7 +66,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
                   </a>
                 </dd>
               </div>
-              <div className="rounded-2xl border border-line bg-background/60 p-4 backdrop-blur">
+              <div className="rounded-lg border border-line bg-background/60 p-4 backdrop-blur">
                 <dt className="flex items-center gap-2 text-[12px] text-subtle-foreground">
                   <Phone className="size-3.5" aria-hidden />
                   {t.contact.phoneLabel}
@@ -86,7 +86,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer me"
-                    className="group flex items-center gap-3 rounded-2xl border border-line bg-background/60 p-4 text-left backdrop-blur transition-colors hover:border-accent/40"
+                    className="group flex items-center gap-3 rounded-lg border border-line bg-background/60 p-4 text-left backdrop-blur transition-colors hover:border-accent/40"
                   >
                     <Icon className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-accent" aria-hidden />
                     <span className="min-w-0 flex-1">

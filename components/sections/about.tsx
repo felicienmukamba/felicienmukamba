@@ -18,7 +18,7 @@ export function About({ t }: { t: Dictionary }) {
         </div>
 
         <Reveal delay={0.15} className="lg:pt-24">
-          <Spotlight className="card rounded-3xl p-2">
+          <Spotlight className="card rounded-xl p-2">
             <dl className="divide-y divide-line">
               {t.about.facts.map((fact) => (
                 <div key={fact.label} className="grid gap-1 px-5 py-5 sm:grid-cols-[7rem_1fr] sm:gap-4">

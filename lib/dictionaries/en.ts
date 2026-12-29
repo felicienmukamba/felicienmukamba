@@ -2,7 +2,7 @@ export const en = {
   meta: {
     title: "Félicien Mukamba — Software, AI & Forward Deployed Engineer | Founder of SOSIDE (Bukavu, DR Congo)",
     description:
-      "Senior software engineer, AI engineer, and founder of SOSIDE in Bukavu, DR Congo. Custom web platforms, process automation, production RAG & AI agents. Negotiable pricing tailored to your scale.",
+      "Senior software and AI engineer, Forward Deployed Engineer and founder of SOSIDE in Bukavu, DR Congo. Custom web platforms, process automation, RAG and AI agents in production. Pricing fitted to your scale.",
     keywords: [
       "Félicien Mukamba",
       "Software Engineer Bukavu",
@@ -49,14 +49,14 @@ export const en = {
     eyebrow: "Software & AI Engineer · Forward Deployed Engineer · Founder of SOSIDE",
     headlineStart: "I build secure platforms",
     headlineAccent: "and the AI agents",
-    headlineEnd: "that run on them.",
+    headlineEnd: "within them.",
     intro:
-      "I help SMEs, NGOs, schools and clinics replace spreadsheets, paper and double entry with reliable software — that keeps working offline, handles Mobile Money and brings in AI with guardrails. Software & AI engineer in Bukavu, founder of SOSIDE.",
+      "I help SMEs, NGOs, schools and clinics move beyond spreadsheets and paper. My software works offline, accepts Mobile Money and uses AI within clear limits.",
     ctaPrimary: "Start a project",
     ctaWork: "See my work",
     ctaWhatsapp: "Message on WhatsApp",
-    waMessage: "Hello Félicien, I visited your website and would like to discuss a project.",
-    trust: ["First call, no commitment", "Quote fitted to your budget", "Offline & Mobile Money"],
+    waMessage: "Hello Félicien, I found your website and would like to discuss a project.",
+    trust: ["A first call, no commitment", "A quote that fits your budget", "Offline & Mobile Money"],
     proofLabel: "Platforms designed and architected",
     recruiter: "Recruiter or technical partner?",
     rolesLabel: "Now",
@@ -68,7 +68,7 @@ export const en = {
 
   metrics: [
     { value: "3", label: "B2B platforms shipped as founder" },
-    { value: "10K+", label: "student records handled concurrently" },
+    { value: "10K+", label: "student records handled at once" },
     { value: "−40%", label: "time-to-market with containerized microservices" },
     { value: "200+", label: "developers gathered at DevFest KIVU" },
   ],
@@ -78,10 +78,10 @@ export const en = {
     title: "Engineering that",
     titleAccent: "earns trust.",
     paragraphs: [
-      "I'm the founder of SOSIDE COMPANY SAS and a senior full-stack engineer at Aumsoft Technology. I take complex products from the first whiteboard sketch to production — and stay accountable for how they behave afterwards.",
-      "My work sits where reliability matters most: citizen identity (PGCC), hospital operations (HMS Elite), multi-tenant SaaS for universities (UMS) and commerce with an offline-first point of sale (Maago). I work across Spring Boot, React, Next.js, PostgreSQL and Docker, with a growing focus on Rust for performance-critical components.",
-      "Today I'm doubling down on AI engineering: shipping LLM features that hold up in production, and managing teams of AI agents with the same rigor I bring to distributed systems — clear roles, observability and human oversight.",
-      "I also work as a Forward Deployed Engineer: I sit with a client's team, learn how their work really runs, then build, deploy and tune the AI solution inside their own systems until it delivers in day-to-day use.",
+      "I founded SOSIDE COMPANY SAS. I am also a senior full-stack engineer at Aumsoft Technology. I take products from the first sketch to production, and I stay accountable after launch.",
+      "I work where reliability matters most: citizen identity (PGCC), hospitals (HMS Elite), university software (UMS) and offline-first retail (Maago). I build with Spring Boot, React, Next.js, PostgreSQL and Docker. I am turning to Rust for the parts where speed is critical.",
+      "Today my focus is AI. I ship AI features that hold up in real use. I manage AI agents as I manage systems: clear roles, close monitoring, people in charge.",
+      "I also work as a Forward Deployed Engineer. I join the client’s team and learn how the work really runs. Then I build, deploy and tune the AI inside their own systems, until it delivers day to day.",
     ],
     facts: [
       { label: "Based in", value: "Bukavu, DR Congo · UTC+2" },
@@ -93,55 +93,55 @@ export const en = {
 
   ai: {
     kicker: "AI Engineering",
-    title: "From prompts to",
-    titleAccent: "production agents.",
+    title: "From first prompt",
+    titleAccent: "to working agents.",
     intro:
-      "Two complementary roles. As an AI Engineer, I build the LLM-powered features. As an AI Agent Manager, I run the agents that do real work — defining what they may do, measuring how well they do it, and keeping humans in control.",
+      "Two roles that work together. As an AI Engineer, I build features powered by language models. As an AI Agent Manager, I run the agents: I set their limits, measure their work and keep people in control.",
     roles: [
       {
         badge: "AI Engineer",
-        title: "Ship LLM features that hold up in production.",
+        title: "AI features that hold up in production.",
         points: [
-          "Retrieval-augmented generation over private data: embeddings, pgvector, hybrid search and reranking.",
-          "Tool use and function calling wired into existing Spring Boot and Next.js backends.",
-          "Structured outputs, versioned prompts and streaming interfaces that feel instant.",
-          "Evaluation harnesses — golden datasets, LLM-as-judge and regression tests in CI.",
+          "Answers drawn from your private data (RAG): embeddings, pgvector, hybrid search and reranking.",
+          "Tool use and function calling, wired into existing Spring Boot and Next.js backends.",
+          "Structured outputs, versioned prompts and streaming that feels instant.",
+          "Testing built in: reference datasets, LLM-as-judge and regression tests in CI.",
         ],
       },
       {
         badge: "AI Agent Manager",
-        title: "Run AI agents like a high-performing team.",
+        title: "AI agents, run like a strong team.",
         points: [
-          "Define each agent's role, tools and permissions on a least-privilege basis.",
-          "Orchestrate multi-agent workflows with clear hand-offs and human approval gates.",
-          "Track quality, latency and cost per task with tracing and dashboards.",
-          "Guardrails and incident response: prompt-injection defenses, PII redaction, audit logs.",
+          "Each agent gets a clear role, its tools and only the access it needs.",
+          "Multi-agent workflows with clean hand-offs and human approval.",
+          "Quality, speed and cost tracked per task, with tracing and dashboards.",
+          "Safeguards and incident response: prompt-injection defense, personal-data masking, audit logs.",
         ],
       },
     ],
     pipeline: {
-      title: "How I run an agent workflow",
+      title: "How an agent workflow runs",
       request: "Request",
       orchestrator: "Orchestrator",
       agents: ["Research", "Build", "Review"],
       human: "Human approval",
       ship: "Production",
       caption:
-        "Every agent has a scope, every step is traced, and nothing reaches production without a human sign-off.",
+        "Each agent has a scope. Each step is traced. Nothing reaches production without a human sign-off.",
     },
   },
 
   services: {
-    kicker: "Services & Solutions SOSIDE",
+    kicker: "SOSIDE services & solutions",
     title: "Concrete solutions,",
-    titleAccent: "designed for measurable impact.",
+    titleAccent: "measurable results.",
     intro:
-      "From rapid diagnostic audits to full-scale custom distributed systems and production AI agents. We build resilient software engineered for challenging network conditions and local business realities in DR Congo and beyond.",
+      "From a short audit to full platforms and AI agents in production. Everything is built for unstable networks and for business as it runs in DR Congo and beyond.",
     negotiableNotice: {
-      badge: "Clear quote, fitted to your budget",
-      title: "You invest in an outcome, not in a rate card.",
+      badge: "A clear quote that fits your budget",
+      title: "You pay for an outcome, not a rate card.",
       description:
-        "Local SME, funded humanitarian NGO, school, healthcare clinic, or large institution: every project has unique constraints. We do not publish fixed rate tables because every engagement is discussed and negotiated based on your scope, schedule, and cash flow.",
+        "SME, NGO, school, clinic or large institution: each project is different. We publish no fixed rates. Each quote follows your scope, your timeline and your cash flow.",
       cta: "Discuss a tailored proposal",
     },
     filterAll: "All services",
@@ -151,172 +151,172 @@ export const en = {
       {
         id: "diagnostic",
         category: "core",
-        title: "Digital & AI Diagnostic Audit",
-        badge: "Recommended starting point",
+        title: "Digital & AI Diagnostic",
+        badge: "The best place to start",
         pricingTag: "60–120 min",
         description:
-          "In 60 to 120 minutes, we map your business workflows, quantify lost hours, and pinpoint the 3 highest-impact automation and AI opportunities.",
+          "In 60 to 120 minutes, we map your workflows and measure lost time. You leave with the 3 places where automation and AI will matter most.",
         deliverables: [
-          "Detailed mapping of your current operational workflows",
-          "Quantified estimate of recoverable hours and operational costs",
-          "Comprehensive 3-to-7-page audit report with recommendations",
-          "Prioritized 30-day action plan (no-obligation quote)",
+          "A clear map of how your work runs today",
+          "An estimate of the hours and costs you can recover",
+          "A 3-to-7-page report with recommendations",
+          "A prioritized 30-day plan, with a no-obligation quote",
         ],
-        tags: ["60–120 min audit", "30-day roadmap", "ROI calculation", "Process mapping"],
+        tags: ["60–120 min audit", "30-day plan", "ROI estimate", "Process mapping"],
         cta: "Request a diagnostic",
-        waPrompt: "Hello Félicien, I would like to schedule a Digital & AI Diagnostic for my organization and discuss available slots.",
+        waPrompt: "Hello Félicien, I would like to book a Digital & AI Diagnostic for my organization. When are you available?",
         highlight: false,
       },
       {
         id: "automation",
         category: "core",
-        title: "Express Workflow Automation",
-        badge: "Rapid turnaround (7-10d)",
+        title: "Fast Workflow Automation",
+        badge: "Delivered in 7–10 days",
         pricingTag: "7–10 days",
         description:
-          "Eliminate repetitive manual data entry across Excel spreadsheets, Google Sheets, WhatsApp, ERPs, and mailboxes. Your reports and alerts run automatically.",
+          "No more copying data between Excel, Google Sheets, WhatsApp, your ERP and email. Your reports and alerts run on their own.",
         deliverables: [
-          "Automatic generation and scheduled delivery of periodic reports",
-          "Zero-re-entry bidirectional data sync across your tools",
-          "Automated stock threshold warnings and WhatsApp/email payment reminders",
-          "Thorough quality check and deployment in under 10 days",
+          "Periodic reports, generated and sent on schedule",
+          "Data kept in sync across your tools, with no re-entry",
+          "Stock alerts and payment reminders by WhatsApp or email",
+          "Tested and live in under 10 days",
         ],
-        tags: ["Zero data re-entry", "Auto reports", "WhatsApp alerts", "Ops workflows"],
+        tags: ["No re-entry", "Automatic reports", "WhatsApp alerts", "Daily operations"],
         cta: "Automate a workflow",
-        waPrompt: "Hello Félicien, I have repetitive manual tasks to automate and would like to negotiate a package that fits my budget.",
+        waPrompt: "Hello Félicien, I have repetitive tasks to automate. Could we discuss an offer that fits my budget?",
         highlight: false,
       },
       {
         id: "software",
         category: "core",
-        title: "Custom Web Systems & Core Platforms",
-        badge: "Core specialty & High reliability",
+        title: "Custom Web Platforms",
+        badge: "Core specialty",
         pricingTag: "Custom build",
         description:
-          "End-to-end design and engineering of custom web applications tailored to your business rules: HR, inventory, POS, accounting, education, or B2B portals.",
+          "Web software built around your own rules. HR, inventory, point of sale, accounting, schools or B2B portals.",
         deliverables: [
-          "Offline-First architecture: keep selling and operating without internet",
-          "Multi-currency (USD, CDF, EUR) & Mobile Money (M-Pesa, Orange, Airtel)",
-          "Secure containerized microservices architecture with high-performance DB",
-          "Clean ergonomic UI and comprehensive user training",
+          "Works offline: keep selling without internet",
+          "Multi-currency (USD, CDF, EUR) and Mobile Money (M-Pesa, Orange, Airtel)",
+          "A secure, containerized architecture with a fast database",
+          "A clear interface and full training for your team",
         ],
         tags: ["Spring Boot", "Next.js", "Offline POS", "Mobile Money", "PostgreSQL"],
-        cta: "Build your custom system",
-        waPrompt: "Hello Félicien, I have a custom web application project and would like to discuss specifications and negotiable pricing.",
+        cta: "Build your platform",
+        waPrompt: "Hello Félicien, I have a custom web application project. I would like to discuss the scope and pricing.",
         highlight: true,
       },
       {
         id: "ai",
         category: "core",
-        title: "AI Engineering, RAG & Autonomous Agents",
-        badge: "Cutting-edge expertise",
+        title: "AI Engineering, RAG & Agents",
+        badge: "Specialist expertise",
         pricingTag: "Custom quote",
         description:
-          "Integrate intelligent assistants and autonomous agents grounded in your private documents and databases, backed by strict guardrails and human oversight.",
+          "Assistants and agents that work from your own documents and data. Strict limits and human oversight come built in.",
         deliverables: [
-          "Private RAG: semantic search and question answering over private company documents",
-          "Autonomous agents equipped with tool use wired into internal business APIs",
-          "Strict guardrails: human-in-the-loop validation, auditing, and PII masking",
-          "Guaranteed confidentiality: absolute protection of your enterprise data",
+          "Private RAG: search and answers over your own documents",
+          "Agents that act through your internal business systems",
+          "Human approval, audit logs and personal-data masking",
+          "Confidentiality guaranteed for your company data",
         ],
-        tags: ["Document RAG", "AI agents", "Ethical guardrails", "LangGraph / LLM"],
-        cta: "Integrate AI in your tools",
-        waPrompt: "Hello Félicien, I want to integrate an AI solution or autonomous agent into my operations and discuss feasibility.",
+        tags: ["Document RAG", "AI agents", "Ethical safeguards", "LangGraph / LLM"],
+        cta: "Bring AI into your tools",
+        waPrompt: "Hello Félicien, I would like to bring an AI solution or agent into my operations. Can we discuss feasibility?",
         highlight: false,
       },
       {
         id: "sectors",
         category: "sector",
-        title: "Field-Proven Sectoral Solutions",
+        title: "Sector Solutions, Proven in the Field",
         badge: "SMEs · NGOs · Schools · Healthcare",
         pricingTag: "Ready to deploy",
         description:
-          "Pre-engineered software modules battle-tested on the ground in DR Congo to immediately meet the specific operational demands of your industry.",
+          "Ready-made modules, tested on the ground in DR Congo. They meet the needs of your sector from day one.",
         deliverables: [
-          "SMEs & Retail (SOSIDE Business): inventory, unified local storefront, and fast invoicing",
-          "NGOs & Donors (SOSIDE ONG): donor conventions, budget tracking, and SYCEBNL / US GAAP reports",
-          "Schools (SOSIDE School · GEVAPOM): tuition fee tracking, official PDF report cards, and payroll",
-          "Mining & Clinics (SOSIDE Mine · HMS): daily extraction & royalties or electronic patient records",
+          "SMEs & retail (SOSIDE Business): inventory, one local storefront, fast invoicing",
+          "NGOs & donors (SOSIDE ONG): grant agreements, budget tracking, SYCEBNL / US GAAP reports",
+          "Schools (SOSIDE School · GEVAPOM): tuition tracking, official PDF report cards, payroll",
+          "Mining & clinics (SOSIDE Mine · HMS): daily output and royalties, or electronic patient records",
         ],
         tags: ["SME & Retail", "Humanitarian NGOs", "Schools & Higher Ed", "Healthcare & Clinics"],
-        cta: "Explore sector solution",
-        waPrompt: "Hello Félicien, I am interested in deploying your sector-specific solution (SME / NGO / School / Clinic).",
+        cta: "Explore sector solutions",
+        waPrompt: "Hello Félicien, I am interested in your solution for my sector (SME / NGO / School / Clinic).",
         highlight: false,
       },
       {
         id: "maintenance",
         category: "core",
-        title: "Maintenance, Monitoring & Ongoing Support",
-        badge: "Long-term peace of mind",
+        title: "Maintenance, Monitoring & Support",
+        badge: "Lasting peace of mind",
         pricingTag: "Flexible plan",
         description:
-          "Post-launch, we safeguard your software infrastructure: automated cloud backups, proactive server monitoring, security patches, and rapid technical support.",
+          "After launch, we look after your software. That means automatic backups, server monitoring, security patches and fast support.",
         deliverables: [
-          "Daily offsite backups and automated disaster recovery plans",
-          "Continuous 24/7 monitoring and uptime/performance telemetry",
-          "Priority WhatsApp & email tech support with a written SLA commitment",
-          "Regular security updates and minor feature upgrades included",
+          "Daily offsite backups and a disaster recovery plan",
+          "24/7 monitoring of uptime and performance",
+          "Priority support on WhatsApp and email, under a written SLA",
+          "Regular security updates and small improvements included",
         ],
         tags: ["24/7 monitoring", "Cloud backups", "Guaranteed SLA", "Responsive support"],
-        cta: "Secure your infrastructure",
-        waPrompt: "Hello Félicien, I would like to set up an infrastructure maintenance and support agreement for my organization.",
+        cta: "Protect your system",
+        waPrompt: "Hello Félicien, I would like a maintenance and support agreement for my organization.",
         highlight: false,
       },
     ],
     methodTitle: "How we work",
-    methodSubtitle: "A 4-step framework built on clear scopes, guaranteed outcomes, and transparent communication.",
+    methodSubtitle: "Four steps. A clear scope, clear results and open communication.",
     methodSteps: [
       {
         number: "01",
-        title: "Diagnostic & Scoping",
+        title: "Diagnostic & Scope",
         description:
-          "We map your actual workflows, calculate potential gains, and define an exact project scope.",
+          "We map your real workflows, estimate the gains and set a precise scope.",
       },
       {
         number: "02",
         title: "Proposal & Negotiation",
         description:
-          "An actionable roadmap and a quote negotiated to match your budget, with zero hidden surprises.",
+          "A clear plan and a quote agreed to fit your budget. No hidden costs.",
       },
       {
         number: "03",
         title: "Build & Acceptance",
         description:
-          "Iterative delivery, real-world user acceptance testing, and hands-on staff training prior to release.",
+          "We deliver in stages, test with real users and train your staff before launch.",
       },
       {
         number: "04",
         title: "Monitoring & SLA",
         description:
-          "Proactive maintenance, backups, and ongoing engineering support backed by a formal Service Level Agreement.",
+          "Maintenance, backups and ongoing support, under a formal service agreement (SLA).",
       },
     ],
     guardrail: {
-      title: "AI and technology with safety guardrails",
+      title: "AI and technology, with safeguards",
       description:
-        "Every assistant and automated workflow operates within strictly bounded permissions. We systematically enforce human approval for critical decisions, end-to-end data encryption, audit logging, and absolute confidentiality of sensitive organizational data.",
+        "Every assistant and automation works within strict limits. Critical decisions always need human approval. Data is encrypted end to end, actions are logged, and sensitive information stays confidential.",
     },
     ctaBanner: {
-      title: "Let's talk about your project or the first process to automate.",
+      title: "Let’s talk about your project, or the first task to automate.",
       description:
-        "Tell us what takes up the most time or the system you need built. All pricing is negotiable and we design an engagement tailored to your reality.",
+        "Tell us what takes the most time, or what you need built. Pricing is open to discussion, and the offer fits your situation.",
       waButton: "Chat on WhatsApp",
       emailButton: "Describe my project",
-      waMessage: "Hello Félicien, I would like to discuss your services and receive a customized proposal.",
+      waMessage: "Hello Félicien, I would like to discuss your services and receive a tailored proposal.",
     },
   },
 
   ecosystem: {
     kicker: "SOSIDE Ecosystem",
     title: "Platforms built",
-    titleAccent: "and live in production.",
+    titleAccent: "and live today.",
     intro:
-      "Beyond client consulting, I build and operate the SOSIDE ecosystem — a suite of specialized digital platforms and services engineered for businesses, schools, NGOs, mining operations, and retail in DR Congo.",
+      "Beyond client work, I build and run the SOSIDE ecosystem. It is a suite of platforms for businesses, schools, NGOs, mining and retail in DR Congo.",
     hub: {
       badge: "Main ecosystem · Live",
       title: "SOSIDE — Solution side with AI",
       description:
-        "An international solutions ecosystem uniting technology, artificial intelligence, consulting, project management, sustainable impact (SDG/ESG), and incubation around one goal: measurable operational outcomes.",
+        "An international ecosystem that brings together technology, AI, consulting, project management, sustainable impact (SDG/ESG) and incubation. One goal: measurable results.",
       divisionsLabel: "6 strategic divisions",
       cta: "Explore www.soside.org",
     },
@@ -337,30 +337,34 @@ export const en = {
       laptops: "Laptops & PCs",
       accessories: "Displays & gear",
       smartphones: "Smartphones",
+      pos: "Till & stock",
+      market: "Marketplace",
+      storeHome: "Home",
+      storeCatalog: "Catalog",
     } as Record<string, string>,
     items: {
       business: {
         name: "SOSIDE Business",
-        subtitle: "Local shops & unified checkout",
+        subtitle: "Local shops, one checkout",
         badge: "Commerce · Marketplace",
         description:
-          "Local shops near you in a single basket. Customers order without creating an account and pay on delivery, while merchants manage catalogs and orders by city.",
-        tags: ["Unified basket", "Pay on delivery", "No-account checkout", "Local retail"],
+          "Nearby shops, in a single basket. Customers order without an account and pay on delivery. Merchants manage catalogs and orders by city.",
+        tags: ["One basket", "Pay on delivery", "No account needed", "Local retail"],
       },
       school: {
         name: "SOSIDE School",
-        subtitle: "Offline-first school management (DRC)",
+        subtitle: "School management that works offline (DRC)",
         badge: "Education · Offline-First",
         description:
-          "Complete school operations even without internet: 6-step enrollment, Excel import, grades & official PDF report cards, class promotion, USD/CDF fees, attendance, and staff payroll.",
-        tags: ["Offline-first", "Official PDF cards", "USD & CDF fees", "Role-based access"],
+          "Run the whole school, even without internet. Enrollment in 6 steps, Excel import, grades and official PDF report cards. Also class promotion, fees in USD and CDF, attendance and payroll.",
+        tags: ["Works offline", "Official PDF cards", "USD & CDF fees", "Role-based access"],
       },
       ong: {
         name: "SOSIDE ONG",
         subtitle: "NGO accounting & donor reporting",
         badge: "Non-Profit · SYCEBNL & US GAAP",
         description:
-          "End-to-end accounting from field to HQ: donor grants, line-by-line budget execution, multi-currency cashbooks, member contributions, and audit-ready SYCEBNL / US GAAP statements.",
+          "Accounting from the field to headquarters. Donor grants, line-by-line budgets, multi-currency cashbooks and member contributions. Statements ready for audit, in SYCEBNL or US GAAP.",
         tags: ["SYCEBNL · US GAAP", "Donor grants", "Offline sync", "Windows & Android"],
       },
       mine: {
@@ -368,7 +372,7 @@ export const en = {
         subtitle: "Mining operations & compliance",
         badge: "Mining · Mines & SAEMAPE",
         description:
-          "Built for mining cooperatives and companies across one or multiple sites: daily production lots & grades, Mobile Money cashbooks, Mines & SAEMAPE royalties, partnerships, and official reports.",
+          "For mining cooperatives and companies, on one site or many. Daily production lots and grades, Mobile Money cashbooks, Mines & SAEMAPE royalties. Also partnerships and official reports.",
         tags: ["Daily production", "Mines & SAEMAPE", "Mobile Money", "Offline field app"],
       },
       store: {
@@ -376,7 +380,7 @@ export const en = {
         subtitle: "Laptops, smartphones & gadgets",
         badge: "E-commerce · Goma · Bukavu · Uvira",
         description:
-          "Authentic, tested, and warrantied laptops, smartphones (iPhone, Google Pixel, Samsung), and accessories at competitive prices — delivered in 24–48h across Goma, Bukavu, and Uvira with pay on delivery.",
+          "Authentic laptops, smartphones (iPhone, Google Pixel, Samsung) and accessories, tested and under warranty, at competitive prices. Delivered in 24–48h in Goma, Bukavu and Uvira. You pay on delivery.",
         tags: ["Laptops & PCs", "Smartphones", "24–48h delivery", "Pay on delivery"],
       },
     },
@@ -384,19 +388,19 @@ export const en = {
 
   experience: {
     kicker: "Experience",
-    title: "Where I've",
-    titleAccent: "made an impact.",
+    title: "Where I’ve",
+    titleAccent: "made a difference.",
     items: {
       soside: {
         role: "Founder & Lead Software Engineer",
         period: "2024 — Present",
         location: "Bukavu",
         description:
-          "Technical and strategic leadership of a software company serving institutional clients — from architecture to delivery, now including AI integration.",
+          "Technical and strategic lead of a software company for institutional clients. From architecture to delivery, now including AI.",
         achievements: [
-          "Delivered 3 major B2B platforms with 100% adoption among launch clients by leading an agile team and standardizing CI/CD pipelines.",
-          "Cut time-to-market by 40% — measured by shorter release cycles — by moving products to a containerized microservices architecture on Docker.",
-          "Leading the integration of AI solutions for institutional clients: LLM assistants and agent workflows with evaluation and human review built in.",
+          "Delivered 3 major B2B platforms, with 100% adoption among launch clients. I led an agile team and standardized the CI/CD pipelines.",
+          "Cut time-to-market by 40%, measured by shorter release cycles. The key was a move to containerized microservices on Docker.",
+          "Leading AI integration for institutional clients: LLM assistants and agent workflows, with evaluation and human review built in.",
         ],
       },
       aumsoft: {
@@ -404,10 +408,10 @@ export const en = {
         period: "Dec 2024 — Present",
         location: "Bukavu",
         description:
-          "I lead products from brief to production: planning and delivery, the design system, the system architecture and the database models.",
+          "I lead products from brief to production. I own planning, delivery, the design system, the architecture and the database models.",
         achievements: [
-          "Led HMS Elite (hospital operations), Maago (marketplace and offline POS) and Sili Kivu Hub (community platform) end to end — owning the design system, system architecture and database modeling for each.",
-          "Architected multi-university information systems handling 10,000+ concurrent student records with a reactive backend and a tuned database layer.",
+          "Led HMS Elite (hospital operations), Maago (marketplace and offline POS) and Sili Kivu Hub (community platform) end to end. For each, I owned the design system, architecture and database model.",
+          "Designed information systems for several universities, handling 10,000+ student records at once. They run on a reactive backend and a tuned database.",
         ],
       },
       gevapom: {
@@ -415,10 +419,10 @@ export const en = {
         period: "2024",
         location: "Bukavu",
         description:
-          "Data management and IT support for an education NGO — led the digital transformation of 8 schools.",
+          "Data and IT support for an education NGO. I led the digital transformation of 8 schools.",
         achievements: [
-          "Digitized 100% of school administrative processes, cutting administrative time by 60% with automated tracking tools.",
-          "Trained 50+ teachers to adopt the new digital workflows.",
+          "Digitized 100% of school administration and cut admin time by 60%, with automated tracking tools.",
+          "Trained 50+ teachers in the new digital workflows.",
         ],
       },
       gdsc: {
@@ -426,7 +430,7 @@ export const en = {
         period: "2023",
         location: "Bukavu",
         description:
-          "Led one of the largest developer communities in Eastern Congo and organized DevFest KIVU 2023.",
+          "Led one of the largest developer communities in Eastern Congo. Organized DevFest KIVU 2023.",
         achievements: [
           "Brought 200+ developers together at DevFest KIVU 2023 and coordinated 20+ technical training sessions.",
         ],
@@ -438,7 +442,7 @@ export const en = {
     kicker: "Selected work",
     title: "Case studies in",
     titleAccent: "critical systems.",
-    intro: "Platforms where security, scale and clarity are non-negotiable.",
+    intro: "Platforms where security, scale and clarity are not optional.",
     labels: { challenge: "Challenge", architecture: "Architecture", impact: "Impact" },
     statLabels: {
       interop: "Interoperability",
@@ -469,64 +473,64 @@ export const en = {
         title: "HMS Elite",
         subtitle: "Hospital operating system",
         challenge:
-          "Give clinics and hospitals one secure system for the whole patient journey — admission, consultations, lab, billing and staff — while staying interoperable with existing medical software and the national ANICNS ecosystem.",
+          "One secure system for clinics and hospitals, across the whole patient journey: admission, consultations, lab, billing and staff. It also had to work with existing medical software and the national ANICNS ecosystem.",
         architecture:
-          "A multi-tenant platform with real-time updates, attribute-based access control, and HL7 / FHIR and REST bridges to medical records, the lab (LIS) and billing.",
+          "A multi-tenant platform with live updates and fine-grained access control. HL7 / FHIR and REST bridges connect it to medical records, the lab (LIS) and billing.",
         impact:
-          "Care teams work from one unified patient record and executives from live dashboards, on a platform with AES-256 encryption at rest, TLS 1.3 in transit and an immutable audit trail of every action.",
+          "Care teams share one patient record. Managers follow live dashboards. Data is encrypted with AES-256 at rest and TLS 1.3 in transit, and every action leaves a permanent audit trail.",
       },
       maago: {
         title: "Maago",
         subtitle: "Marketplace, back-office and offline point of sale",
         challenge:
-          "Bring local shops in DR Congo online — and give merchants tools that keep selling through network outages, across several currencies and with mobile money.",
+          "Bring local shops in DR Congo online. Give merchants tools that keep selling through network outages, in several currencies and with mobile money.",
         architecture:
-          "A web platform for the marketplace and merchant back-office with real-time events, plus a desktop point of sale that works offline and syncs when the network returns.",
+          "A web platform for the marketplace and the merchant back-office, with live events. A desktop point of sale works offline and syncs when the network returns.",
         impact:
-          "Merchants track stock per shop and branch, issue VAT receipts and credit sales, and price in USD, CDF or EUR at their own rate; buyers pay with M-Pesa, Orange Money or Airtel Money. The POS is live; the marketplace opens soon.",
+          "Merchants track stock per shop and branch, issue VAT receipts and sell on credit. They price in USD, CDF or EUR at their own rate. Buyers pay with M-Pesa, Orange Money or Airtel Money. The POS is live; the marketplace opens soon.",
       },
       silikivu: {
         title: "Sili Kivu Hub",
         subtitle: "Community management platform",
-        challenge: "Give organizations one place to run their community: members, roles, discussions, events and shared resources.",
-        architecture: "Role-based access for members, admins, guests and co-ops, with real-time discussions.",
-        impact: "A branded community hub an organization can launch end to end — from sign-up to events.",
+        challenge: "One place for an organization to run its community: members, roles, discussions, events and shared resources.",
+        architecture: "Access by role for members, admins, guests and co-ops, with live discussions.",
+        impact: "A branded community hub an organization can launch end to end, from sign-up to events.",
       },
       ums: {
         title: "UMS — University Management System",
         subtitle: "Multi-tenant SaaS for academic administration",
         challenge:
-          "Host many independent universities on one shared platform — with strict data isolation, per-institution configuration and resilience during enrolment and exam peaks.",
+          "Host many independent universities on one shared platform. Each needs strict data isolation, its own settings and stability during enrolment and exam peaks.",
         architecture:
-          "A tenant-per-schema database model: requests are routed dynamically by tenant ID, and every environment is containerized.",
+          "One database schema per university (tenant). Requests are routed by tenant ID, and every environment runs in containers.",
         impact:
-          "100% data isolation between institutions and a sharp drop in infrastructure costs, thanks to dynamic tenant routing, tuned connection pools and standardized containers.",
+          "100% data isolation between institutions, and much lower infrastructure costs. This comes from dynamic tenant routing, tuned connection pools and standard containers.",
       },
       pgcc: {
         title: "PGCC — Congolese Citizen Management Portal",
         subtitle: "Digital identity and secure public services",
         challenge:
-          "Design a centralized digital identity system that manages sensitive citizen records — biometrics included — securely, fluidly and with resilience against interception.",
+          "A central digital identity system for sensitive citizen records, biometrics included. It had to be secure, smooth and resistant to interception.",
         architecture:
-          "A decoupled Spring Boot backend and a fast Next.js frontend, with biometric validation pipelines and optimized relational storage in PostgreSQL.",
+          "A separate Spring Boot backend and a fast Next.js frontend. Biometric validation pipelines and optimized relational storage in PostgreSQL.",
         impact:
-          "Sub-200 ms responses and strong cryptographic compliance through end-to-end AES-256-GCM encryption, hardened hashing for biometric data and a highly available REST API.",
+          "Responses under 200 ms. End-to-end AES-256-GCM encryption, hardened hashing for biometric data and a highly available REST API.",
       },
       mazingira: {
         title: "Mazingira Safi",
         subtitle: "Data-driven urban sanitation logistics",
         challenge:
-          "Make waste collection and environmental monitoring more efficient across an entire city — using data instead of guesswork.",
+          "Make waste collection and environmental monitoring more efficient across a whole city. Use data instead of guesswork.",
         architecture:
-          "A full-stack app combining real-time geolocation, predictive analysis of waste flows and a minimalist analytics dashboard.",
+          "A full-stack app with live geolocation, waste-flow forecasting and a minimal analytics dashboard.",
         impact:
-          "More efficient collection rounds, driven by route-optimization algorithms and real-time tracking interfaces.",
+          "More efficient collection rounds, thanks to route optimization and live tracking.",
       },
       citizen: {
         title: "Citizen Management",
         subtitle: "Angular front-end for citizen records",
-        challenge: "Give administrators a fast way to search and manage large citizen datasets.",
-        architecture: "Angular with RxJS state streams and Material UI components.",
+        challenge: "A fast way for administrators to search and manage large citizen datasets.",
+        architecture: "Angular, with RxJS state streams and Material UI components.",
         impact: "An open-source reference front-end for citizen data management.",
       },
     },
@@ -534,12 +538,12 @@ export const en = {
 
   skills: {
     kicker: "Skills",
-    title: "A toolkit for",
-    titleAccent: "the full lifecycle.",
+    title: "Tools for",
+    titleAccent: "every stage.",
     categories: [
       {
         name: "AI Engineering",
-        description: "LLM features that are measurable and safe.",
+        description: "AI features that are measurable and safe.",
         items: [
           "Claude & OpenAI APIs",
           "RAG",
@@ -554,7 +558,7 @@ export const en = {
       },
       {
         name: "AI Agent Management",
-        description: "Agents with clear scopes, oversight and metrics.",
+        description: "Agents with clear limits, oversight and metrics.",
         items: [
           "Multi-agent orchestration",
           "Tool use & function calling",
@@ -562,19 +566,19 @@ export const en = {
           "Human-in-the-loop",
           "Guardrails & red-teaming",
           "Tracing & observability",
-          "Cost & latency governance",
+          "Cost & latency control",
         ],
         highlight: true,
       },
       {
         name: "Architecture & DevOps",
-        description: "Systems designed to scale and to last.",
+        description: "Systems built to grow and to last.",
         items: ["System architecture", "Database modeling", "Distributed systems", "Microservices", "Multi-tenant SaaS", "Real-time (WebSockets)", "Offline-first sync", "HL7 / FHIR", "Docker", "CI/CD"],
         highlight: false,
       },
       {
         name: "Product & Design",
-        description: "From brief to shipped product.",
+        description: "From brief to finished product.",
         items: ["Project management (Agile / Scrum)", "Design systems", "UI/UX design", "Data modeling (UML, Merise)", "Technical leadership"],
         highlight: false,
       },
@@ -608,7 +612,7 @@ export const en = {
         degree: "Licence in Management Computing (L1–L2)",
         school: "Institut Supérieur Pédagogique de Bukavu",
         period: "2023 — 2025",
-        description: "Specialization in software development and information systems.",
+        description: "Software development and information systems.",
       },
       {
         degree: "Graduat in Management Computing (G1–G3)",
@@ -651,34 +655,34 @@ export const en = {
     title: "Tools I build",
     titleAccent: "for makers.",
     intro:
-      "Free tools from my own workflow — brand kits for marketplaces, SVG generators, motion and design utilities. Everything runs in your browser.",
+      "Free tools from my own workflow: brand kits, SVG generators, motion and design utilities. Everything runs in your browser.",
     open: "Open the Lab",
     openTool: "Open tool",
     back: "All tools",
     tools: {
       "logo-generator": {
         name: "Logo & Brand Generator",
-        description: "Name, symbol, typography, brand colours: the studio composes professional, fully editable logos, then rolls them out to flyers, brochures and social posts. Full ZIP pack.",
+        description: "Name, symbol, typeface and brand colours. The studio composes editable logos, then extends them to flyers, brochures and social posts. Full ZIP pack.",
       },
       "brand-kit": {
         name: "Brand kit & marketplace",
-        description: "Drop a logo and colors: get a brand chart, store visuals, social posts and demo catalogue data.",
+        description: "Drop in a logo and colours. Get a brand chart, store visuals, social posts and demo catalogue data.",
       },
       "app-icon": {
         name: "App Icon & Logo Studio",
-        description: "SOSIDE PAY engine ported to TypeScript: continuous Apple superellipse squircles, payment cards, mascots, multi-icon combiner, complete exports (iOS, Android, macOS, Web) & card motion.",
+        description: "The SOSIDE PAY engine, ported to TypeScript. Apple-style squircles, payment cards, mascots and icon sets. Exports for iOS, Android, macOS and Web, plus card motion.",
       },
       mascot: {
         name: "Mascot Generator",
-        description: "Design brand mascot avatars with diverse styles (minimalist, 3D render, artistic sketch, cyberpunk), customizable personality traits, AI image prompt compiler, and high-res asset exports.",
+        description: "Design brand mascots in many styles: minimalist, 3D, sketch, cyberpunk. Set personality traits, build AI image prompts and export in high resolution.",
       },
       svg: {
         name: "SVG generator",
-        description: "Blobs, layered waves, seamless patterns and grainy mesh gradients — export SVG, PNG or CSS.",
+        description: "Blobs, layered waves, tileable patterns and grainy gradients. Export as SVG, PNG or CSS.",
       },
       motion: {
         name: "Motion Studio",
-        description: "A real motion-design studio in the browser: import and combine vectors, animate them on a keyframe timeline, export MP4/WebM video or animated SVG.",
+        description: "A motion-design studio in the browser. Import vectors and animate them on a keyframe timeline. Export MP4/WebM video or animated SVG.",
       },
       design: {
         name: "Design utilities",
@@ -691,42 +695,42 @@ export const en = {
     kicker: "FAQ",
     title: "The answers",
     titleAccent: "before you commit.",
-    intro: "What decision-makers ask me most before starting a project.",
+    intro: "What decision-makers ask most before a project.",
     items: [
       {
         q: "How much does a project cost?",
-        a: "It depends on scope: a diagnostic, a targeted automation and a full platform don't cost the same. After a first call with no commitment, you get a detailed quote fitted to your budget, with no hidden fees.",
+        a: "It depends on scope. A diagnostic, an automation and a full platform differ in cost. After a first call with no commitment, you get a detailed quote that fits your budget. No hidden fees.",
       },
       {
         q: "How long does delivery take?",
-        a: "A targeted automation ships in 7 to 10 days. A custom platform is built in stages: you test a first version early, then modules are added milestone by milestone.",
+        a: "A targeted automation takes 7 to 10 days. A custom platform comes in stages. You test a first version early, then modules follow, milestone by milestone.",
       },
       {
         q: "What if the internet goes down?",
-        a: "The software is built offline-first: sales, data entry and checkout keep running without a network and sync automatically when the connection returns.",
+        a: "The software is built to work offline. Sales, data entry and checkout keep running. Everything syncs when the connection returns.",
       },
       {
         q: "Does my data stay confidential?",
-        a: "Yes. Encrypted data, logged access, and AI assistants that only reach what you authorise, with human approval for any critical decision — under strict professional confidentiality.",
+        a: "Yes. Data is encrypted and access is logged. AI assistants reach only what you allow, and critical decisions need human approval. Strict professional confidentiality applies.",
       },
       {
         q: "What happens after delivery?",
-        a: "Your team is trained, then you choose a support plan: daily backups, monitoring, security patches and WhatsApp & email support backed by a written SLA.",
+        a: "Your team is trained first. Then you choose a support plan: daily backups, monitoring, security patches, and WhatsApp and email support under a written SLA.",
       },
       {
         q: "Do you work outside Bukavu?",
-        a: "Yes. I work with organisations in Goma, Kinshasa, Lubumbashi and across the French-speaking world, remotely, with on-site visits possible depending on the project.",
+        a: "Yes. I work remotely with organisations in Goma, Kinshasa, Lubumbashi and across the French-speaking world. On-site visits are possible, depending on the project.",
       },
       {
-        q: "I'm not technical — is that a problem?",
-        a: "Not at all. You describe your pain points in your own words; I turn them into a solution, estimate the gains and explain every choice without jargon.",
+        q: "I’m not technical. Is that a problem?",
+        a: "Not at all. You describe the problem in your own words. I turn it into a solution, estimate the gains and explain each choice plainly.",
       },
     ],
   },
 
   brief: {
     title: "Describe your project",
-    subtitle: "4 questions, 30 seconds. Your message is ready to send on WhatsApp or by email.",
+    subtitle: "4 questions, 30 seconds. Your message is then ready for WhatsApp or email.",
     name: "Your name",
     org: "Organisation (optional)",
     need: "What do you need?",
@@ -739,8 +743,8 @@ export const en = {
     placeholder: "e.g. we track school fees in Excel and want automatic receipts and follow-up…",
     send: "Send on WhatsApp",
     sendEmail: "By email",
-    note: "Nothing is stored on this site: the message opens in your WhatsApp or email app.",
-    greeting: "Hello Félicien, I'm reaching out from your website.",
+    note: "Nothing is stored on this site. The message opens in your WhatsApp or email app.",
+    greeting: "Hello Félicien, I’m writing from your website.",
     fields: {
       name: "Name",
       org: "Organisation",
@@ -756,13 +760,13 @@ export const en = {
 
   contact: {
     kicker: "Contact",
-    title: "Let's talk about",
+    title: "Let’s talk about",
     titleAccent: "your project.",
     description:
-      "Describe what you need in 30 seconds: the message lands straight in my WhatsApp. Recruiters and technical partners: email and CV are right below.",
+      "Describe your need in 30 seconds. The message goes straight to my WhatsApp. Recruiters and technical partners: my email and CV are just below.",
     cta: "Send an email",
     copy: "Copy email",
-    copied: "Copied!",
+    copied: "Copied",
     emailLabel: "Email",
     phoneLabel: "Phone",
     localTime: "Local time in Bukavu",
@@ -778,11 +782,11 @@ export const en = {
   cv: {
     download: "Download CV",
     generating: "Preparing…",
-    error: "Couldn't generate the PDF. Please try again.",
+    error: "The PDF could not be generated. Please try again.",
     headline: "Software & AI Engineer · Project Manager · AI Agent Manager",
     profileTitle: "Profile",
     profile:
-      "Founder of SOSIDE COMPANY SAS, and project manager and software & AI engineer at Aumsoft Technology, where I own design systems, system architecture and database modeling. I design secure distributed platforms — digital identity (PGCC), hospital software (HMS Elite), university SaaS (UMS), commerce and offline POS (Maago) — and bring LLM features and AI agents into production with evaluation, guardrails and human oversight. Spring Boot, React, Next.js, PostgreSQL, Docker.",
+      "Founder of SOSIDE COMPANY SAS. Project manager and software & AI engineer at Aumsoft Technology, where I own design systems, system architecture and database modeling. I design secure distributed platforms: digital identity (PGCC), hospital software (HMS Elite), university SaaS (UMS), and commerce with offline POS (Maago). I bring LLM features and AI agents into production, with evaluation, guardrails and human oversight. Spring Boot, React, Next.js, PostgreSQL, Docker.",
     experienceTitle: "Experience",
     projectsTitle: "Selected projects",
     skillsTitle: "Skills",
@@ -795,7 +799,7 @@ export const en = {
 
   notFound: {
     title: "This page drifted out of orbit.",
-    body: "The link may be broken or the page may have moved.",
+    body: "The link may be broken, or the page has moved.",
     back: "Back to home",
   },
 }

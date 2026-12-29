@@ -17,7 +17,7 @@ export function Education({ t }: { t: Dictionary }) {
 
       <div className="mt-14 grid gap-5 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
-          <Spotlight className="card h-full rounded-3xl p-7 md:p-9">
+          <Spotlight className="card h-full rounded-xl p-7 md:p-9">
             <ol className="space-y-8">
               {t.education.items.map((item) => (
                 <li key={item.degree} className="grid gap-2 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
@@ -40,7 +40,7 @@ export function Education({ t }: { t: Dictionary }) {
             </h3>
             <ul className="mt-5 grid gap-4 sm:grid-cols-2">
               {t.education.certifications.map((cert) => (
-                <li key={cert.name} className="rounded-2xl border border-line p-4">
+                <li key={cert.name} className="rounded-lg border border-line p-4">
                   <p className="text-[14px] font-medium leading-snug">{cert.name}</p>
                   <p className="mt-2 font-mono text-[11px] tracking-wide text-subtle-foreground">
                     {cert.provider} · {cert.year}
@@ -53,7 +53,7 @@ export function Education({ t }: { t: Dictionary }) {
 
         <div className="grid gap-5 lg:col-span-5">
           <Reveal delay={0.08}>
-            <figure className="card overflow-hidden rounded-3xl p-2">
+            <figure className="card overflow-hidden rounded-xl p-2">
               <div className="relative aspect-[638/312] overflow-hidden rounded-[1.1rem]">
                 <Image
                   src="/images/community-training.jpg"
@@ -68,7 +68,7 @@ export function Education({ t }: { t: Dictionary }) {
           </Reveal>
 
           <Reveal delay={0.16}>
-            <Spotlight className="card rounded-3xl p-7">
+            <Spotlight className="card rounded-xl p-7">
               <h3 className="flex items-center gap-2 text-[15px] font-semibold">
                 <Languages className="size-[18px] text-accent" aria-hidden />
                 {t.education.languagesTitle}

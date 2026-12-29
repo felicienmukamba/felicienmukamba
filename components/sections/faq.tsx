@@ -18,7 +18,7 @@ export function Faq({ t }: { t: Dictionary }) {
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <SectionHeading id="faq-title" index="10" kicker={faq.kicker} title={faq.title} accent={faq.titleAccent} intro={faq.intro} />
         <Reveal>
-          <ul className="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
+          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
             {faq.items.map((item, i) => (
               <li key={item.q}>
                 <details className="group" open={i === 0}>

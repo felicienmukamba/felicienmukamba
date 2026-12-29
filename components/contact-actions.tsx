@@ -21,7 +21,7 @@ export function CopyEmailButton({ copy, copied }: { copy: string; copied: string
     <button
       type="button"
       onClick={onCopy}
-      className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-5 text-[15px] font-medium transition-colors hover:bg-surface-2"
+      className="inline-flex h-12 items-center gap-2 rounded-[9px] border border-line-strong px-5 text-[15px] font-medium transition-colors hover:bg-surface-2"
     >
       {done ? <Check className="size-4 text-success" aria-hidden /> : <Copy className="size-4" aria-hidden />}
       <span aria-live="polite">{done ? copied : copy}</span>

@@ -57,7 +57,7 @@ export function ProjectBrief({ b }: { b: Brief }) {
   }
 
   return (
-    <div id="brief" className="mx-auto mt-12 max-w-3xl scroll-mt-28 rounded-[1.75rem] border border-line bg-background/70 p-5 text-left shadow-[var(--shadow-card)] backdrop-blur md:p-8">
+    <div id="brief" className="mx-auto mt-12 max-w-3xl scroll-mt-28 rounded-xl border border-line bg-background/70 p-5 text-left shadow-[var(--shadow-card)] backdrop-blur md:p-8">
       <h3 className="text-xl font-semibold tracking-[-0.02em] md:text-2xl">{b.title}</h3>
       <p className="mt-1.5 text-[14px] text-muted-foreground">{b.subtitle}</p>
 

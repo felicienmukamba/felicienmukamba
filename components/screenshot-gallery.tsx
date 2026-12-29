@@ -15,7 +15,7 @@ export function ScreenshotGallery({ shots, alt, groupLabel }: { shots: GallerySh
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="overflow-hidden rounded-[1.4rem] border border-line bg-surface-2">
+      <div className="overflow-hidden rounded-xl border border-line bg-surface-2">
         <div className="flex h-9 shrink-0 items-center gap-3 border-b border-line px-4">
           <span aria-hidden className="flex gap-1.5">
             <span className="size-2.5 rounded-full bg-[#ff5f57]" />

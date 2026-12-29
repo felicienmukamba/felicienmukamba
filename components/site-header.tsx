@@ -179,7 +179,7 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
             </div>
             <a
               href={`${base}#brief`}
-              className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-foreground px-4 text-[13px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] sm:inline-flex"
+              className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-[9px] bg-foreground px-4 text-[13px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] sm:inline-flex"
             >
               {labels.cta}
             </a>
@@ -231,7 +231,7 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
                   <LanguageSwitch lang={lang} hash={path ? "" : hash} path={path} label={labels.language} />
                   <CvDownloadButton lang={lang} labels={labels.cv} variant="compact" />
                   <DrawerClose asChild>
-                    <a href={`${base}#brief`} className="inline-flex h-11 w-full items-center justify-center rounded-full bg-foreground text-[15px] font-medium text-background">
+                    <a href={`${base}#brief`} className="inline-flex h-11 w-full items-center justify-center rounded-[9px] bg-foreground text-[15px] font-medium text-background">
                       {labels.cta}
                     </a>
                   </DrawerClose>

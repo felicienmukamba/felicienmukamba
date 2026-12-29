@@ -56,7 +56,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
 
       {/* Negotiable pricing highlight banner */}
       <Reveal className="mt-10">
-        <div className="relative overflow-hidden rounded-3xl border border-accent/40 bg-gradient-to-br from-accent-soft via-surface to-surface-2 p-6 md:p-8">
+        <div className="relative overflow-hidden rounded-xl border border-accent/40 bg-gradient-to-br from-accent-soft via-surface to-surface-2 p-6 md:p-8">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-40" />
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-3xl space-y-3">
@@ -75,7 +75,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
               href={whatsappUrl(services.ctaBanner.waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-foreground px-6 text-[14px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+              className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[9px] bg-foreground px-6 text-[14px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
             >
               <MessageSquare className="size-4" aria-hidden />
               {services.negotiableNotice.cta}
@@ -133,7 +133,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
             <Reveal key={item.id} delay={i * 0.06} className="h-full">
               <Spotlight
                 className={cn(
-                  "card flex h-full flex-col justify-between rounded-3xl p-7 transition-all duration-300",
+                  "card flex h-full flex-col justify-between rounded-xl p-7 transition-all duration-300",
                   item.highlight && "border-accent/40 bg-[linear-gradient(160deg,var(--accent-soft),transparent_65%)]",
                 )}
               >
@@ -142,7 +142,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={cn(
-                        "grid size-11 place-items-center rounded-2xl border",
+                        "grid size-11 place-items-center rounded-lg border",
                         item.highlight
                           ? "border-accent/40 bg-accent text-accent-foreground"
                           : "border-line bg-surface-2 text-foreground",
@@ -198,7 +198,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        "group flex w-full items-center justify-between rounded-2xl px-4 py-2.5 text-[13px] font-medium transition-colors",
+                        "group flex w-full items-center justify-between rounded-lg px-4 py-2.5 text-[13px] font-medium transition-colors",
                         item.highlight
                           ? "bg-foreground text-background hover:opacity-90"
                           : "border border-line bg-surface-2/60 text-foreground hover:bg-surface-2",
@@ -231,7 +231,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.methodSteps.map((step, i) => (
             <Reveal key={step.number} delay={i * 0.08} className="h-full">
-              <Spotlight className="card h-full rounded-2xl p-6">
+              <Spotlight className="card h-full rounded-lg p-6">
                 <span className="font-mono text-sm font-semibold text-accent">
                   {step.number}
                 </span>
@@ -248,7 +248,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
 
         {/* Guardrail Box */}
         <Reveal delay={0.2} className="mt-6">
-          <div className="flex items-start gap-4 rounded-2xl border border-line bg-surface-2/50 p-5 md:p-6">
+          <div className="flex items-start gap-4 rounded-lg border border-line bg-surface-2/50 p-5 md:p-6">
             <ShieldCheck className="mt-1 size-6 shrink-0 text-accent" aria-hidden />
             <div>
               <h4 className="text-[15px] font-semibold text-foreground">
@@ -264,7 +264,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
 
       {/* Final Action Callout */}
       <Reveal delay={0.25} className="mt-14">
-        <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface p-8 text-center md:p-12">
+        <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-8 text-center md:p-12">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-50" />
           <div className="relative mx-auto max-w-2xl">
             <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">
@@ -278,7 +278,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
                 href={whatsappUrl(services.ctaBanner.waMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+                className="group inline-flex h-12 items-center gap-2 rounded-[9px] bg-foreground px-6 text-[15px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
               >
                 <MessageSquare className="size-4" aria-hidden />
                 {services.ctaBanner.waButton}
@@ -286,7 +286,7 @@ export function Services({ lang, t }: { lang: Locale; t: Dictionary }) {
               </a>
               <a
                 href="#brief"
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong bg-surface-2/60 px-6 text-[15px] font-medium text-foreground transition-colors hover:bg-surface-2"
+                className="inline-flex h-12 items-center gap-2 rounded-[9px] border border-line-strong bg-surface-2/60 px-6 text-[15px] font-medium text-foreground transition-colors hover:bg-surface-2"
               >
                 <ArrowRight className="size-4" aria-hidden />
                 {services.ctaBanner.emailButton}
