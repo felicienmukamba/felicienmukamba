@@ -37,7 +37,7 @@ export function SectionHeading({
       </Reveal>
       <h2
         id={id}
-        className="font-display relative mt-5 text-[clamp(2.3rem,5.2vw,4.3rem)] font-bold leading-[0.98] tracking-[-0.05em] [font-stretch:94%]"
+        className="font-display relative mt-5 text-[clamp(2.3rem,5.2vw,4.3rem)] font-bold leading-[0.98] tracking-[-0.042em] [font-stretch:95%]"
       >
         <WordsReveal text={title} />{" "}
         <span className="relative inline-block text-accent">

@@ -131,7 +131,6 @@ export function Scribble({ className, variant = 0, delay = 0 }: { className?: st
         stroke="currentColor"
         strokeWidth="3.2"
         strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
         pathLength={100}
         className="draw-in"
         style={{ ["--len" as string]: "100px", ["--d" as string]: `calc(${delay}ms + var(--intro, 0ms))` }}

@@ -72,7 +72,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
 
           <h1
             id="hero-title"
-            className="font-display mt-4 text-[clamp(2.7rem,6vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.055em] [font-stretch:92%]"
+            className="font-display mt-4 text-[clamp(2.7rem,6vw,5.4rem)] font-bold leading-[0.95] tracking-[-0.042em] [font-stretch:94%]"
           >
             <span className="sr-only">{site.name} — </span>
             <Words text={t.hero.headlineStart} start={150} />
@@ -80,7 +80,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
             <span className="relative inline-block text-accent">
               <Words text={t.hero.headlineAccent} start={150 + startWords * 55} />
               <Scribble delay={900} className="text-accent-2" />
-            </span>
+            </span>{" "}
             <Words text={t.hero.headlineEnd} start={150 + (startWords + accentWords) * 55} />
           </h1>
 

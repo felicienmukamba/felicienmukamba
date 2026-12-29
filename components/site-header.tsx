@@ -174,7 +174,7 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
               <LanguageSwitch lang={lang} hash={path ? "" : hash} path={path} label={labels.language} />
             </div>
             <ThemeToggle label={labels.toggleTheme} />
-            <div className="hidden xl:block">
+            <div className="hidden 2xl:block">
               <CvDownloadButton lang={lang} labels={labels.cv} variant="compact" />
             </div>
             <a

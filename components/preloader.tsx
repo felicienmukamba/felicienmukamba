@@ -13,7 +13,7 @@ export function Preloader({ place }: { place: string }) {
       <script dangerouslySetInnerHTML={{ __html: skip }} />
       <div aria-hidden className="preloader">
         <div className="flex flex-col items-center gap-6">
-          <LogoMark className="size-20" tile={false} animate />
+          <LogoMark className="size-20 text-[#F4F1EA]" tile={false} animate />
           <p className="font-display text-[15px] font-semibold tracking-[-0.01em] text-[#F4F1EA]">
             Félicien Mukamba<span className="text-[#FF6A3D]">.</span>
           </p>
