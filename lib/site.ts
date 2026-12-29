@@ -55,7 +55,7 @@ export const site = {
 
 export type ProjectId = "hms" | "maago" | "ums" | "pgcc" | "silikivu" | "mazingira" | "citizen"
 
-export type ShotKind = "landing" | "dashboard" | "pos" | "login"
+export type ShotKind = "landing" | "dashboard" | "pos" | "login" | "services"
 
 export type Screenshot = {
   src: string
@@ -128,8 +128,12 @@ export const projects: ProjectMeta[] = [
   {
     id: "pgcc",
     tech: ["Spring Boot", "Next.js", "PostgreSQL", "Biometrics", "AES-256-GCM"],
+    screenshots: [
+      { src: "/images/projects/pgcc.webp", kind: "landing", url: "pgcc-soside.vercel.app" },
+      { src: "/images/projects/pgcc-services.webp", kind: "services", url: "pgcc-soside.vercel.app/#demarches" },
+    ],
     cover: "identity",
-    links: { video: "https://www.youtube.com/watch?v=zPOI5yNTQFs" },
+    links: { live: "https://pgcc-soside.vercel.app/", video: "https://www.youtube.com/watch?v=zPOI5yNTQFs" },
     stats: [
       { value: "10K+", key: "users" },
       { value: "<200ms", key: "latency" },

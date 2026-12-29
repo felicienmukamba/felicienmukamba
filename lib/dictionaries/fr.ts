@@ -462,7 +462,7 @@ export const fr: Dictionary = {
       efficiency: "Efficacité des tournées",
       coverage: "Couverture",
     },
-    shotLabels: { landing: "Site", dashboard: "Back-office", pos: "Caisse desktop", login: "Connexion" },
+    shotLabels: { landing: "Site", dashboard: "Back-office", pos: "Caisse desktop", login: "Connexion", services: "Services en ligne" },
     gallery: "Captures d'écran",
     roleLabel: "Mon rôle",
     role: "Chef de projet · Ingénieur logiciel & IA — design system, architecture système et modélisation des bases de données.",

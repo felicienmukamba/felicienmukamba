@@ -459,7 +459,7 @@ export const en = {
       efficiency: "Route efficiency",
       coverage: "Coverage",
     } as Record<string, string>,
-    shotLabels: { landing: "Website", dashboard: "Back-office", pos: "Desktop POS", login: "Sign-in" },
+    shotLabels: { landing: "Website", dashboard: "Back-office", pos: "Desktop POS", login: "Sign-in", services: "Online services" },
     gallery: "Screenshots",
     roleLabel: "My role",
     role: "Project manager · Software & AI engineer — design system, system architecture and database modeling.",

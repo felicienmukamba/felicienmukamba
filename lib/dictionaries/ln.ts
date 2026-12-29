@@ -454,7 +454,7 @@ export const ln: Dictionary = {
       efficiency: "Efficacité ya ba tournées",
       coverage: "Couverture",
     },
-    shotLabels: { landing: "Site", dashboard: "Back-office", pos: "Caisse desktop", login: "Kokota" },
+    shotLabels: { landing: "Site", dashboard: "Back-office", pos: "Caisse desktop", login: "Kokota", services: "Misala na internet" },
     gallery: "Ba captures",
     roleLabel: "Rôle na ngai",
     role: "Mokambi ya projet · Software & AI engineer — design system, architecture système mpe modélisation ya ba bases de données.",
