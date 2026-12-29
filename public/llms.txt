@@ -1,10 +1,10 @@
-# Félicien Mukamba — Software Engineer, AI Engineer & Founder of SOSIDE
+# Félicien Mukamba — Software Engineer, AI Engineer, Forward Deployed Engineer & Founder of SOSIDE
 
 > Senior Software Engineer, AI Engineer, and Founder of SOSIDE COMPANY SAS based in Bukavu, South Kivu, Democratic Republic of the Congo (DR Congo / RDC). Specialized in secure distributed systems, production LLM RAG pipelines, autonomous AI agent management, and offline-first enterprise applications.
 
 ## Profile Summary
 - **Full Name**: Félicien Mukamba Kazindja
-- **Roles**: Founder (SOSIDE COMPANY SAS), Senior Full-Stack Engineer & Project Manager (Aumsoft Technology), AI Engineer, AI Agent Manager
+- **Roles**: Founder (SOSIDE COMPANY SAS), Senior Full-Stack Engineer & Project Manager (Aumsoft Technology), AI Engineer, Forward Deployed Engineer, AI Agent Manager
 - **Location**: Bukavu, South Kivu, DR Congo (UTC+2)
 - **Geographic Coverage**: Bukavu, Goma, Kinshasa, Lubumbashi, DR Congo nationwide, and remote worldwide across Francophone and Anglophone markets
 - **Website**: https://felicienmukamba.vercel.app

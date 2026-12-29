@@ -2,13 +2,14 @@ import type { Dictionary } from "./en"
 
 export const fr: Dictionary = {
   meta: {
-    title: "Félicien Mukamba — Ingénieur Logiciel & AI Engineer | Fondateur de SOSIDE (Bukavu, RDC)",
+    title: "Félicien Mukamba — Ingénieur Logiciel, AI & Forward Deployed Engineer | Fondateur de SOSIDE (Bukavu, RDC)",
     description:
       "Ingénieur logiciel senior, AI Engineer et fondateur de SOSIDE à Bukavu, RDC. Plateformes web sur mesure, automatisation de processus, RAG et agents IA en production. Tarifs négociables et adaptés à votre budget.",
     keywords: [
       "Félicien Mukamba",
       "Ingénieur logiciel Bukavu",
       "AI Engineer RDC",
+      "Forward Deployed Engineer",
       "AI Agent Manager",
       "Développeur full-stack Bukavu",
       "SOSIDE Bukavu",
@@ -48,7 +49,7 @@ export const fr: Dictionary = {
 
   hero: {
     available: "Disponible pour de nouveaux projets · Bukavu & à distance",
-    eyebrow: "Ingénieur Logiciel & IA · Chef de projet · Fondateur de SOSIDE",
+    eyebrow: "Ingénieur Logiciel & IA · Forward Deployed Engineer · Fondateur de SOSIDE",
     headlineStart: "Je construis des plateformes sûres",
     headlineAccent: "et les agents IA",
     headlineEnd: "qui les font tourner.",
@@ -62,7 +63,7 @@ export const fr: Dictionary = {
     proofLabel: "Plateformes conçues et architecturées",
     recruiter: "Recruteur ou partenaire technique ?",
     rolesLabel: "Aujourd'hui",
-    roles: ["AI Engineer", "Chef de projet", "AI Agent Manager", "Ingénieur Logiciel", "Architecte Système", "Fondateur"],
+    roles: ["AI Engineer", "Forward Deployed Engineer", "Chef de projet", "AI Agent Manager", "Ingénieur Logiciel", "Architecte Système", "Fondateur"],
     location: "Bukavu, RD Congo",
     chips: { founder: "Fondateur · SOSIDE", gdsc: "GDSC Lead 2023" },
     scroll: "Défiler",
@@ -83,11 +84,12 @@ export const fr: Dictionary = {
       "Je suis le fondateur de SOSIDE COMPANY SAS et ingénieur full-stack senior chez Aumsoft Technology. Je mène des produits complexes du premier croquis au tableau blanc jusqu'à la production — et je reste responsable de leur comportement ensuite.",
       "Mon travail se situe là où la fiabilité compte le plus : identité citoyenne (PGCC), gestion hospitalière (HMS Elite), SaaS multi-tenant pour les universités (UMS) et commerce avec une caisse qui fonctionne hors ligne (Maago). Je travaille avec Spring Boot, React, Next.js, PostgreSQL et Docker, et j'explore Rust pour les composants critiques.",
       "Aujourd'hui, j'investis pleinement l'ingénierie IA : livrer des fonctionnalités LLM solides en production, et piloter des équipes d'agents IA avec la même rigueur que mes systèmes distribués — rôles clairs, observabilité et supervision humaine.",
+      "Je travaille aussi comme Forward Deployed Engineer : je m'installe avec l'équipe du client, je comprends comment le travail se fait vraiment, puis je construis, déploie et ajuste la solution IA dans ses propres systèmes jusqu'à ce qu'elle tienne au quotidien.",
     ],
     facts: [
       { label: "Basé à", value: "Bukavu, RD Congo · UTC+2" },
       { label: "Langues", value: "Français, anglais, swahili, lingala" },
-      { label: "Focus", value: "Systèmes distribués · agents IA" },
+      { label: "Focus", value: "Systèmes distribués · agents IA · IA déployée sur le terrain" },
       { label: "Actuellement", value: "Fondateur @ SOSIDE · Chef de projet & ingénieur @ Aumsoft" },
     ],
   },

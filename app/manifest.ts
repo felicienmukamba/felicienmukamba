@@ -8,11 +8,12 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Ingénieur logiciel, AI Engineer et fondateur de SOSIDE COMPANY SAS à Bukavu, Sud-Kivu, RDC.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0c0c12",
-    theme_color: "#0c0c12",
+    background_color: "#100e0c",
+    theme_color: "#100e0c",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+      { src: "/brand/fm-mark-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
     ],
   }
 }

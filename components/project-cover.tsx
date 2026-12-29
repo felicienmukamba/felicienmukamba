@@ -7,8 +7,8 @@ import type { ProjectMeta, ShotKind } from "@/lib/site"
  * otherwise an abstract illustration of what the system does.
  */
 
-const lilac = "#b3a8ff"
-const cyan = "#7fe7ff"
+const lilac = "#ffb08a"
+const cyan = "#3fe0d0"
 
 function Chip({ children, className }: { children: ReactNode; className: string }) {
   return (
@@ -33,12 +33,12 @@ function Frame({ from, to, fill, children }: { from: string; to: string; fill?: 
 function IdentityCover({ fill }: { fill?: boolean }) {
   const rings = Array.from({ length: 11 }, (_, k) => k)
   return (
-    <Frame from="#17132e" to="#0a1422" fill={fill}>
+    <Frame from="#221510" to="#0c1517" fill={fill}>
       <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <radialGradient id="pgcc-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="#6b5cff" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#6b5cff" stopOpacity="0" />
+            <stop offset="0" stopColor="#ff6a3d" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#ff6a3d" stopOpacity="0" />
           </radialGradient>
         </defs>
         <circle cx="320" cy="200" r="220" fill="url(#pgcc-glow)" />
@@ -59,7 +59,7 @@ function IdentityCover({ fill }: { fill?: boolean }) {
         ))}
         <path
           d="M320 170 l28 11 v22 c0 19 -12 31 -28 38 c-16 -7 -28 -19 -28 -38 v-22 z"
-          fill="#120f24"
+          fill="#1c120e"
           stroke={cyan}
           strokeWidth="2"
           strokeLinejoin="round"
@@ -88,7 +88,7 @@ function CityCover({ fill }: { fill?: boolean }) {
   ]
   const d = route.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ")
   return (
-    <Frame from="#0b1a22" to="#12122b" fill={fill}>
+    <Frame from="#0b1716" to="#1f1410" fill={fill}>
       <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <filter id="maz-blur" x="-20%" y="-20%" width="140%" height="140%">
@@ -107,7 +107,7 @@ function CityCover({ fill }: { fill?: boolean }) {
         <path d={d} fill="none" stroke={cyan} strokeWidth="6" strokeOpacity="0.5" filter="url(#maz-blur)" />
         <path d={d} fill="none" stroke={cyan} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         {route.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r={i === 4 ? 8 : 5} fill="#0e1524" stroke={i === 4 ? cyan : lilac} strokeWidth="2" />
+          <circle key={i} cx={x} cy={y} r={i === 4 ? 8 : 5} fill="#121413" stroke={i === 4 ? cyan : lilac} strokeWidth="2" />
         ))}
         <circle cx="335" cy="158" r="18" fill="none" stroke={cyan} strokeOpacity="0.35" />
       </svg>
@@ -120,7 +120,7 @@ function CityCover({ fill }: { fill?: boolean }) {
 function RecordsCover({ fill }: { fill?: boolean }) {
   const rows = [150, 118, 170, 132, 158, 124]
   return (
-    <Frame from="#141230" to="#0c1a24" fill={fill}>
+    <Frame from="#211611" to="#0c1718" fill={fill}>
       <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
         <rect x="60" y="46" width="520" height="308" rx="16" fill="#ffffff" fillOpacity="0.035" stroke="#ffffff" strokeOpacity="0.1" />
         <rect x="84" y="70" width="300" height="32" rx="10" fill="#ffffff" fillOpacity="0.05" stroke="#ffffff" strokeOpacity="0.1" />
@@ -132,7 +132,7 @@ function RecordsCover({ fill }: { fill?: boolean }) {
           const active = i === 1
           return (
             <g key={i}>
-              {active && <rect x="72" y={y - 6} width="496" height="32" rx="9" fill="#6b5cff" fillOpacity="0.18" />}
+              {active && <rect x="72" y={y - 6} width="496" height="32" rx="9" fill="#ff6a3d" fillOpacity="0.18" />}
               <circle cx="100" cy={y + 10} r="9" fill={active ? lilac : "#ffffff"} fillOpacity={active ? 0.9 : 0.14} />
               <rect x="120" y={y + 5} width={w} height="9" rx="4.5" fill="#ffffff" fillOpacity={active ? 0.55 : 0.22} />
               <rect x="330" y={y + 5} width="84" height="9" rx="4.5" fill="#ffffff" fillOpacity="0.12" />

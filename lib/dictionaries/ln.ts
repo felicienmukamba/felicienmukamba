@@ -2,7 +2,7 @@ import type { Dictionary } from "./en"
 
 export const ln: Dictionary = {
   meta: {
-    title: "Félicien Mukamba — Software & AI Engineer | Mokeli ya SOSIDE (Bukavu, RDC)",
+    title: "Félicien Mukamba — Software, AI & Forward Deployed Engineer | Mokeli ya SOSIDE (Bukavu, RDC)",
     description:
       "Ingénieur logiciel senior, AI Engineer mpe mokeli ya SOSIDE na Bukavu, RDC. Ba plateformes sur mesure, kobongisa misala (automation), RAG mpe ba agents IA na production. Talos ya koyokana.",
     keywords: [
@@ -45,7 +45,7 @@ export const ln: Dictionary = {
 
   hero: {
     available: "Nazali disponible mpo na ba projets ya sika · Bukavu & na mosika",
-    eyebrow: "Software & AI Engineer · Mokambi ya projet · Mokeli ya SOSIDE",
+    eyebrow: "Software & AI Engineer · Forward Deployed Engineer · Mokeli ya SOSIDE",
     headlineStart: "Natongaka ba plateformes ya makasi",
     headlineAccent: "mpe ba agents IA",
     headlineEnd: "oyo ekambaka yango.",
@@ -59,7 +59,7 @@ export const ln: Dictionary = {
     proofLabel: "Ba plateformes oyo nasalaki architecture",
     recruiter: "Recruteur to partenaire technique?",
     rolesLabel: "Lelo",
-    roles: ["AI Engineer", "Mokambi ya projet", "AI Agent Manager", "Software Engineer", "Architecte Système", "Mokeli"],
+    roles: ["AI Engineer", "Forward Deployed Engineer", "Mokambi ya projet", "AI Agent Manager", "Software Engineer", "Architecte Système", "Mokeli"],
     location: "Bukavu, RD Congo",
     chips: { founder: "Mokeli · SOSIDE", gdsc: "GDSC Lead 2023" },
     scroll: "Kita",
@@ -80,11 +80,12 @@ export const ln: Dictionary = {
       "Nazali mokeli ya SOSIDE COMPANY SAS mpe ingénieur full-stack senior na Aumsoft Technology. Nakambaka ba produits ya makasi kobanda na likanisi ya liboso tii na production — mpe nazalaka responsable ya ndenge esalaka sima.",
       "Mosala na ngai ezali esika fiabilité eleki ntina: identité ya ba citoyens (PGCC), kokamba ba lopitalo (HMS Elite), SaaS multi-tenant mpo na ba universités (UMS) mpe mombongo na caisse oyo esalaka sans internet (Maago). Nasalaka na Spring Boot, React, Next.js, PostgreSQL mpe Docker, mpe nazali koyekola Rust mpo na ba composants critiques.",
       "Lelo, natii makasi na ingénierie IA: kotinda ba fonctionnalités LLM oyo etelemaka malamu na production, mpe kokamba ba équipes ya ba agents IA na rigueur moko lokola ba systèmes distribués — ba rôles polele, observabilité mpe bokengeli ya bato.",
+      "Nasalaka mpe lokola Forward Deployed Engineer: nafandaka elongo na équipe ya client, nayekolaka ndenge mosala na bango esalemaka solo, sima natongaka, natiaka mpe nabongisaka solution IA na kati ya ba systèmes na bango tii ekosala malamu mokolo na mokolo.",
     ],
     facts: [
       { label: "Esika", value: "Bukavu, RD Congo · UTC+2" },
       { label: "Minoko", value: "Français, anglais, swahili, lingala" },
-      { label: "Focus", value: "Systèmes distribués · ba agents IA" },
+      { label: "Focus", value: "Systèmes distribués · ba agents IA · Forward deployed AI" },
       { label: "Lelo", value: "Mokeli @ SOSIDE · Mokambi ya projet & ingénieur @ Aumsoft" },
     ],
   },

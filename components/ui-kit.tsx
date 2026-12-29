@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Reveal } from "@/components/motion"
+import { Reveal, WordsReveal } from "@/components/motion"
 import { cn } from "@/lib/utils"
 
 export function SectionHeading({
@@ -20,21 +20,38 @@ export function SectionHeading({
   className?: string
 }) {
   return (
-    <Reveal className={className}>
-      <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-subtle-foreground">
-        <span className="text-accent">{index}</span>
-        <span aria-hidden className="h-px w-8 bg-line-strong" />
-        {kicker}
-      </p>
+    <div className={cn("relative", className)}>
+      <span
+        aria-hidden
+        className="text-outline font-display pointer-events-none absolute -left-1 -top-10 select-none text-[clamp(5rem,12vw,9.5rem)] font-bold leading-none tracking-[-0.06em] opacity-70 md:-top-16"
+      >
+        {index}
+      </span>
+      <Reveal className="relative">
+        <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-subtle-foreground">
+          <span className="text-accent">{index}</span>
+          <span aria-hidden className="h-px w-8 bg-gradient-to-r from-accent to-transparent" />
+          {kicker}
+        </p>
+      </Reveal>
       <h2
         id={id}
-        className="mt-5 text-[clamp(2.1rem,4.8vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.04em]"
+        className="font-display relative mt-5 text-[clamp(2.3rem,5.2vw,4.3rem)] font-bold leading-[0.98] tracking-[-0.05em] [font-stretch:94%]"
       >
-        {title}{" "}
-        <span className="font-serif text-[1.06em] font-normal italic tracking-[-0.015em] text-gradient">{accent}</span>
+        <WordsReveal text={title} />{" "}
+        <WordsReveal
+          text={accent}
+          delay={0.12}
+          className="font-serif text-[1.08em] font-normal italic tracking-[-0.015em]"
+          wordClassName="text-gradient pr-[0.06em]"
+        />
       </h2>
-      {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p>}
-    </Reveal>
+      {intro && (
+        <Reveal delay={0.15} className="relative">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
+        </Reveal>
+      )}
+    </div>
   )
 }
 

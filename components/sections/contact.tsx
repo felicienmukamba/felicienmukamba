@@ -2,6 +2,7 @@ import { ArrowUpRight, Github, Linkedin, Mail, Phone } from "lucide-react"
 import { CopyEmailButton, LocalTime } from "@/components/contact-actions"
 import { XIcon } from "@/components/icons"
 import { Reveal } from "@/components/motion"
+import { KivuContours } from "@/components/illustrations"
 import { ProjectBrief } from "@/components/project-brief"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
@@ -19,6 +20,8 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
       <Reveal>
         <div className="relative overflow-hidden rounded-[2.5rem] border border-line bg-surface px-6 py-16 text-center md:px-16 md:py-24">
           <div aria-hidden className="bg-grid absolute inset-0 opacity-70" />
+          <KivuContours rings={16} className="absolute -right-48 -top-48 size-[36rem] opacity-40 md:-right-32" />
+          <KivuContours rings={10} spin={false} className="absolute -bottom-56 -left-56 size-[30rem] opacity-25" />
           <div
             aria-hidden
             className="absolute left-1/2 top-0 h-80 w-[42rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,var(--accent-soft),transparent)] blur-2xl"
@@ -32,7 +35,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
             </p>
             <h2
               id="contact-title"
-              className="mx-auto mt-6 max-w-4xl text-[clamp(2.6rem,7.5vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em]"
+              className="font-display mx-auto mt-6 max-w-4xl text-[clamp(2.8rem,8vw,6.6rem)] font-bold leading-[0.92] tracking-[-0.06em] [font-stretch:90%]"
             >
               {t.contact.title}{" "}
               <span className="font-serif font-normal italic tracking-[-0.02em] text-gradient">{t.contact.titleAccent}</span>

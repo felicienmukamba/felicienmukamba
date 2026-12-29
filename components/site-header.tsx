@@ -6,6 +6,7 @@ import { motion, useScroll, useSpring } from "framer-motion"
 import { Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+import { LogoMark } from "@/components/brand/logo"
 import { CvDownloadButton, type CvLabels } from "@/components/cv-download-button"
 import { localeCookie, localeMeta, locales, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -132,10 +133,10 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
       >
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link href={`/${lang}`} className="group flex items-center gap-2.5" aria-label="Félicien Mukamba">
-            <span className="grid size-8 place-items-center rounded-[10px] bg-foreground font-mono text-[13px] font-semibold tracking-tight text-background transition-transform duration-500 ease-out-expo group-hover:rotate-[-8deg]">
-              FM
+            <LogoMark className="size-9 transition-transform duration-700 ease-out-expo group-hover:-rotate-6 group-hover:scale-105" />
+            <span className="hidden whitespace-nowrap font-display text-[15px] font-semibold tracking-[-0.02em] sm:block">
+              Félicien Mukamba<span className="text-accent">.</span>
             </span>
-            <span className="hidden whitespace-nowrap text-sm font-medium tracking-tight sm:block">Félicien Mukamba</span>
           </Link>
 
           <nav aria-label={labels.primaryNav} className="hidden lg:block">

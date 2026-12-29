@@ -6,8 +6,8 @@ import { useTheme } from "next-themes"
 import * as THREE from "three"
 
 const palettes = {
-  dark: { node: "#b3a8ff", hub: "#7fe7ff", line: "#8d82ff", pulse: "#e9fbff" },
-  light: { node: "#5a4bd6", hub: "#0e8fb3", line: "#5a4bd6", pulse: "#0e8fb3" },
+  dark: { node: "#ff9a6b", hub: "#3fe0d0", line: "#ff7a4a", pulse: "#fff3e6" },
+  light: { node: "#d4471a", hub: "#0f8f86", line: "#d4471a", pulse: "#0f8f86" },
 }
 
 type Graph = {

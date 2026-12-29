@@ -1,12 +1,13 @@
 export const en = {
   meta: {
-    title: "Félicien Mukamba — Software & AI Engineer | Founder of SOSIDE (Bukavu, DR Congo)",
+    title: "Félicien Mukamba — Software, AI & Forward Deployed Engineer | Founder of SOSIDE (Bukavu, DR Congo)",
     description:
       "Senior software engineer, AI engineer, and founder of SOSIDE in Bukavu, DR Congo. Custom web platforms, process automation, production RAG & AI agents. Negotiable pricing tailored to your scale.",
     keywords: [
       "Félicien Mukamba",
       "Software Engineer Bukavu",
       "AI Engineer DR Congo",
+      "Forward Deployed Engineer",
       "AI Agent Manager",
       "Full-stack developer Bukavu",
       "SOSIDE DR Congo",
@@ -45,7 +46,7 @@ export const en = {
 
   hero: {
     available: "Available for new projects · Bukavu & remote",
-    eyebrow: "Software & AI Engineer · Project Manager · Founder of SOSIDE",
+    eyebrow: "Software & AI Engineer · Forward Deployed Engineer · Founder of SOSIDE",
     headlineStart: "I build secure platforms",
     headlineAccent: "and the AI agents",
     headlineEnd: "that run on them.",
@@ -59,7 +60,7 @@ export const en = {
     proofLabel: "Platforms designed and architected",
     recruiter: "Recruiter or technical partner?",
     rolesLabel: "Now",
-    roles: ["AI Engineer", "Project Manager", "AI Agent Manager", "Software Engineer", "Systems Architect", "Founder"],
+    roles: ["AI Engineer", "Forward Deployed Engineer", "Project Manager", "AI Agent Manager", "Software Engineer", "Systems Architect", "Founder"],
     location: "Bukavu, DR Congo",
     chips: { founder: "Founder · SOSIDE", gdsc: "GDSC Lead 2023" },
     scroll: "Scroll",
@@ -80,11 +81,12 @@ export const en = {
       "I'm the founder of SOSIDE COMPANY SAS and a senior full-stack engineer at Aumsoft Technology. I take complex products from the first whiteboard sketch to production — and stay accountable for how they behave afterwards.",
       "My work sits where reliability matters most: citizen identity (PGCC), hospital operations (HMS Elite), multi-tenant SaaS for universities (UMS) and commerce with an offline-first point of sale (Maago). I work across Spring Boot, React, Next.js, PostgreSQL and Docker, with a growing focus on Rust for performance-critical components.",
       "Today I'm doubling down on AI engineering: shipping LLM features that hold up in production, and managing teams of AI agents with the same rigor I bring to distributed systems — clear roles, observability and human oversight.",
+      "I also work as a Forward Deployed Engineer: I sit with a client's team, learn how their work really runs, then build, deploy and tune the AI solution inside their own systems until it delivers in day-to-day use.",
     ],
     facts: [
       { label: "Based in", value: "Bukavu, DR Congo · UTC+2" },
       { label: "Languages", value: "French, English, Swahili, Lingala" },
-      { label: "Focus", value: "Distributed systems · AI agents" },
+      { label: "Focus", value: "Distributed systems · AI agents · Forward deployed AI" },
       { label: "Now", value: "Founder @ SOSIDE · Project manager & engineer @ Aumsoft" },
     ],
   },

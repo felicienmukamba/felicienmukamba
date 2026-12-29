@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next"
 import { notFound } from "next/navigation"
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
 import { ThemeProvider } from "next-themes"
+import { CustomCursor } from "@/components/experience"
 import { MotionProvider } from "@/components/motion"
+import { Preloader } from "@/components/preloader"
 import { JsonLd } from "@/components/json-ld"
 import { getDictionary } from "@/lib/dictionaries"
 import { isLocale, localeMeta, locales } from "@/lib/i18n"
@@ -11,6 +13,12 @@ import "../globals.css"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" })
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" })
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz", "wdth"],
+})
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
   subsets: ["latin"],
@@ -27,8 +35,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c12" },
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
+    { media: "(prefers-color-scheme: dark)", color: "#100e0c" },
+    { media: "(prefers-color-scheme: light)", color: "#faf6ef" },
   ],
   colorScheme: "dark light",
 }
@@ -91,10 +99,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html
       lang={localeMeta[lang].bcp47}
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${bricolage.variable}`}
       suppressHydrationWarning
     >
-      <body>
+      <body className="grain">
+        <Preloader place={t.hero.location} />
         <noscript>
           {/* Scroll reveals start hidden; without JS, show everything. */}
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
@@ -106,7 +115,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {t.a11y.skip}
         </a>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          <MotionProvider>{children}</MotionProvider>
+          <MotionProvider>
+            {children}
+            <CustomCursor />
+          </MotionProvider>
         </ThemeProvider>
         <JsonLd lang={lang} />
       </body>

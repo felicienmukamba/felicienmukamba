@@ -2,7 +2,7 @@
 
 ## 1. Identity & Overview
 - **Name**: Félicien Mukamba Kazindja (commonly known as Félicien Mukamba)
-- **Primary Roles**: Founder of SOSIDE COMPANY SAS, Senior Software Engineer & Project Manager at Aumsoft Technology, AI Engineer, AI Agent Manager
+- **Primary Roles**: Founder of SOSIDE COMPANY SAS, Senior Software Engineer & Project Manager at Aumsoft Technology, AI Engineer, Forward Deployed Engineer, AI Agent Manager
 - **Location**: Bukavu, South Kivu, Democratic Republic of the Congo (RDC / DR Congo)
 - **Coordinates**: Latitude -2.5085, Longitude 28.8608 (CD-SK)
 - **Timezone**: Africa/Lubumbashi (UTC+2)

@@ -1,14 +1,16 @@
 import { ArrowRight, Check, Github, Linkedin, MessageCircle } from "lucide-react"
 import { Fragment, type CSSProperties } from "react"
 import { CvDownloadButton } from "@/components/cv-download-button"
+import { Magnetic } from "@/components/experience"
 import { HeroVisual } from "@/components/hero-visual"
+import { Spark } from "@/components/illustrations"
 import { XIcon } from "@/components/icons"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { site } from "@/lib/site"
 import { whatsappUrl } from "@/lib/whatsapp"
 
-const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties
+const delay = (ms: number) => ({ "--d": `calc(${ms}ms + var(--intro, 0ms))` }) as CSSProperties
 const rise = "animate-[rise_1s_var(--ease-out-expo)_var(--d)_both]"
 
 function Words({ text, start, className }: { text: string; start: number; className?: string }) {
@@ -57,15 +59,16 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
           </p>
 
           <p
-            className={`mt-8 font-mono text-[12px] uppercase tracking-[0.16em] text-subtle-foreground ${rise}`}
+            className={`mt-8 flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.16em] text-subtle-foreground ${rise}`}
             style={delay(80)}
           >
+            <Spark className="size-3 text-accent" />
             {t.hero.eyebrow}
           </p>
 
           <h1
             id="hero-title"
-            className="mt-4 text-[clamp(2.5rem,5.4vw,4.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
+            className="font-display mt-4 text-[clamp(2.7rem,6vw,5.4rem)] font-bold leading-[0.94] tracking-[-0.055em] [font-stretch:92%]"
           >
             <span className="sr-only">{site.name} — </span>
             <Words text={t.hero.headlineStart} start={150} />
@@ -86,13 +89,17 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
           </p>
 
           <div className={`mt-9 flex flex-wrap items-center gap-3 ${rise}`} style={delay(820)}>
-            <a
-              href="#brief"
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
-            >
-              {t.hero.ctaPrimary}
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
-            </a>
+            <Magnetic>
+              <a
+                href="#brief"
+                className="group relative inline-flex h-13 items-center gap-2 overflow-hidden rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-transform duration-300 active:scale-[0.98]"
+              >
+                <span aria-hidden className="absolute inset-0 translate-y-full rounded-full bg-accent transition-transform duration-500 ease-out-expo group-hover:translate-y-0" />
+                <span className="relative">{t.hero.ctaPrimary}</span>
+                <ArrowRight className="relative size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              </a>
+            </Magnetic>
+            <Magnetic strength={0.2}>
             <a
               href={whatsappUrl(t.hero.waMessage)}
               target="_blank"
@@ -102,6 +109,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
               <MessageCircle className="size-4 text-[#25D366]" aria-hidden />
               {t.hero.ctaWhatsapp}
             </a>
+            </Magnetic>
             <a href="#projects" className="px-2 text-[14px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline">
               {t.hero.ctaWork}
             </a>
@@ -148,7 +156,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
       </div>
 
       <div className="container-page mt-20 md:mt-24">
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
           {t.metrics.map((metric, i) => (
             <div
               key={metric.label}
@@ -156,7 +164,9 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
               style={delay(1000 + i * 90)}
             >
               <dt className="text-[13px] leading-snug text-muted-foreground">{metric.label}</dt>
-              <dd className="text-3xl font-semibold tracking-tight tabular-nums md:text-4xl">{metric.value}</dd>
+              <dd className="font-display text-4xl font-bold tracking-[-0.04em] tabular-nums md:text-5xl">
+                <span className="text-gradient">{metric.value}</span>
+              </dd>
             </div>
           ))}
         </dl>

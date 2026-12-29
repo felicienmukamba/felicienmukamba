@@ -1,5 +1,7 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import type { Dictionary } from "@/lib/dictionaries"
+import { LogoMark } from "@/components/brand/logo"
+import { HillsHorizon } from "@/components/illustrations"
 import { ecosystemPlatforms, site, sosideHub } from "@/lib/site"
 
 export function Footer({ t }: { t: Dictionary }) {
@@ -12,8 +14,17 @@ export function Footer({ t }: { t: Dictionary }) {
   ]
 
   return (
-    <footer className="border-t border-line">
-      <div className="container-page flex flex-col gap-6 py-10">
+    <footer className="relative overflow-hidden border-t border-line">
+      <div className="relative">
+        <HillsHorizon className="h-[14rem] w-full md:h-[20rem]" />
+        <p
+          aria-hidden
+          className="font-display pointer-events-none absolute inset-x-0 bottom-[-0.18em] select-none whitespace-nowrap text-center text-[clamp(3.5rem,13.5vw,12.5rem)] font-bold leading-none tracking-[-0.065em] text-foreground/[0.07] [font-stretch:88%]"
+        >
+          Félicien Mukamba
+        </p>
+      </div>
+      <div className="container-page relative flex flex-col gap-6 py-10">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
           <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle-foreground">
             {t.footer.ecosystemLabel}
@@ -38,9 +49,7 @@ export function Footer({ t }: { t: Dictionary }) {
 
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
-            <span className="grid size-8 place-items-center rounded-[10px] bg-foreground font-mono text-[13px] font-semibold text-background">
-              {site.initials}
-            </span>
+            <LogoMark className="size-9" />
             <div className="text-[13px] leading-snug">
               <p>
                 {t.footer.designed} <span className="font-medium">{site.name}</span>

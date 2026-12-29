@@ -54,3 +54,41 @@ export function Spotlight({ className, children }: { className?: string; childre
     </div>
   )
 }
+
+/** Slides each word up from behind a mask the first time the line scrolls into view. */
+export function WordsReveal({
+  text,
+  className,
+  wordClassName,
+  delay = 0,
+}: {
+  text: string
+  className?: string
+  wordClassName?: string
+  delay?: number
+}) {
+  const words = text.split(" ")
+  return (
+    <motion.span
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ staggerChildren: 0.06, delayChildren: delay }}
+      className={className}
+    >
+      {words.map((word, i) => (
+        <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-[0.1em] align-bottom">
+          <motion.span
+            data-reveal
+            className={cn("inline-block", wordClassName)}
+            variants={{ hidden: { y: "108%" }, shown: { y: 0 } }}
+            transition={{ duration: 0.9, ease: easeOutExpo }}
+          >
+            {word}
+          </motion.span>
+          {i < words.length - 1 ? "\u00a0" : null}
+        </span>
+      ))}
+    </motion.span>
+  )
+}

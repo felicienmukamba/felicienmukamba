@@ -43,6 +43,8 @@ export const site = {
   ],
   portrait: "/images/felicien-portrait.jpg",
   avatar: "/images/felicien-avatar.jpg",
+  /** Retouched portrait with the background removed (hero). */
+  cutout: "/images/felicien-cutout.webp",
   social: {
     github: "https://github.com/felicienmukamba",
     linkedin: "https://www.linkedin.com/in/felicien-mukamba-5b49ab252/",

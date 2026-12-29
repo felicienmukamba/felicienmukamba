@@ -123,6 +123,7 @@ export function JsonLd({ lang }: { lang: Locale }) {
           "Founder of SOSIDE COMPANY SAS",
           "Software Engineer",
           "AI Engineer",
+          "Forward Deployed Engineer",
           "Project Manager",
           "AI Agent Manager",
         ],
