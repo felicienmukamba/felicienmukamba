@@ -111,7 +111,7 @@ function FeaturedProject({ project, index, t }: { project: ProjectMeta; index: n
                 {project.stats.map((stat) => (
                   <div key={stat.key} className="flex flex-col-reverse gap-1 px-3 py-3 first:pl-0">
                     <dt className="text-[12.5px] leading-snug text-muted-foreground">{t.projects.statLabels[stat.key]}</dt>
-                    <dd className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] tabular-nums">{stat.value}</dd>
+                    <dd className="font-display text-[1.2rem] font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-[1.7rem]">{stat.value}</dd>
                   </div>
                 ))}
               </dl>

@@ -20,7 +20,7 @@ export function Experience({ t }: { t: Dictionary }) {
       />
 
       <ol className="mt-14 border-t border-line-strong">
-        {experience.map((job, i) => {
+        {experience.map((job) => {
           const item = t.experience.items[job.id]
           return (
             <li key={job.id} className="border-b border-line-strong">
@@ -30,12 +30,6 @@ export function Experience({ t }: { t: Dictionary }) {
                     {item.period}
                   </p>
                   <p className="mt-3 text-[14px] text-muted-foreground">{item.location}</p>
-                  {i === 0 && (
-                    <p className="mt-4 inline-flex items-center gap-2 text-[13px] text-accent">
-                      <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-                      {t.hero.rolesLabel}
-                    </p>
-                  )}
                 </div>
 
                 <div className="max-w-3xl">
