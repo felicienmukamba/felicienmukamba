@@ -187,6 +187,112 @@ export const cvProfiles: CvProfile[] = [
     references: ["ref-muhindo", "ref-mbilizi"],
   },
 
+  {
+    id: "forward-deployed",
+    audience: "company",
+    name: "Forward Deployed Engineer",
+    target: "Labs IA, éditeurs B2B, équipes « solutions » chez les clients",
+    description: "Met en avant le terrain : rejoindre l'équipe du client, comprendre son travail, puis construire, déployer et ajuster la solution chez lui.",
+    lang: "en",
+    template: "modern",
+    density: "comfortable",
+    accent: "#e4572e",
+    showPhoto: false,
+    headline: {
+      en: "Forward Deployed Engineer — software and AI built inside the client's work",
+      fr: "Forward Deployed Engineer — logiciel et IA construits au cœur du travail du client",
+    },
+    summary: {
+      en: "Software and AI engineer who works next to the people who use the product. I join the client's team, learn how the work is really done, then build, deploy and tune the solution in their own systems until it holds up every day. Founder of SOSIDE, where I deliver platforms and AI for institutional clients, and project manager at Aumsoft Technology, where I led hospital, commerce and community products from brief to production.",
+      fr: "Ingénieur logiciel et IA qui travaille aux côtés des personnes qui utilisent le produit. Je rejoins l'équipe du client, j'apprends comment le travail se fait vraiment, puis je construis, déploie et ajuste la solution dans ses propres systèmes, jusqu'à ce qu'elle tienne au quotidien. Fondateur de SOSIDE, où je livre plateformes et IA pour des clients institutionnels, et chef de projet chez Aumsoft Technology, où j'ai mené des produits hospitalier, de commerce et communautaire du cahier des charges à la production.",
+    },
+    sections: ["summary", "experience", "projects", "skills", "education", "certifications", "languages"],
+    experience: [
+      {
+        id: "soside",
+        bullets: [
+          {
+            en: "Leading AI integration for institutional clients: LLM assistants and agent workflows, with evaluation and human review built in.",
+            fr: "Pilotage de l'intégration de l'IA pour des clients institutionnels : assistants LLM et workflows d'agents, avec évaluation et revue humaine intégrées.",
+          },
+          {
+            en: "Built SOSIDE AI: tools for families, NGOs, businesses and the state that start from local languages. Its Civitas tool turns a photo of a civil-status record into a register entry that an agent checks before it is saved.",
+            fr: "Création de SOSIDE AI : des outils pour les familles, les ONG, les entreprises et l'État, qui partent des langues locales. Son outil Civitas transforme la photo d'un acte d'état civil en fiche du registre, qu'un agent vérifie avant l'enregistrement.",
+          },
+          {
+            en: "Delivered 3 major B2B platforms with 100% adoption among launch clients, leading an agile team and standardizing CI/CD.",
+            fr: "Livraison de 3 plateformes B2B majeures adoptées à 100 % par les clients initiaux, en dirigeant une équipe agile et en standardisant la CI/CD.",
+          },
+        ],
+      },
+      {
+        id: "aumsoft",
+        bullets: [
+          {
+            en: "Led HMS (hospital operations), Maago (marketplace and offline POS) and Sili Kivu Hub end to end, from scoping with the client to production.",
+            fr: "Direction de bout en bout de HMS (gestion hospitalière), Maago (marketplace et caisse hors ligne) et Sili Kivu Hub, du cadrage avec le client à la production.",
+          },
+          {
+            en: "Building Liche Collect, an offline-first Flutter app for field surveys, MEAL and nutrition, connected to a Laravel back office, for NGOs and ministries.",
+            fr: "Développement de Liche Collect, une application Flutter hors ligne pour les enquêtes de terrain, le MEAL et la nutrition, reliée à un back-office Laravel, pour des ONG et des ministères.",
+          },
+        ],
+      },
+      { id: "gevapom" },
+      { id: "gdsc" },
+    ],
+    projects: ["pgcc", "hms", "maago", "ums"],
+    skills: ["ai", "agents", "architecture", "product", "languages", "data"],
+    references: ["ref-muhindo", "ref-mbilizi"],
+  },
+  {
+    id: "mobile-flutter",
+    audience: "company",
+    name: "Mobile Developer — Flutter",
+    target: "Éditeurs d'apps, ONG et startups qui travaillent sur le terrain",
+    description: "Met en avant le mobile hors ligne : Flutter, synchronisation, collecte de terrain et back-office.",
+    lang: "en",
+    template: "modern",
+    density: "comfortable",
+    accent: "#0f766e",
+    showPhoto: false,
+    headline: {
+      en: "Mobile Developer (Flutter) — offline-first apps for the field",
+      fr: "Développeur mobile (Flutter) — applications hors ligne pour le terrain",
+    },
+    summary: {
+      en: "Mobile and full-stack developer who builds apps that keep working without a network. I am building Liche Collect, an offline-first Flutter app for field surveys and nutrition programs, synced to a Laravel back office, and I have shipped an offline point-of-sale that syncs when the network returns.",
+      fr: "Développeur mobile et full-stack, je construis des applications qui fonctionnent sans réseau. Je développe Liche Collect, une application Flutter hors ligne pour les enquêtes de terrain et les programmes de nutrition, synchronisée avec un back-office Laravel, et j'ai livré une caisse hors ligne qui se synchronise au retour du réseau.",
+    },
+    sections: ["summary", "experience", "projects", "skills", "education", "languages"],
+    experience: [
+      {
+        id: "aumsoft",
+        bullets: [
+          {
+            en: "Building Liche Collect: offline-first Flutter app for field surveys, MEAL and nutrition, talking to a Laravel REST API.",
+            fr: "Développement de Liche Collect : application Flutter hors ligne pour les enquêtes de terrain, le MEAL et la nutrition, reliée à une API REST Laravel.",
+          },
+          {
+            en: "Led Maago end to end: marketplace, merchant back office and a desktop POS that works offline and syncs later.",
+            fr: "Direction de bout en bout de Maago : marketplace, back-office marchand et caisse desktop qui fonctionne hors ligne puis se synchronise.",
+          },
+        ],
+      },
+      { id: "soside" },
+      { id: "gdsc" },
+    ],
+    projects: ["maago", "hms", "pgcc"],
+    skills: ["languages", "architecture", "data", "product"],
+    skillItems: {
+      languages: {
+        en: "Flutter, Dart, TypeScript, Java, PHP, Laravel, React, Next.js",
+        fr: "Flutter, Dart, TypeScript, Java, PHP, Laravel, React, Next.js",
+      },
+    },
+    references: ["ref-muhindo", "ref-mbilizi"],
+  },
+
   // ─── NGOs ────────────────────────────────────────────────────────────────
   {
     id: "ngo-it",
@@ -490,5 +596,105 @@ export const cvProfiles: CvProfile[] = [
     projects: ["mazingira", "silikivu", "ums"],
     skills: ["product", "data", "security", "ai"],
     references: ["ref-ibucwa", "ref-bivunga", "ref-mbilizi"],
+  },
+  {
+    id: "ngo-db-manager",
+    audience: "ngo",
+    name: "ONG — Database Manager",
+    target: "ONG nationales et internationales, agences onusiennes",
+    description: "Centré sur la base de données du projet : modélisation, saisie, qualité, sécurité et rapports.",
+    lang: "fr",
+    template: "sidebar",
+    density: "comfortable",
+    accent: "#15803d",
+    showPhoto: true,
+    headline: {
+      en: "Database Manager — design, quality and protection of program data",
+      fr: "Database Manager — conception, qualité et protection des données de programme",
+    },
+    summary: {
+      en: "Database developer and data manager. I design the database, the entry forms and the checks that keep data clean, then build the reports and dashboards that programs use. Data Manager for an education NGO covering 8 schools, with 50+ teachers trained in data entry. I also build large systems, such as university software handling 10,000+ student records.",
+      fr: "Concepteur de bases de données et data manager. Je conçois la base, les formulaires de saisie et les contrôles qui gardent les données propres, puis les rapports et tableaux de bord dont les programmes ont besoin. Data Manager en ONG éducative sur 8 écoles, avec plus de 50 enseignants formés à la saisie. Je construis aussi de grands systèmes, comme un logiciel universitaire qui gère plus de 10 000 dossiers étudiants.",
+    },
+    sections: ["summary", "experience", "skills", "education", "certifications", "projects", "languages", "references"],
+    experience: [
+      {
+        id: "gevapom",
+        bullets: [
+          {
+            en: "Designed the tracking database, entry tools and dashboards covering 8 schools.",
+            fr: "Conception de la base de suivi, des outils de saisie et des tableaux de bord couvrant 8 établissements scolaires.",
+          },
+          {
+            en: "Cut administrative time by 60% by digitizing collection and reporting.",
+            fr: "Réduction de 60 % du temps administratif grâce à la digitalisation de la collecte et du reporting.",
+          },
+          {
+            en: "Trained 50+ teachers in data entry and in using the tools.",
+            fr: "Formation de plus de 50 enseignants à la saisie des données et à l'utilisation des outils.",
+          },
+        ],
+      },
+      {
+        id: "aumsoft",
+        bullets: [
+          {
+            en: "Owned the database models of HMS, Maago and Sili Kivu Hub.",
+            fr: "Responsable de la modélisation des bases de données de HMS, Maago et Sili Kivu Hub.",
+          },
+          {
+            en: "Designed information systems for several universities, handling 10,000+ student records at once.",
+            fr: "Conception de systèmes d'information pour plusieurs universités, gérant plus de 10 000 dossiers étudiants simultanément.",
+          },
+        ],
+      },
+      { id: "soside" },
+    ],
+    projects: ["ums", "pgcc", "hms", "mazingira"],
+    skills: ["data", "security", "architecture", "product"],
+    skillItems: {
+      data: {
+        en: "PostgreSQL, Database design, KoboCollect, Advanced Excel, Power BI, Python (Pandas), Data quality, Dashboards",
+        fr: "PostgreSQL, Modélisation de bases de données, KoboCollect, Excel avancé, Power BI, Python (Pandas), Qualité des données, Tableaux de bord",
+      },
+    },
+    references: ["ref-bivunga", "ref-muhindo", "ref-mbilizi"],
+  },
+  {
+    id: "ngo-imo",
+    audience: "ngo",
+    name: "ONG — Information Management Officer",
+    target: "Clusters, agences onusiennes, ONG humanitaires (IM, MEAL)",
+    description: "Pour les postes IMO : outils de collecte, bases, tableaux de bord et diffusion de l'information aux équipes.",
+    lang: "fr",
+    template: "sidebar",
+    density: "comfortable",
+    accent: "#0f766e",
+    showPhoto: true,
+    headline: {
+      en: "Information Management Officer — field data to clear information",
+      fr: "Information Management Officer — des données de terrain à une information claire",
+    },
+    summary: {
+      en: "Information manager and developer in South Kivu. I set up the data collection tools, the databases and the dashboards, and train the people who use them. Data Manager for an education NGO (8 schools, 50+ teachers trained). I am building Liche Collect, an offline field survey app for MEAL and nutrition. Trained on the ERM package by OCHA and REACH Initiative.",
+      fr: "Gestionnaire de l'information et développeur au Sud-Kivu. Je mets en place les outils de collecte, les bases de données et les tableaux de bord, et je forme les personnes qui les utilisent. Data Manager en ONG éducative (8 écoles, plus de 50 enseignants formés). Je développe Liche Collect, une application de collecte hors ligne pour le MEAL et la nutrition. Formé au package ERM par OCHA et REACH Initiative.",
+    },
+    sections: ["summary", "experience", "skills", "education", "certifications", "projects", "languages", "references"],
+    experience: [
+      { id: "gevapom" },
+      {
+        id: "aumsoft",
+        bullets: [
+          {
+            en: "Building Liche Collect: offline-first field survey app for MEAL and nutrition, for NGOs and ministries.",
+            fr: "Développement de Liche Collect : application de collecte hors ligne pour le MEAL et la nutrition, pour des ONG et des ministères.",
+          },
+        ],
+      },
+      { id: "soside" },
+    ],
+    projects: ["mazingira", "pgcc", "ums"],
+    skills: ["data", "product", "security", "ai"],
+    references: ["ref-bivunga", "ref-ibucwa", "ref-mbilizi"],
   },
 ]

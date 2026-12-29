@@ -32,6 +32,7 @@ export const PLATFORM_KEYWORDS = {
     "Solutions / Software Architect",
     "Technical Product Manager (TPM / Agile)",
     "AI Solutions Integration Engineer",
+    "Forward Deployed Engineer",
     "Developer Advocate / DevRel",
   ],
   ngo: [
@@ -111,7 +112,7 @@ export const TARGET_CATEGORIES: TargetCategory[] = [
         missions:
           "Développement et publication d'applications mobiles Android et iOS performantes, synchronisation hors ligne (offline-first), géolocalisation et intégration d'APIs tierces.",
         keyTools: ["Flutter / Dart", "React Native", "Android", "iOS", "Offline-first", "Firebase"],
-        recommendedProfileId: "startup-fullstack",
+        recommendedProfileId: "mobile-flutter",
         pitch:
           "Développeur mobile maîtrisant le cycle mobile complet et les contraintes de fonctionnement hors-ligne, garantissant une expérience fluide sur smartphone même avec une connectivité réseau dégradée.",
       },
@@ -247,6 +248,20 @@ export const TARGET_CATEGORIES: TargetCategory[] = [
           "Concepteur de la plateforme PGCC d'identité biométrique sécurisée par chiffrement militaire AES-256-GCM : j'intègre la sécurité dès la phase de conception (Security by Design) sans dégrader l'expérience utilisateur.",
       },
       {
+        id: "forward-deployed-engineer",
+        title: "Forward Deployed Engineer",
+        titleEn: "Forward Deployed Engineer",
+        sector: "tech",
+        category: "tech-security-ai",
+        categoryTitle: "Cybersécurité, Identité Numérique & IA",
+        missions:
+          "Rejoindre l'équipe d'un client, comprendre son travail réel, puis construire, déployer et ajuster logiciel et IA dans ses propres systèmes jusqu'à un usage quotidien fiable.",
+        keyTools: ["LLM & agents", "Python", "TypeScript", "Spring Boot", "PostgreSQL", "Docker", "Évaluation & garde-fous"],
+        recommendedProfileId: "forward-deployed",
+        pitch:
+          "Fondateur de SOSIDE et chef de projet chez Aumsoft : je livre des plateformes et de l'IA au plus près des utilisateurs, du cadrage avec le client à la production.",
+      },
+      {
         id: "ai-solutions-engineer",
         title: "AI Solutions Integration Engineer / AI Agent Manager",
         titleEn: "AI Solutions Integration Engineer",
@@ -324,7 +339,7 @@ export const TARGET_CATEGORIES: TargetCategory[] = [
         missions:
           "Conception des bases de données relationnelles, création de tableaux de bord interactifs (Power BI), cartographie des besoins et gestion globale du flux d'informations humanitaires pour les clusters ou les programmes.",
         keyTools: ["KoboToolbox", "Power BI", "PostgreSQL", "Python", "Excel avancé", "Cartographie"],
-        recommendedProfileId: "ngo-meal",
+        recommendedProfileId: "ngo-imo",
         pitch:
           "Ingénieur logiciel et data manager doté d'une double compétence rare : je structure des bases de données robustes et je conçois des tableaux de bord interactifs permettant aux coordinateurs de suivre en temps réel les indicateurs d'impact.",
       },
@@ -419,7 +434,7 @@ export const TARGET_CATEGORIES: TargetCategory[] = [
         missions:
           "Structuration, sécurisation (chiffrement AES-256), optimisation des requêtes et intégrité des bases de données institutionnelles de l'organisation.",
         keyTools: ["PostgreSQL", "Modélisation Merise / UML", "AES-256", "Sauvegardes automatisées", "SQL"],
-        recommendedProfileId: "ngo-it",
+        recommendedProfileId: "ngo-db-manager",
         pitch:
           "Architecte de bases de données ayant géré plus de 10 000 dossiers simultanés : je garantis une modélisation sans faille, des temps de réponse inférieurs à 200ms et une protection stricte des données personnelles des bénéficiaires.",
       },
