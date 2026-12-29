@@ -82,7 +82,7 @@ export const fr: Dictionary = {
     titleAccent: "inspire confiance.",
     paragraphs: [
       "J'ai fondé SOSIDE COMPANY SAS. Je suis aussi ingénieur full-stack senior chez Aumsoft Technology. Je mène les produits de la première esquisse à la production, et j'en reste responsable ensuite.",
-      "Je travaille là où la fiabilité compte le plus : identité citoyenne (PGCC), hôpitaux (HMS Elite), logiciels universitaires (UMS) et commerce hors ligne (Maago). Je construis avec Spring Boot, React, Next.js, PostgreSQL et Docker. Je me tourne vers Rust pour les composants où la vitesse est critique.",
+      "Je travaille là où la fiabilité compte le plus : identité citoyenne (PGCC), hôpitaux (HMS), logiciels universitaires (UMS) et commerce hors ligne (Maago). Je construis avec Spring Boot, React, Next.js, PostgreSQL et Docker. Je me tourne vers Rust pour les composants où la vitesse est critique.",
       "Aujourd'hui, mon cap est l'IA. Je livre des fonctionnalités IA qui tiennent à l'usage réel. Je pilote les agents IA comme mes systèmes : des rôles clairs, un suivi attentif, l'humain aux commandes.",
       "Je travaille aussi comme Forward Deployed Engineer. Je rejoins l'équipe du client et j'apprends comment le travail se fait vraiment. Puis je construis, déploie et ajuste l'IA dans ses propres systèmes, jusqu'à ce qu'elle tienne au quotidien.",
     ],
@@ -344,8 +344,17 @@ export const fr: Dictionary = {
       market: "Marché en ligne",
       storeHome: "Accueil",
       storeCatalog: "Catalogue",
+      aiHome: "Accueil",
+      civitas: "Civitas",
     } as Record<string, string>,
     items: {
+      ai: {
+        name: "SOSIDE AI",
+        subtitle: "Une IA qui parle nos langues. Avec Civitas, la photo d'un acte devient une fiche.",
+        badge: "IA · Langues locales",
+        description: "Une IA qui parle nos langues. Avec Civitas, la photo d'un acte devient une fiche.",
+        tags: ["Civitas", "Lugha"],
+      },
       business: {
         name: "SOSIDE Business",
         subtitle: "Boutiques locales & panier unique",
@@ -413,7 +422,7 @@ export const fr: Dictionary = {
         description:
           "Je mène les produits du cahier des charges à la production. Je porte le pilotage, la livraison, le design system, l'architecture et les modèles de données.",
         achievements: [
-          "Direction de bout en bout de HMS Elite (gestion hospitalière), Maago (marketplace et caisse hors ligne) et Sili Kivu Hub (plateforme communautaire). Pour chacun : design system, architecture système et modélisation des données.",
+          "Direction de bout en bout de HMS (gestion hospitalière), Maago (marketplace et caisse hors ligne) et Sili Kivu Hub (plateforme communautaire). Pour chacun : design system, architecture système et modélisation des données.",
           "Architecture de systèmes d'information pour plusieurs universités, avec plus de 10 000 dossiers étudiants gérés simultanément. Un backend réactif et une base de données optimisée.",
         ],
       },
@@ -473,7 +482,8 @@ export const fr: Dictionary = {
     more: "Plus sur GitHub",
     items: {
       hms: {
-        title: "HMS Elite",
+        title: "HMS",
+        summary: "Un seul dossier hospitalier, de l'accueil à la caisse.",
         subtitle: "Système d'exploitation hospitalier",
         challenge:
           "Un système unique et sécurisé pour les cliniques et les hôpitaux, sur tout le parcours patient : admission, consultations, laboratoire, facturation et personnel. Il devait aussi dialoguer avec les logiciels médicaux existants et l'écosystème national ANICNS.",
@@ -484,6 +494,7 @@ export const fr: Dictionary = {
       },
       maago: {
         title: "Maago",
+        summary: "Des boutiques en ligne et une caisse hors ligne pour les commerçants congolais.",
         subtitle: "Marketplace, back-office et caisse hors ligne",
         challenge:
           "Mettre en ligne les boutiques locales en RDC. Donner aux commerçants des outils qui vendent malgré les coupures réseau, en plusieurs devises et avec le mobile money.",
@@ -494,6 +505,7 @@ export const fr: Dictionary = {
       },
       silikivu: {
         title: "Sili Kivu Hub",
+        summary: "Un espace pour une communauté : membres, événements, discussions.",
         subtitle: "Plateforme de gestion de communautés",
         challenge: "Un seul espace pour qu'une organisation anime sa communauté : membres, rôles, discussions, événements et ressources partagées.",
         architecture: "Des accès par rôle pour membres, administrateurs, invités et coopératives, avec des discussions en temps réel.",
@@ -501,6 +513,7 @@ export const fr: Dictionary = {
       },
       ums: {
         title: "UMS — University Management System",
+        summary: "Plusieurs universités sur une plateforme, chacune avec ses propres données.",
         subtitle: "SaaS multi-tenant de gestion académique",
         challenge:
           "Héberger de nombreuses universités indépendantes sur une même plateforme. Chacune exige des données isolées, sa propre configuration et de la stabilité lors des pics d'inscriptions et d'examens.",
@@ -510,8 +523,9 @@ export const fr: Dictionary = {
           "Isolation des données à 100 % entre institutions, et des coûts d'infrastructure en forte baisse. Grâce au routage dynamique par tenant, aux pools de connexions optimisés et aux conteneurs standardisés.",
       },
       pgcc: {
-        title: "PGCC — Portail de Gestion des Citoyens Congolais",
-        subtitle: "Identité numérique et services publics sécurisés",
+        title: "PGCC",
+        summary: "Identité, carte citoyenne, état civil, justice et santé, dans un seul registre national.",
+        subtitle: "Gestion des citoyens : identité, cartes, justice, santé",
         challenge:
           "Un système d'identité numérique centralisé pour des données citoyennes sensibles, biométrie comprise. Il devait être sûr, fluide et résistant aux interceptions.",
         architecture:
@@ -521,6 +535,7 @@ export const fr: Dictionary = {
       },
       mazingira: {
         title: "Mazingira Safi",
+        summary: "Des tournées de collecte des déchets guidées par la donnée.",
         subtitle: "Logistique d'assainissement urbain pilotée par la donnée",
         challenge:
           "Rendre la collecte des déchets et le suivi environnemental plus efficaces à l'échelle d'une ville. En s'appuyant sur des données, non sur des suppositions.",
@@ -528,13 +543,6 @@ export const fr: Dictionary = {
           "Une application full-stack avec géolocalisation en temps réel, prévision des flux de déchets et tableau de bord épuré.",
         impact:
           "Des tournées de collecte plus efficaces, grâce à l'optimisation des itinéraires et au suivi en temps réel.",
-      },
-      citizen: {
-        title: "Citizen Management",
-        subtitle: "Front-end Angular de gestion des citoyens",
-        challenge: "Un moyen rapide, pour les administrateurs, de rechercher et gérer de grands volumes de données citoyennes.",
-        architecture: "Angular, avec des flux d'état RxJS et des composants Material UI.",
-        impact: "Un front-end open source de référence pour la gestion de données citoyennes.",
       },
     },
   },
@@ -766,13 +774,23 @@ export const fr: Dictionary = {
     title: "Parlons de",
     titleAccent: "votre projet.",
     description:
-      "Décrivez votre besoin en 30 secondes. Le message arrive directement sur mon WhatsApp. Recruteurs et partenaires techniques : mon e-mail et mon CV sont juste en dessous.",
+      "Un message suffit. Il arrive directement dans ma boîte mail.",
     cta: "Envoyer un e-mail",
     copy: "Copier l'e-mail",
     copied: "Copié",
     emailLabel: "E-mail",
     phoneLabel: "Téléphone",
     localTime: "Heure locale à Bukavu",
+    form: {
+      name: "Nom",
+      email: "E-mail",
+      message: "Message",
+      send: "Envoyer",
+      sending: "Envoi…",
+      success: "Merci. Votre message est bien parti.",
+      error: "Le message n'est pas parti. Écrivez-moi directement :",
+      placeholder: "Parlez-moi de votre projet.",
+    },
   },
 
   footer: {
@@ -789,7 +807,7 @@ export const fr: Dictionary = {
     headline: "Ingénieur Logiciel & IA · Chef de projet · AI Agent Manager",
     profileTitle: "Profil",
     profile:
-      "Fondateur de SOSIDE COMPANY SAS. Chef de projet et ingénieur logiciel & IA chez Aumsoft Technology, où je porte les design systems, l'architecture système et la modélisation des bases de données. Je conçois des plateformes distribuées sécurisées : identité numérique (PGCC), logiciel hospitalier (HMS Elite), SaaS universitaire (UMS), commerce et caisse hors ligne (Maago). Je mets en production des fonctionnalités LLM et des agents IA, avec évaluation, garde-fous et supervision humaine. Spring Boot, React, Next.js, PostgreSQL, Docker.",
+      "Fondateur de SOSIDE COMPANY SAS. Chef de projet et ingénieur logiciel & IA chez Aumsoft Technology, où je porte les design systems, l'architecture système et la modélisation des bases de données. Je conçois des plateformes distribuées sécurisées : identité numérique (PGCC), logiciel hospitalier (HMS), SaaS universitaire (UMS), commerce et caisse hors ligne (Maago). Je mets en production des fonctionnalités LLM et des agents IA, avec évaluation, garde-fous et supervision humaine. Spring Boot, React, Next.js, PostgreSQL, Docker.",
     experienceTitle: "Expérience",
     projectsTitle: "Projets phares",
     skillsTitle: "Compétences",

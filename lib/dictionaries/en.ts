@@ -79,7 +79,7 @@ export const en = {
     titleAccent: "earns trust.",
     paragraphs: [
       "I founded SOSIDE COMPANY SAS. I am also a senior full-stack engineer at Aumsoft Technology. I take products from the first sketch to production, and I stay accountable after launch.",
-      "I work where reliability matters most: citizen identity (PGCC), hospitals (HMS Elite), university software (UMS) and offline-first retail (Maago). I build with Spring Boot, React, Next.js, PostgreSQL and Docker. I am turning to Rust for the parts where speed is critical.",
+      "I work where reliability matters most: citizen identity (PGCC), hospitals (HMS), university software (UMS) and offline-first retail (Maago). I build with Spring Boot, React, Next.js, PostgreSQL and Docker. I am turning to Rust for the parts where speed is critical.",
       "Today my focus is AI. I ship AI features that hold up in real use. I manage AI agents as I manage systems: clear roles, close monitoring, people in charge.",
       "I also work as a Forward Deployed Engineer. I join the client’s team and learn how the work really runs. Then I build, deploy and tune the AI inside their own systems, until it delivers day to day.",
     ],
@@ -341,8 +341,17 @@ export const en = {
       market: "Marketplace",
       storeHome: "Home",
       storeCatalog: "Catalog",
+      aiHome: "Home",
+      civitas: "Civitas",
     } as Record<string, string>,
     items: {
+      ai: {
+        name: "SOSIDE AI",
+        subtitle: "AI that speaks our languages. With Civitas, a photo of a certificate becomes a record.",
+        badge: "AI · Local languages",
+        description: "AI that speaks our languages. With Civitas, a photo of a certificate becomes a record.",
+        tags: ["Civitas", "Lugha"],
+      },
       business: {
         name: "SOSIDE Business",
         subtitle: "Local shops, one checkout",
@@ -410,7 +419,7 @@ export const en = {
         description:
           "I lead products from brief to production. I own planning, delivery, the design system, the architecture and the database models.",
         achievements: [
-          "Led HMS Elite (hospital operations), Maago (marketplace and offline POS) and Sili Kivu Hub (community platform) end to end. For each, I owned the design system, architecture and database model.",
+          "Led HMS (hospital operations), Maago (marketplace and offline POS) and Sili Kivu Hub (community platform) end to end. For each, I owned the design system, architecture and database model.",
           "Designed information systems for several universities, handling 10,000+ student records at once. They run on a reactive backend and a tuned database.",
         ],
       },
@@ -470,7 +479,8 @@ export const en = {
     more: "More on GitHub",
     items: {
       hms: {
-        title: "HMS Elite",
+        title: "HMS",
+        summary: "One hospital record, from the front desk to the cash desk.",
         subtitle: "Hospital operating system",
         challenge:
           "One secure system for clinics and hospitals, across the whole patient journey: admission, consultations, lab, billing and staff. It also had to work with existing medical software and the national ANICNS ecosystem.",
@@ -481,6 +491,7 @@ export const en = {
       },
       maago: {
         title: "Maago",
+        summary: "Online shops and an offline till for Congolese merchants.",
         subtitle: "Marketplace, back-office and offline point of sale",
         challenge:
           "Bring local shops in DR Congo online. Give merchants tools that keep selling through network outages, in several currencies and with mobile money.",
@@ -491,6 +502,7 @@ export const en = {
       },
       silikivu: {
         title: "Sili Kivu Hub",
+        summary: "A home for a community: members, events and discussions.",
         subtitle: "Community management platform",
         challenge: "One place for an organization to run its community: members, roles, discussions, events and shared resources.",
         architecture: "Access by role for members, admins, guests and co-ops, with live discussions.",
@@ -498,6 +510,7 @@ export const en = {
       },
       ums: {
         title: "UMS — University Management System",
+        summary: "Many universities on one platform, each with its own data.",
         subtitle: "Multi-tenant SaaS for academic administration",
         challenge:
           "Host many independent universities on one shared platform. Each needs strict data isolation, its own settings and stability during enrolment and exam peaks.",
@@ -507,8 +520,9 @@ export const en = {
           "100% data isolation between institutions, and much lower infrastructure costs. This comes from dynamic tenant routing, tuned connection pools and standard containers.",
       },
       pgcc: {
-        title: "PGCC — Congolese Citizen Management Portal",
-        subtitle: "Digital identity and secure public services",
+        title: "PGCC",
+        summary: "Citizen identity, ID cards, civil records, justice and health in one national register.",
+        subtitle: "Citizen management: identity, ID cards, justice, health",
         challenge:
           "A central digital identity system for sensitive citizen records, biometrics included. It had to be secure, smooth and resistant to interception.",
         architecture:
@@ -518,6 +532,7 @@ export const en = {
       },
       mazingira: {
         title: "Mazingira Safi",
+        summary: "Waste collection rounds planned from real data.",
         subtitle: "Data-driven urban sanitation logistics",
         challenge:
           "Make waste collection and environmental monitoring more efficient across a whole city. Use data instead of guesswork.",
@@ -525,13 +540,6 @@ export const en = {
           "A full-stack app with live geolocation, waste-flow forecasting and a minimal analytics dashboard.",
         impact:
           "More efficient collection rounds, thanks to route optimization and live tracking.",
-      },
-      citizen: {
-        title: "Citizen Management",
-        subtitle: "Angular front-end for citizen records",
-        challenge: "A fast way for administrators to search and manage large citizen datasets.",
-        architecture: "Angular, with RxJS state streams and Material UI components.",
-        impact: "An open-source reference front-end for citizen data management.",
       },
     },
   },
@@ -763,13 +771,23 @@ export const en = {
     title: "Let’s talk about",
     titleAccent: "your project.",
     description:
-      "Describe your need in 30 seconds. The message goes straight to my WhatsApp. Recruiters and technical partners: my email and CV are just below.",
+      "One message is enough. It goes straight to my inbox.",
     cta: "Send an email",
     copy: "Copy email",
     copied: "Copied",
     emailLabel: "Email",
     phoneLabel: "Phone",
     localTime: "Local time in Bukavu",
+    form: {
+      name: "Name",
+      email: "Email",
+      message: "Message",
+      send: "Send",
+      sending: "Sending…",
+      success: "Thank you. Your message is on its way.",
+      error: "The message did not go through. Write to me directly:",
+      placeholder: "Tell me about your project.",
+    },
   },
 
   footer: {
@@ -786,7 +804,7 @@ export const en = {
     headline: "Software & AI Engineer · Project Manager · AI Agent Manager",
     profileTitle: "Profile",
     profile:
-      "Founder of SOSIDE COMPANY SAS. Project manager and software & AI engineer at Aumsoft Technology, where I own design systems, system architecture and database modeling. I design secure distributed platforms: digital identity (PGCC), hospital software (HMS Elite), university SaaS (UMS), and commerce with offline POS (Maago). I bring LLM features and AI agents into production, with evaluation, guardrails and human oversight. Spring Boot, React, Next.js, PostgreSQL, Docker.",
+      "Founder of SOSIDE COMPANY SAS. Project manager and software & AI engineer at Aumsoft Technology, where I own design systems, system architecture and database modeling. I design secure distributed platforms: digital identity (PGCC), hospital software (HMS), university SaaS (UMS), and commerce with offline POS (Maago). I bring LLM features and AI agents into production, with evaluation, guardrails and human oversight. Spring Boot, React, Next.js, PostgreSQL, Docker.",
     experienceTitle: "Experience",
     projectsTitle: "Selected projects",
     skillsTitle: "Skills",

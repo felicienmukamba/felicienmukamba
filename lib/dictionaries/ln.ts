@@ -78,7 +78,7 @@ export const ln: Dictionary = {
     titleAccent: "epesaka confiance.",
     paragraphs: [
       "Nakelaki SOSIDE COMPANY SAS. Nazali mpe ingénieur full-stack senior na Aumsoft Technology. Nakambaka ba produits kobanda na likanisi ya liboso tii na production, mpe nazalaka responsable sima.",
-      "Nasalaka esika fiabilité eleki ntina: identité ya ba citoyens (PGCC), ba lopitalo (HMS Elite), ba logiciels ya ba universités (UMS) mpe mombongo oyo esalaka sans internet (Maago). Natongaka na Spring Boot, React, Next.js, PostgreSQL mpe Docker. Nazali kobanda Rust mpo na biteni esika mbangu ezali ntina.",
+      "Nasalaka esika fiabilité eleki ntina: identité ya ba citoyens (PGCC), ba lopitalo (HMS), ba logiciels ya ba universités (UMS) mpe mombongo oyo esalaka sans internet (Maago). Natongaka na Spring Boot, React, Next.js, PostgreSQL mpe Docker. Nazali kobanda Rust mpo na biteni esika mbangu ezali ntina.",
       "Lelo, natii makasi na IA. Natindaka ba fonctionnalités IA oyo etelemaka malamu na mosala ya solo. Nakambaka ba agents IA lokola ba systèmes na ngai: ba rôles polele, bolandi ya malamu, bato bakambi.",
       "Nasalaka mpe lokola Forward Deployed Engineer. Nakotaka na équipe ya client mpe nayekolaka ndenge mosala esalemaka solo. Sima natongaka, natiaka mpe nabongisaka IA na kati ya ba systèmes na bango, tii ekosala malamu mokolo na mokolo.",
     ],
@@ -336,8 +336,17 @@ export const ln: Dictionary = {
       market: "Zando ya internet",
       storeHome: "Ebandeli",
       storeCatalog: "Catalogue",
+      aiHome: "Accueil",
+      civitas: "Civitas",
     } as Record<string, string>,
     items: {
+      ai: {
+        name: "SOSIDE AI",
+        subtitle: "IA oyo eloba minoko na biso. Na Civitas, foto ya acte ekomi fiche.",
+        badge: "IA · Minoko ya mboka",
+        description: "IA oyo eloba minoko na biso. Na Civitas, foto ya acte ekomi fiche.",
+        tags: ["Civitas", "Lugha"],
+      },
       business: {
         name: "SOSIDE Business",
         subtitle: "Ba boutiques pembeni na yo, panier moko",
@@ -405,7 +414,7 @@ export const ln: Dictionary = {
         description:
           "Nakambaka ba produits kobanda na cahier des charges tii na production. Nazalaka na bokambi, livraison, design system, architecture mpe ba modèles ya données.",
         achievements: [
-          "Nakambaki mobimba HMS Elite (lopitalo), Maago (marketplace mpe caisse hors-ligne) mpe Sili Kivu Hub (communauté). Mpo na moko na moko: design system, architecture système mpe modélisation ya ba données.",
+          "Nakambaki mobimba HMS (lopitalo), Maago (marketplace mpe caisse hors-ligne) mpe Sili Kivu Hub (communauté). Mpo na moko na moko: design system, architecture système mpe modélisation ya ba données.",
           "Nasalaki architecture ya ba systèmes d'information mpo na ba universités ebele, na ba dossiers ya bayekoli koleka 10 000 na mbala moko. Backend réactif mpe base de données optimisée.",
         ],
       },
@@ -465,7 +474,8 @@ export const ln: Dictionary = {
     more: "Mingi na GitHub",
     items: {
       hms: {
-        title: "HMS Elite",
+        title: "HMS",
+        summary: "Dossier moko ya lopitalo, banda accueil tii na caisse.",
         subtitle: "Système ya kokamba ba lopitalo",
         challenge:
           "Système moko ya sécurité mpo na ba cliniques mpe ba lopitalo, na nzela mobimba ya mobeli: admission, consultations, laboratoire, facturation mpe basali. Esengelaki kosala elongo na ba logiciels médicaux mpe écosystème ANICNS.",
@@ -476,6 +486,7 @@ export const ln: Dictionary = {
       },
       maago: {
         title: "Maago",
+        summary: "Ba boutiques na internet mpe caisse oyo esalaka sans internet mpo na ba mombongo ya Congo.",
         subtitle: "Marketplace, back-office mpe caisse oyo esalaka sans internet",
         challenge:
           "Kotia ba boutiques ya RDC na internet. Kopesa ba commerçants ba outils oyo ekobi koteka ata réseau ekati, na ba devises ebele mpe mobile money.",
@@ -486,6 +497,7 @@ export const ln: Dictionary = {
       },
       silikivu: {
         title: "Sili Kivu Hub",
+        summary: "Esika mpo na communauté: ba membres, ba événements mpe masolo.",
         subtitle: "Plateforme ya kokamba ba communautés",
         challenge: "Esika moko mpo na organisation ekamba communauté na yango: ba membres, ba rôles, masolo, ba événements mpe ba ressources.",
         architecture: "Ba rôles ya accès mpo na ba membres, ba admins, ba invités mpe ba coopératives, na masolo na temps réel.",
@@ -493,6 +505,7 @@ export const ln: Dictionary = {
       },
       ums: {
         title: "UMS — University Management System",
+        summary: "Ba universités ebele na plateforme moko, moko na moko na ba données na yango.",
         subtitle: "SaaS multi-tenant mpo na gestion académique",
         challenge:
           "Kosimba ba universités ebele indépendantes na plateforme moko. Moko na moko esengaka ba données na yango moko, configuration na yango mpe bokasi na ntango ya ba inscriptions mpe ba examens.",
@@ -502,8 +515,9 @@ export const ln: Dictionary = {
           "Isolation ya ba données 100% kati na ba institutions, mpe ba coûts ya infrastructure ekiti makasi. Ezali na nzela ya routage dynamique, ba pools ya connexions optimisés mpe ba conteneurs standardisés.",
       },
       pgcc: {
-        title: "PGCC — Portail ya Gestion ya ba Citoyens Congolais",
-        subtitle: "Identité numérique mpe ba services publics sécurisés",
+        title: "PGCC",
+        summary: "Identité, carte ya mokolo mboka, état civil, bosembo mpe bokolongono, na registre moko ya ekolo.",
+        subtitle: "Bokambi ya bana mboka: identité, ba cartes, bosembo, bokolongono",
         challenge:
           "Système ya identité numérique centralisé mpo na ba données sensibles ya ba citoyens, biométrie mpe. Esengelaki kozala ya sécurité, ya pete mpe kobatela na ba interceptions.",
         architecture:
@@ -513,6 +527,7 @@ export const ln: Dictionary = {
       },
       mazingira: {
         title: "Mazingira Safi",
+        summary: "Ba tournées ya kolokota bosoto, oyo ba données etambwisaka.",
         subtitle: "Logistique ya bopeto ya engumba na nzela ya ba données",
         challenge:
           "Kosala ete bolongoli bosoto mpe bolandi ya environnement etambola malamu na engumba mobimba. Na ba données, kasi na makanisi te.",
@@ -520,13 +535,6 @@ export const ln: Dictionary = {
           "Application full-stack na géolocalisation na temps réel, analyse prédictive ya ba flux mpe tableau de bord ya pete.",
         impact:
           "Ba tournées ya bolongoli bosoto oyo etambolaka malamu, na optimisation ya nzela mpe suivi na temps réel.",
-      },
-      citizen: {
-        title: "Citizen Management",
-        subtitle: "Front-end Angular mpo na ba données ya ba citoyens",
-        challenge: "Nzela ya mbangu mpo na ba administrateurs baluka mpe bakamba ba données ebele ya ba citoyens.",
-        architecture: "Angular na ba flux RxJS mpe ba composants Material UI.",
-        impact: "Front-end open source ya référence mpo na gestion ya ba données ya ba citoyens.",
       },
     },
   },
@@ -758,13 +766,23 @@ export const ln: Dictionary = {
     title: "Tosolola mpo na",
     titleAccent: "projet na yo.",
     description:
-      "Limbolá posa na yo na ba seconde 30. Message ekoya mbala moko na WhatsApp na ngai. Ba recruteurs mpe ba partenaires techniques: e-mail mpe CV ezali na se.",
+      "Message moko ekoki. Ekokóma mbala moko na boîte mail na ngai.",
     cta: "Tinda e-mail",
     copy: "Kopia e-mail",
     copied: "Ekopiami",
     emailLabel: "E-mail",
     phoneLabel: "Telefone",
     localTime: "Ngonga na Bukavu",
+    form: {
+      name: "Nkombo",
+      email: "E-mail",
+      message: "Message",
+      send: "Tinda",
+      sending: "Ezali kokende…",
+      success: "Matondo. Message na yo ekei.",
+      error: "Message ekei te. Komelá ngai mbala moko:",
+      placeholder: "Yebisá ngai projet na yo.",
+    },
   },
 
   footer: {
@@ -781,7 +799,7 @@ export const ln: Dictionary = {
     headline: "Software & AI Engineer · Mokambi ya projet · AI Agent Manager",
     profileTitle: "Profil",
     profile:
-      "Mokeli ya SOSIDE COMPANY SAS. Mokambi ya projet mpe software & AI engineer na Aumsoft Technology, esika nakambaka design system, architecture système mpe modélisation ya ba bases de données. Natongaka ba plateformes distribuées sécurisées: identité numérique (PGCC), logiciel ya lopitalo (HMS Elite), SaaS universitaire (UMS), mombongo mpe caisse (Maago). Natiaka ba fonctionnalités LLM mpe ba agents IA na production, na évaluation, ba garde-fous mpe bokengeli ya bato. Spring Boot, React, Next.js, PostgreSQL, Docker.",
+      "Mokeli ya SOSIDE COMPANY SAS. Mokambi ya projet mpe software & AI engineer na Aumsoft Technology, esika nakambaka design system, architecture système mpe modélisation ya ba bases de données. Natongaka ba plateformes distribuées sécurisées: identité numérique (PGCC), logiciel ya lopitalo (HMS), SaaS universitaire (UMS), mombongo mpe caisse (Maago). Natiaka ba fonctionnalités LLM mpe ba agents IA na production, na évaluation, ba garde-fous mpe bokengeli ya bato. Spring Boot, React, Next.js, PostgreSQL, Docker.",
     experienceTitle: "Misala",
     projectsTitle: "Ba projets minene",
     skillsTitle: "Mayele",

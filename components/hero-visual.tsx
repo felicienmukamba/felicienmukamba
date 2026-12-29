@@ -1,15 +1,13 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import Image from "next/image"
-import { Suspense, useEffect, useState, type PointerEvent } from "react"
+import { useEffect, useState, type PointerEvent } from "react"
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion"
 import { MapPin } from "lucide-react"
 import { site } from "@/lib/site"
 import { easeOutExpo } from "@/components/motion"
 import { KivuContours, Spark } from "@/components/illustrations"
 
-const AgentNetwork = dynamic(() => import("@/components/agent-network"), { ssr: false })
 
 function RoleTicker({ roles, label }: { roles: string[]; label: string }) {
   const [index, setIndex] = useState(0)
@@ -74,13 +72,11 @@ export function HeroVisual({
   roles,
   rolesLabel,
   location,
-  chips,
 }: {
   alt: string
   roles: string[]
   rolesLabel: string
   location: string
-  chips: { founder: string; gdsc: string }
 }) {
   // Pointer position in [-1, 1], smoothed; each layer moves by its own depth.
   const rawX = useMotionValue(0)
@@ -114,11 +110,6 @@ export function HeroVisual({
           <KivuContours className="size-full opacity-75" />
         </div>
       </motion.div>
-      <div className="absolute inset-[-6%] opacity-60">
-        <Suspense fallback={null}>
-          <AgentNetwork />
-        </Suspense>
-      </div>
 
       {/* Magma sun */}
       <motion.div style={sun} className="absolute left-[18%] top-[5%] aspect-square w-[64%]">
@@ -152,16 +143,6 @@ export function HeroVisual({
 
       {/* Floating labels */}
       <motion.div style={front} className="pointer-events-none absolute inset-0">
-        <div style={intro(900)} className={`absolute left-[-4%] top-[36%] ${rise}`}>
-          <span className="card inline-block animate-[float_7s_ease-in-out_infinite] rounded-full px-3.5 py-2 text-[12px] font-medium shadow-lg">
-            {chips.founder}
-          </span>
-        </div>
-        <div style={intro(1000)} className={`absolute right-[-3%] top-[60%] ${rise}`}>
-          <span className="card inline-block animate-[float_8s_ease-in-out_-3s_infinite] rounded-full px-3.5 py-2 text-[12px] font-medium shadow-lg">
-            {chips.gdsc}
-          </span>
-        </div>
         <div style={intro(700)} className={`absolute right-[-4%] top-[0%] hidden sm:block ${rise}`}>
           <SpinningBadge text={`${site.name} · Bukavu · Kivu · `} />
         </div>

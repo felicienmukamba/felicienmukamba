@@ -1,108 +1,62 @@
-import { ArrowUpRight, Github, Linkedin, Mail, Phone } from "lucide-react"
-import { CopyEmailButton, LocalTime } from "@/components/contact-actions"
-import { XIcon } from "@/components/icons"
+import { ArrowUpRight } from "lucide-react"
+import { ContactForm } from "@/components/contact-form"
 import { Reveal } from "@/components/motion"
 import { KivuContours, Scribble } from "@/components/illustrations"
-import { ProjectBrief } from "@/components/project-brief"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { site } from "@/lib/site"
 
-export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
-  const socials = [
-    { href: site.social.linkedin, label: "LinkedIn", handle: "felicien-mukamba", Icon: Linkedin },
-    { href: site.social.github, label: "GitHub", handle: "felicienmukamba", Icon: Github },
-    { href: site.social.x, label: "X", handle: "@felicienmukamb", Icon: XIcon },
+export function Contact({ t }: { lang: Locale; t: Dictionary }) {
+  const links = [
+    { href: `mailto:${site.email}`, label: site.email, external: false },
+    { href: site.social.linkedin, label: "LinkedIn", external: true },
+    { href: site.social.github, label: "GitHub", external: true },
+    { href: site.social.x, label: "X", external: true },
   ]
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="container-page py-24 md:py-32">
       <Reveal>
-        <div className="relative overflow-hidden rounded-xl border border-line bg-surface px-6 py-16 text-center md:px-16 md:py-24">
-          <div aria-hidden className="bg-grid absolute inset-0 opacity-70" />
-          <KivuContours rings={16} className="absolute -right-48 -top-48 size-[36rem] opacity-40 md:-right-32" />
-          <KivuContours rings={10} spin={false} className="absolute -bottom-56 -left-56 size-[30rem] opacity-25" />
+        <div className="relative overflow-hidden rounded-xl border border-line bg-surface px-5 py-12 sm:px-8 md:px-14 md:py-20">
+          <KivuContours rings={14} className="pointer-events-none absolute -right-56 -top-56 size-[34rem] opacity-30" />
 
-          <div className="relative">
-            <p className="flex items-center justify-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-subtle-foreground">
-              <span className="text-accent">11</span>
-              <span aria-hidden className="h-px w-8 bg-line-strong" />
-              {t.contact.kicker}
-            </p>
-            <h2
-              id="contact-title"
-              className="font-display mx-auto mt-6 max-w-4xl text-[clamp(2.8rem,8vw,6.6rem)] font-bold leading-[0.92] tracking-[-0.06em] [font-stretch:90%]"
-            >
-              {t.contact.title}{" "}
-              <span className="relative inline-block text-accent">
-                {t.contact.titleAccent}
-                <Scribble variant={2} className="text-accent-2" />
-              </span>
-            </h2>
-            <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.contact.description}</p>
-
-            <ProjectBrief b={t.brief} />
-
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={`mailto:${site.email}`}
-                className="group inline-flex h-11 items-center gap-2 rounded-[9px] border border-line-strong px-5 text-[14px] font-medium transition-colors hover:bg-surface-2"
+          <div className="relative grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <div>
+              <p className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-subtle-foreground">
+                <span className="text-accent">04</span>
+                <span aria-hidden className="h-px w-8 bg-line-strong" />
+                {t.contact.kicker}
+              </p>
+              <h2
+                id="contact-title"
+                className="font-display mt-6 text-[clamp(2.4rem,7vw,4.6rem)] font-bold leading-[0.95] tracking-[-0.05em] [font-stretch:92%]"
               >
-                <Mail className="size-4" aria-hidden />
-                {t.contact.cta}
-              </a>
-              <CopyEmailButton copy={t.contact.copy} copied={t.contact.copied} />
+                {t.contact.title}{" "}
+                <span className="relative inline-block text-accent">
+                  {t.contact.titleAccent}
+                  <Scribble variant={2} className="text-accent-2" />
+                </span>
+              </h2>
+              <p className="mt-6 max-w-md text-[17px] leading-relaxed text-muted-foreground">{t.contact.description}</p>
+
+              <ul className="mt-10 space-y-3">
+                {links.map(({ href, label, external }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer me" } : {})}
+                      className="group inline-flex max-w-full items-center gap-2 break-all text-[15px] font-medium transition-colors hover:text-accent"
+                    >
+                      {label}
+                      <ArrowUpRight className="size-4 shrink-0 text-subtle-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden />
+                      {external && <span className="sr-only">({t.a11y.newTab})</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <dl className="mx-auto mt-12 grid max-w-2xl gap-3 text-left sm:grid-cols-2">
-              <div className="rounded-lg border border-line bg-background/60 p-4 backdrop-blur">
-                <dt className="flex items-center gap-2 text-[12px] text-subtle-foreground">
-                  <Mail className="size-3.5" aria-hidden />
-                  {t.contact.emailLabel}
-                </dt>
-                <dd className="mt-1 truncate text-[15px] font-medium">
-                  <a href={`mailto:${site.email}`} className="underline-offset-4 hover:underline">
-                    {site.email}
-                  </a>
-                </dd>
-              </div>
-              <div className="rounded-lg border border-line bg-background/60 p-4 backdrop-blur">
-                <dt className="flex items-center gap-2 text-[12px] text-subtle-foreground">
-                  <Phone className="size-3.5" aria-hidden />
-                  {t.contact.phoneLabel}
-                </dt>
-                <dd className="mt-1 text-[15px] font-medium">
-                  <a href={`tel:${site.phoneHref}`} className="underline-offset-4 hover:underline">
-                    {site.phone}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-
-            <ul className="mx-auto mt-3 grid max-w-2xl gap-3 sm:grid-cols-3">
-              {socials.map(({ href, label, handle, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer me"
-                    className="group flex items-center gap-3 rounded-lg border border-line bg-background/60 p-4 text-left backdrop-blur transition-colors hover:border-accent/40"
-                  >
-                    <Icon className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-accent" aria-hidden />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[14px] font-medium">{label}</span>
-                      <span className="block truncate font-mono text-[11px] text-subtle-foreground">{handle}</span>
-                    </span>
-                    <ArrowUpRight className="size-4 shrink-0 text-subtle-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-                    <span className="sr-only">({t.a11y.newTab})</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-10 flex justify-center">
-              <LocalTime label={t.contact.localTime} lang={lang} />
-            </div>
+            <ContactForm labels={t.contact.form} />
           </div>
         </div>
       </Reveal>

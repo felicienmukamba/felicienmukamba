@@ -53,7 +53,7 @@ export const site = {
   twitterHandle: "@felicienmukamb",
 } as const
 
-export type ProjectId = "hms" | "maago" | "ums" | "pgcc" | "silikivu" | "mazingira" | "citizen"
+export type ProjectId = "hms" | "maago" | "ums" | "pgcc" | "silikivu" | "mazingira"
 
 export type ShotKind = "landing" | "dashboard" | "pos" | "login" | "services"
 
@@ -82,10 +82,26 @@ export type ProjectMeta = {
 
 export const projects: ProjectMeta[] = [
   {
+    id: "pgcc",
+    tech: ["Spring Boot", "Next.js", "PostgreSQL", "Biometrics", "AES-256-GCM"],
+    screenshots: [
+      { src: "/images/projects/pgcc.webp", kind: "landing", url: "pgcc-soside.vercel.app" },
+      { src: "/images/projects/pgcc-services.webp", kind: "services", url: "pgcc-soside.vercel.app/#demarches" },
+    ],
+    cover: "identity",
+    links: { live: "https://pgcc-soside.vercel.app/", video: "https://www.youtube.com/watch?v=zPOI5yNTQFs" },
+    stats: [
+      { value: "10K+", key: "users" },
+      { value: "<200ms", key: "latency" },
+      { value: "99.9%", key: "uptime" },
+    ],
+    featured: true,
+  },
+  {
     id: "hms",
     led: true,
     org: "Aumsoft Technology",
-    screenshots: [{ src: "/images/projects/hms.jpg", kind: "landing", url: "hms.aumsoft.net" }],
+    screenshots: [{ src: "/images/projects/hms.webp", kind: "landing", url: "hms.aumsoft.net" }],
     cover: "saas",
     links: { live: "https://hms.aumsoft.net/" },
     stats: [
@@ -126,22 +142,6 @@ export const projects: ProjectMeta[] = [
     featured: true,
   },
   {
-    id: "pgcc",
-    tech: ["Spring Boot", "Next.js", "PostgreSQL", "Biometrics", "AES-256-GCM"],
-    screenshots: [
-      { src: "/images/projects/pgcc.webp", kind: "landing", url: "pgcc-soside.vercel.app" },
-      { src: "/images/projects/pgcc-services.webp", kind: "services", url: "pgcc-soside.vercel.app/#demarches" },
-    ],
-    cover: "identity",
-    links: { live: "https://pgcc-soside.vercel.app/", video: "https://www.youtube.com/watch?v=zPOI5yNTQFs" },
-    stats: [
-      { value: "10K+", key: "users" },
-      { value: "<200ms", key: "latency" },
-      { value: "99.9%", key: "uptime" },
-    ],
-    featured: true,
-  },
-  {
     id: "silikivu",
     led: true,
     org: "Aumsoft Technology",
@@ -161,16 +161,9 @@ export const projects: ProjectMeta[] = [
     stats: [{ value: "+40%", key: "efficiency" }],
     featured: false,
   },
-  {
-    id: "citizen",
-    tech: ["Angular", "TypeScript", "RxJS", "Material UI"],
-    cover: "records",
-    links: { code: "https://github.com/felicienmukamba/citizen-frontend-with-angular" },
-    featured: false,
-  },
 ]
 
-export type EcosystemId = "business" | "school" | "ong" | "mine" | "store"
+export type EcosystemId = "ai" | "business" | "school" | "ong" | "mine" | "store"
 
 export type EcosystemShot = {
   src: string
@@ -195,6 +188,15 @@ export const sosideHub = {
 } as const
 
 export const ecosystemPlatforms: EcosystemPlatformMeta[] = [
+  {
+    id: "ai",
+    domain: "ai.soside.org",
+    url: "https://ai.soside.org/",
+    screenshots: [
+      { src: "/images/ecosystem/ai-home.webp", url: "ai.soside.org", key: "aiHome", fit: "top" },
+      { src: "/images/ecosystem/ai-civitas.webp", url: "ai.soside.org/solutions/civitas", key: "civitas", fit: "top" },
+    ],
+  },
   {
     id: "business",
     domain: "business.soside.org",

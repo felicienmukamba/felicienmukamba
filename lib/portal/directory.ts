@@ -44,7 +44,7 @@ export const PORTAL_REFERENCES: ReferencePerson[] = [
     emails: ["bkvcd@aumsoft.co.za"],
     category: "tech",
     categoryLabel: "Entreprise & Tech",
-    relationship: "Manager direct chez Aumsoft Technology — supervision des plateformes HMS Elite, Maago, UMS, Silikivu.",
+    relationship: "Manager direct chez Aumsoft Technology — supervision des plateformes HMS, Maago, UMS, Silikivu.",
     cvLine: "MUHINDO Dieudonné — Manager, Aumsoft Technologie Bukavu (+250 787 405 542 / +243 895 490 957 · bkvcd@aumsoft.co.za)",
     cvContact: "+250 787 405 542 / +243 895 490 957 · bkvcd@aumsoft.co.za",
     tags: ["Aumsoft", "Ingénierie logicielle", "SaaS", "Management technique"],

@@ -33,7 +33,7 @@ As founder of SOSIDE COMPANY SAS, he guides private enterprises, NGOs, schools, 
    - Challenge: Secure citizen identity and public administrative paperwork across DR Congo.
    - Technology: Spring Boot, Next.js, PostgreSQL, Biometrics integration, AES-256-GCM encryption.
    - Results: Sub-200ms response times, 10,000+ active users, 99.9% uptime.
-2. **HMS Elite (Hospital Management System)**:
+2. **HMS (Hospital Management System)**:
    - Challenge: Fragmented patient records and billing reconciliation in hospitals.
    - Technology: HL7 and FHIR interoperability, role-based and attribute-based access control (ABAC).
    - Results: Single patient record from admission to pharmacy and discharge, multi-clinic deployment.

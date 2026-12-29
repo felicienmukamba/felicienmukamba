@@ -43,7 +43,7 @@ export const ACHIEVEMENTS_OPTIONS = [
   },
   {
     id: "hms-ums",
-    label: "Logiciel hospitalier HMS Elite & SaaS universitaire UMS (Multi-tenant, HL7/FHIR)",
+    label: "Logiciel hospitalier HMS & SaaS universitaire UMS (Multi-tenant, HL7/FHIR)",
     category: "tech",
   },
   {
@@ -143,7 +143,7 @@ C'est avec un vif intérêt que je vous soumets ma candidature pour le poste de 
 
 ${
   isTech
-    ? `Concepteur de plateformes distribuées sécurisées (identité biométrique PGCC sous chiffrement militaire AES-256-GCM, logiciel hospitalier HMS Elite, SaaS universitaire UMS et caisse offline-first Maago), je développe des backends robustes (Java/Spring Boot, Python/Django, PostgreSQL) et des interfaces web modernes et performantes (Next.js, React, Tailwind CSS). Mon travail est guidé par l'exigence de la maintenabilité, de la scalabilité et du respect des délais de livraison.`
+    ? `Concepteur de plateformes distribuées sécurisées (identité biométrique PGCC sous chiffrement militaire AES-256-GCM, logiciel hospitalier HMS, SaaS universitaire UMS et caisse offline-first Maago), je développe des backends robustes (Java/Spring Boot, Python/Django, PostgreSQL) et des interfaces web modernes et performantes (Next.js, React, Tailwind CSS). Mon travail est guidé par l'exigence de la maintenabilité, de la scalabilité et du respect des délais de livraison.`
     : `Certifié sur le nouveau package d'Évaluation Rapide Multisectorielle (ERM) conjointement facilité par OCHA et REACH Initiative, je maîtrise l'intégralité de la chaîne de gestion de l'information humanitaire : conception des outils de collecte (KoboToolbox, Ehtools), échantillonnage statistique, nettoyage automatisé (Python/Pandas, Excel avancé), création de tableaux de bord décisionnels (Power BI) et intégration stricte des indicateurs transversaux de redevabilité (AAP) et de protection (PSEA).`
 }
 

@@ -138,7 +138,7 @@ export const TARGET_CATEGORIES: TargetCategory[] = [
         keyTools: ["Architecture distribuée", "Microservices", "Modélisation Merise / UML", "Haute disponibilité", "Pattern DDD"],
         recommendedProfileId: "bigtech-swe",
         pitch:
-          "Architecte logiciel ayant conçu les architectures de référence pour plateformes hospitalières (HMS Elite), universitaires (UMS) et étatiques : j'aligne vision technique long terme et pragmatisme de livraison.",
+          "Architecte logiciel ayant conçu les architectures de référence pour plateformes hospitalières (HMS), universitaires (UMS) et étatiques : j'aligne vision technique long terme et pragmatisme de livraison.",
       },
       {
         id: "devops-engineer",
@@ -407,7 +407,7 @@ export const TARGET_CATEGORIES: TargetCategory[] = [
         keyTools: ["Next.js", "Flutter", "Spring Boot", "Offline-first", "Biométrie", "API REST"],
         recommendedProfileId: "ngo-it",
         pitch:
-          "Développeur full-stack expérimenté dans la livraison de plateformes critiques (HMS Elite, PGCC biométrique, Maago hors ligne) : je conçois des outils logiciels taillés pour les opérations de terrain, utilisables sans connexion Internet.",
+          "Développeur full-stack expérimenté dans la livraison de plateformes critiques (HMS, PGCC biométrique, Maago hors ligne) : je conçois des outils logiciels taillés pour les opérations de terrain, utilisables sans connexion Internet.",
       },
       {
         id: "dba",

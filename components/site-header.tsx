@@ -24,7 +24,7 @@ type HeaderLabels = {
   cta: string
 }
 
-const sections: NavKey[] = ["services", "ecosystem", "projects", "about", "ai", "experience", "skills", "lab", "contact"]
+const sections: NavKey[] = ["projects", "ecosystem", "about", "contact"]
 
 function rememberLocale(locale: Locale) {
   document.cookie = `${localeCookie}=${locale}; path=/; max-age=31536000; samesite=lax`
@@ -134,13 +134,13 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link href={`/${lang}`} className="group flex items-center gap-2.5" aria-label="Félicien Mukamba">
             <LogoMark className="size-9 transition-transform duration-700 ease-out-expo group-hover:-rotate-6 group-hover:scale-105" />
-            <span className="hidden whitespace-nowrap font-display text-[15px] font-semibold tracking-[-0.02em] sm:block lg:hidden xl:block">
+            <span className="hidden whitespace-nowrap font-display text-[15px] font-semibold tracking-[-0.02em] sm:block md:hidden lg:block">
               Félicien Mukamba<span className="text-accent">.</span>
             </span>
           </Link>
 
-          <nav aria-label={labels.primaryNav} className="hidden lg:block">
-            <ul className="flex items-center gap-3 xl:gap-5">
+          <nav aria-label={labels.primaryNav} className="hidden md:block">
+            <ul className="flex items-center gap-4 xl:gap-6">
               {sections.map((key, i) => (
                 <li key={key} className="relative">
                   <a
@@ -178,8 +178,8 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
               <CvDownloadButton lang={lang} labels={labels.cv} variant="compact" />
             </div>
             <a
-              href={`${base}#brief`}
-              className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-[9px] bg-foreground px-4 text-[13px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] sm:inline-flex"
+              href={`${base}#contact`}
+              className="hidden h-9 shrink-0 items-center whitespace-nowrap rounded-[9px] bg-foreground px-4 text-[13px] font-medium text-background transition-transform duration-300 hover:scale-[1.03] sm:inline-flex md:hidden lg:inline-flex"
             >
               {labels.cta}
             </a>
@@ -189,7 +189,7 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
                 <button
                   type="button"
                   aria-label={labels.openMenu}
-                  className="grid size-9 place-items-center rounded-full text-foreground transition-colors hover:bg-surface-2 lg:hidden"
+                  className="grid size-9 place-items-center rounded-full text-foreground transition-colors hover:bg-surface-2 md:hidden"
                 >
                   <Menu className="size-5" aria-hidden />
                 </button>
@@ -231,7 +231,7 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
                   <LanguageSwitch lang={lang} hash={path ? "" : hash} path={path} label={labels.language} />
                   <CvDownloadButton lang={lang} labels={labels.cv} variant="compact" />
                   <DrawerClose asChild>
-                    <a href={`${base}#brief`} className="inline-flex h-11 w-full items-center justify-center rounded-[9px] bg-foreground text-[15px] font-medium text-background">
+                    <a href={`${base}#contact`} className="inline-flex h-11 w-full items-center justify-center rounded-[9px] bg-foreground text-[15px] font-medium text-background">
                       {labels.cta}
                     </a>
                   </DrawerClose>
