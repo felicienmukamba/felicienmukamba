@@ -3,7 +3,7 @@ import { Fragment, type CSSProperties } from "react"
 import { CvDownloadButton } from "@/components/cv-download-button"
 import { Magnetic } from "@/components/experience"
 import { HeroVisual } from "@/components/hero-visual"
-import { Spark } from "@/components/illustrations"
+import { Scribble, Spark } from "@/components/illustrations"
 import { XIcon } from "@/components/icons"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
@@ -39,16 +39,20 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
 
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-28 md:pt-32">
-      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-60" />
+      {/* Marginalia, like the edge of a survey map */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[40rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--accent-soft),transparent)] blur-2xl"
-      />
+        className="pointer-events-none absolute left-5 top-[34rem] hidden origin-top-left whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em] text-subtle-foreground xl:block"
+        style={{ transform: "rotate(-90deg)" }}
+      >
+        02°30′31″S — 28°51′39″E · Bukavu · Lac Kivu
+      </div>
 
       <div className="container-page grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
         <div>
           <p
-            className={`inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pl-2.5 pr-3.5 text-[13px] text-muted-foreground backdrop-blur ${rise}`}
+            className={`inline-flex items-center gap-2.5 border-l-2 border-accent py-0.5 pl-3 text-[13px] text-muted-foreground ${rise}`}
             style={delay(0)}
           >
             <span className="relative grid size-2 place-items-center">
@@ -73,11 +77,10 @@ export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
             <span className="sr-only">{site.name} — </span>
             <Words text={t.hero.headlineStart} start={150} />
             <br className="hidden sm:block" />
-            <Words
-              text={t.hero.headlineAccent}
-              start={150 + startWords * 55}
-              className="font-serif text-[1.08em] font-normal italic tracking-[-0.02em] text-gradient"
-            />
+            <span className="relative inline-block text-accent">
+              <Words text={t.hero.headlineAccent} start={150 + startWords * 55} />
+              <Scribble delay={900} className="text-accent-2" />
+            </span>
             <Words text={t.hero.headlineEnd} start={150 + (startWords + accentWords) * 55} />
           </h1>
 

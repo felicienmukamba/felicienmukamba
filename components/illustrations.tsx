@@ -34,12 +34,14 @@ export function KivuContours({
   return (
     <svg viewBox="0 0 600 600" className={cn("pointer-events-none", className)} aria-hidden>
       <defs>
+        <InkFilter id={`${gid}-ink`} scale={3} />
         <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="var(--accent)" />
           <stop offset="0.55" stopColor="var(--accent-3)" />
           <stop offset="1" stopColor="var(--accent-2)" />
         </linearGradient>
       </defs>
+      <g filter={`url(#${gid}-ink)`}>
       <g className={spin ? "origin-center animate-spin-slow" : undefined} style={{ transformBox: "fill-box" }}>
         {Array.from({ length: rings }, (_, k) => (
           <path
@@ -52,6 +54,7 @@ export function KivuContours({
             strokeDasharray={k % 3 === 1 ? "2 7" : undefined}
           />
         ))}
+      </g>
       </g>
     </svg>
   )
@@ -77,6 +80,7 @@ export function HillsHorizon({ className }: { className?: string }) {
           <stop offset="0" stopColor="var(--surface-2)" />
           <stop offset="1" stopColor="var(--background)" />
         </linearGradient>
+        <InkFilter id="hh-ink" scale={2.5} />
         <clipPath id="hh-lake">
           <rect x="0" y="250" width="1200" height="110" />
         </clipPath>
@@ -84,9 +88,9 @@ export function HillsHorizon({ className }: { className?: string }) {
       <circle cx="600" cy="230" r="150" fill="url(#hh-sun)" opacity="0.55" className="origin-[600px_230px] animate-sun" />
       <circle cx="600" cy="230" r="70" fill="var(--accent)" opacity="0.9" />
       <path d="M0 250 L260 120 L430 210 L600 70 L770 210 L940 120 L1200 250 Z" fill="url(#hh-hill)" stroke="var(--line-strong)" />
-      <path d="M260 120 L430 210 L600 70 L770 210 L940 120" fill="none" stroke="var(--accent)" strokeOpacity="0.5" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M260 120 L430 210 L600 70 L770 210 L940 120" fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1.5" strokeLinejoin="round" filter="url(#hh-ink)" />
       <rect x="0" y="250" width="1200" height="110" fill="var(--background)" />
-      <g clipPath="url(#hh-lake)">
+      <g clipPath="url(#hh-lake)" filter="url(#hh-ink)">
         {waves.map((i) => (
           <path
             key={i}
@@ -103,11 +107,56 @@ export function HillsHorizon({ className }: { className?: string }) {
   )
 }
 
-/** Small decorative sparkle used beside headings. */
+/**
+ * A hand-drawn underline: a slightly uneven brush stroke that draws itself in.
+ * Several shapes, chosen by `variant`, so two headings never get the same line.
+ */
+const scribbles = [
+  "M2 9c18-4 40-6 62-4 21 2 40 1 58-2 19-3 39-3 54 1 12 3 25 4 42 0",
+  "M3 7c22 3 44 4 66 1 24-3 43-5 66-2 20 3 39 3 58-1 8-2 16-2 25 0",
+  "M2 10c16-6 36-7 55-5s37 3 57 0 42-5 62-3c14 1 26 3 42 1",
+]
+
+export function Scribble({ className, variant = 0, delay = 0 }: { className?: string; variant?: number; delay?: number }) {
+  return (
+    <svg
+      viewBox="0 0 220 14"
+      preserveAspectRatio="none"
+      className={cn("pointer-events-none absolute -bottom-[0.12em] left-0 h-[0.22em] w-full overflow-visible", className)}
+      aria-hidden
+    >
+      <path
+        d={scribbles[variant % scribbles.length]}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+        pathLength={100}
+        className="draw-in"
+        style={{ ["--len" as string]: "100px", ["--d" as string]: `calc(${delay}ms + var(--intro, 0ms))` }}
+      />
+    </svg>
+  )
+}
+
+/** SVG filter that makes machine-perfect strokes wobble like ink on paper. */
+export function InkFilter({ id, scale = 2.2 }: { id: string; scale?: number }) {
+  return (
+    <filter id={id} x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" />
+      <feDisplacementMap in="SourceGraphic" scale={scale} xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  )
+}
+
+/** Survey benchmark: the small surveyor's mark used beside labels (not a sparkle). */
 export function Spark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={cn("shrink-0", className)} aria-hidden>
-      <path d="M12 1c.6 5.6 4.4 9.4 11 11-6.6 1.6-10.4 5.4-11 11-.6-5.6-4.4-9.4-11-11 6.6-1.6 10.4-5.4 11-11Z" fill="currentColor" />
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M12 1.5v6M12 16.5v6M1.5 12h6M16.5 12h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="2.2" fill="currentColor" />
     </svg>
   )
 }

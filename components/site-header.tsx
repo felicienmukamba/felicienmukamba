@@ -134,31 +134,35 @@ export function SiteHeader({ lang, labels, path = "" }: { lang: Locale; labels: 
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link href={`/${lang}`} className="group flex items-center gap-2.5" aria-label="Félicien Mukamba">
             <LogoMark className="size-9 transition-transform duration-700 ease-out-expo group-hover:-rotate-6 group-hover:scale-105" />
-            <span className="hidden whitespace-nowrap font-display text-[15px] font-semibold tracking-[-0.02em] sm:block">
+            <span className="hidden whitespace-nowrap font-display text-[15px] font-semibold tracking-[-0.02em] sm:block lg:hidden xl:block">
               Félicien Mukamba<span className="text-accent">.</span>
             </span>
           </Link>
 
           <nav aria-label={labels.primaryNav} className="hidden lg:block">
-            <ul className="flex items-center gap-0.5 rounded-full border border-line bg-surface/60 p-1 backdrop-blur xl:gap-1">
-              {sections.map((key) => (
+            <ul className="flex items-center gap-3 xl:gap-5">
+              {sections.map((key, i) => (
                 <li key={key} className="relative">
-                  {active === key && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-surface-2"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
                   <a
                     href={`${base}#${key}`}
                     aria-current={active === key ? "location" : undefined}
                     className={cn(
-                      "relative block whitespace-nowrap rounded-full px-2 py-1.5 text-[12px] transition-colors xl:px-3 xl:text-[13px]",
+                      "group relative flex items-start gap-1 whitespace-nowrap py-1.5 text-[12.5px] transition-colors xl:text-[13.5px]",
                       active === key ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
+                    <sup className="font-mono text-[9px] tracking-wider text-subtle-foreground transition-colors group-hover:text-accent">
+                      {String(i + 1).padStart(2, "0")}
+                    </sup>
                     {labels.nav[key]}
+                    {active === key && (
+                      <motion.span
+                        layoutId="nav-mark"
+                        aria-hidden
+                        className="absolute -bottom-0.5 left-3 right-0 h-[2px] rounded-full bg-accent"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
                   </a>
                 </li>
               ))}

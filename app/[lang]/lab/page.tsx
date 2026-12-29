@@ -37,7 +37,7 @@ export default async function LabIndex({ params }: PageProps<"/[lang]/lab">) {
           <Reveal>
             <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-accent">{t.lab.kicker}</p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.6rem,6.5vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
-              {t.lab.title} <span className="font-serif font-normal italic tracking-[-0.02em] text-gradient">{t.lab.titleAccent}</span>
+              {t.lab.title} <span className="text-accent">{t.lab.titleAccent}</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t.lab.intro}</p>
           </Reveal>

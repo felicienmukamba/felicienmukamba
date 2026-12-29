@@ -299,11 +299,9 @@
     }
   }
 
+  /* Kept for older markup: a flat magma ink, no gradient fill. */
   .text-gradient {
-    background: linear-gradient(100deg, var(--accent) 5%, var(--accent-3) 55%, var(--accent-2) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent);
   }
 
   .glass {
@@ -314,16 +312,17 @@
 
   .card {
     background: var(--surface);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-card);
+    border: 1px solid var(--line-strong);
   }
 
-  /* Radial grid that fades toward the edges. */
+  /* Survey-map dot matrix with a cross every fourth point, fading to the edges. */
   .bg-grid {
     background-image:
+      radial-gradient(circle, var(--line-strong) 1px, transparent 1.4px),
       linear-gradient(var(--line) 1px, transparent 1px),
       linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 64px 64px;
+    background-size: 24px 24px, 96px 96px, 96px 96px;
+    background-position: 0 0, -0.5px -0.5px, -0.5px -0.5px;
     mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
   }
 
@@ -339,11 +338,9 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: radial-gradient(
-      480px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-      var(--accent-soft),
-      transparent 60%
-    );
+    /* Engraved hatching that shows up around the pointer, instead of a soft glow. */
+    background: repeating-linear-gradient(135deg, var(--accent-soft) 0 1px, transparent 1px 7px);
+    mask-image: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 0%), black, transparent 70%);
     opacity: var(--spot-opacity, 0);
     transition: opacity 0.4s var(--ease-out-expo);
     pointer-events: none;

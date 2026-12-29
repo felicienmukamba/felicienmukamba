@@ -2,7 +2,7 @@ import { ArrowUpRight, Github, Linkedin, Mail, Phone } from "lucide-react"
 import { CopyEmailButton, LocalTime } from "@/components/contact-actions"
 import { XIcon } from "@/components/icons"
 import { Reveal } from "@/components/motion"
-import { KivuContours } from "@/components/illustrations"
+import { KivuContours, Scribble } from "@/components/illustrations"
 import { ProjectBrief } from "@/components/project-brief"
 import type { Dictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
@@ -22,10 +22,6 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
           <div aria-hidden className="bg-grid absolute inset-0 opacity-70" />
           <KivuContours rings={16} className="absolute -right-48 -top-48 size-[36rem] opacity-40 md:-right-32" />
           <KivuContours rings={10} spin={false} className="absolute -bottom-56 -left-56 size-[30rem] opacity-25" />
-          <div
-            aria-hidden
-            className="absolute left-1/2 top-0 h-80 w-[42rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,var(--accent-soft),transparent)] blur-2xl"
-          />
 
           <div className="relative">
             <p className="flex items-center justify-center gap-3 font-mono text-[12px] uppercase tracking-[0.16em] text-subtle-foreground">
@@ -38,7 +34,10 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
               className="font-display mx-auto mt-6 max-w-4xl text-[clamp(2.8rem,8vw,6.6rem)] font-bold leading-[0.92] tracking-[-0.06em] [font-stretch:90%]"
             >
               {t.contact.title}{" "}
-              <span className="font-serif font-normal italic tracking-[-0.02em] text-gradient">{t.contact.titleAccent}</span>
+              <span className="relative inline-block text-accent">
+                {t.contact.titleAccent}
+                <Scribble variant={2} className="text-accent-2" />
+              </span>
             </h2>
             <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.contact.description}</p>
 

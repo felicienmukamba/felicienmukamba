@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { Scribble } from "@/components/illustrations"
 import { Reveal, WordsReveal } from "@/components/motion"
 import { cn } from "@/lib/utils"
 
@@ -39,12 +40,10 @@ export function SectionHeading({
         className="font-display relative mt-5 text-[clamp(2.3rem,5.2vw,4.3rem)] font-bold leading-[0.98] tracking-[-0.05em] [font-stretch:94%]"
       >
         <WordsReveal text={title} />{" "}
-        <WordsReveal
-          text={accent}
-          delay={0.12}
-          className="font-serif text-[1.08em] font-normal italic tracking-[-0.015em]"
-          wordClassName="text-gradient pr-[0.06em]"
-        />
+        <span className="relative inline-block text-accent">
+          <WordsReveal text={accent} delay={0.12} />
+          <Scribble variant={Number(index) || 0} delay={500} className="text-accent-2" />
+        </span>
       </h2>
       {intro && (
         <Reveal delay={0.15} className="relative">
