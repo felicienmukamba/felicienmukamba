@@ -6,8 +6,9 @@ import { site } from "@/lib/site"
  *
  * Delivery, in order:
  *  1. Resend, when RESEND_API_KEY is set (optional CONTACT_FROM, a sender on a verified domain).
- *  2. Otherwise FormSubmit (no account): the very first message makes FormSubmit send
- *     a one-time activation mail to the inbox; once it is confirmed, every message is delivered.
+ *  2. Otherwise the route answers `fallback: true` once the message is validated, and the
+ *     browser posts it to FormSubmit itself (FormSubmit refuses calls from servers). The very
+ *     first message makes FormSubmit mail a one-time "Activate Form" link to the inbox.
  */
 
 export const runtime = "nodejs"
@@ -43,30 +44,6 @@ async function sendWithResend(key: string, data: { name: string; email: string; 
   return res.ok
 }
 
-async function sendWithFormSubmit(data: { name: string; email: string; message: string }) {
-  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      Origin: site.url,
-      Referer: `${site.url}/`,
-    },
-    body: JSON.stringify({
-      name: data.name,
-      email: data.email,
-      message: data.message,
-      _subject: `Portfolio · ${data.name}`,
-      _replyto: data.email,
-      _template: "box",
-      _captcha: "false",
-    }),
-  })
-  if (!res.ok) return false
-  const body = (await res.json().catch(() => null)) as { success?: string | boolean } | null
-  return body?.success === true || body?.success === "true"
-}
-
 export async function POST(request: Request) {
   let payload: Record<string, unknown>
   try {
@@ -92,10 +69,12 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
   if (rateLimited(ip)) return NextResponse.json({ ok: false, reason: "rate" }, { status: 429 })
 
+  const key = process.env.RESEND_API_KEY
+  if (!key) return NextResponse.json({ ok: false, fallback: true })
+
   try {
-    const key = process.env.RESEND_API_KEY
-    const sent = key ? await sendWithResend(key, data) : await sendWithFormSubmit(data)
-    return NextResponse.json({ ok: sent }, { status: sent ? 200 : 502 })
+    const sent = await sendWithResend(key, data)
+    return NextResponse.json({ ok: sent, fallback: !sent }, { status: sent ? 200 : 502 })
   } catch {
     return NextResponse.json({ ok: false }, { status: 502 })
   }

@@ -18,6 +18,27 @@ type Labels = {
 const field =
   "mt-2 w-full rounded-[9px] border border-line-strong bg-background/70 px-4 text-[15px] outline-none transition-colors placeholder:text-subtle-foreground focus:border-accent focus-visible:ring-2 focus-visible:ring-accent/30"
 
+/** FormSubmit only accepts posts made from a browser, so the fallback runs client-side. */
+async function sendFromBrowser(data: Record<string, FormDataEntryValue>) {
+  const name = String(data.name ?? "")
+  const email = String(data.email ?? "")
+  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      name,
+      email,
+      message: String(data.message ?? ""),
+      _subject: `Portfolio · ${name}`,
+      _replyto: email,
+      _template: "box",
+      _captcha: "false",
+    }),
+  })
+  const body = (await res.json().catch(() => null)) as { success?: string | boolean } | null
+  return res.ok && (body?.success === true || body?.success === "true")
+}
+
 export function ContactForm({ labels }: { labels: Labels }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle")
   const started = useRef(Date.now())
@@ -33,8 +54,9 @@ export function ContactForm({ labels }: { labels: Labels }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, elapsed: Date.now() - started.current }),
       })
-      const body = (await res.json().catch(() => ({}))) as { ok?: boolean }
-      if (res.ok && body.ok) {
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean; fallback?: boolean }
+      const sent = body.ok ? true : body.fallback ? await sendFromBrowser(data) : false
+      if (sent) {
         setState("sent")
         form.reset()
       } else {

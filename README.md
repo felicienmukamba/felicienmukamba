@@ -15,6 +15,7 @@
 - ✨ J'aime créer des **expériences utilisateur agréables et intuitives**.
 - 💬 Vous pouvez me poser des questions sur **Angular, React, Spring Boot, Django, Python, Next.js, Flutter** et d'autres technologies web.
 - 📫 Comment me contacter : **[felicienmukamba.cd@gmail.com](mailto:felicienmukamba.cd@gmail.com)**
+- 🌐 Portfolio : **[felicienmukamba.vercel.app](https://felicienmukamba.vercel.app)** · SOSIDE : **[www.soside.org](https://www.soside.org)**
 
 <br/>
 
