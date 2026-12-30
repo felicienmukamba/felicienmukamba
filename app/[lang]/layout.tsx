@@ -80,6 +80,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       creator: site.twitterHandle,
     },
     robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
+    // Google Search Console "HTML tag" token, set as GOOGLE_SITE_VERIFICATION in Vercel
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
     formatDetection: { telephone: false },
     category: "technology",
     other: {

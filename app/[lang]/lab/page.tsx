@@ -18,7 +18,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/lab">): Pr
     description: t.lab.intro,
     alternates: {
       canonical: `/${lang}/lab`,
-      languages: Object.fromEntries(locales.map((l) => [localeMeta[l].bcp47, `/${l}/lab`])),
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [localeMeta[l].bcp47, `/${l}/lab`])),
+        "x-default": `/en/lab`,
+      },
     },
   }
 }

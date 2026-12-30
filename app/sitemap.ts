@@ -7,7 +7,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ["", "/lab", ...labTools.map((tool) => `/lab/${tool}`)]
 
   return paths.flatMap((path) => {
-    const languages = Object.fromEntries(locales.map((l) => [localeMeta[l].bcp47, `${site.url}/${l}${path}`]))
+    const languages = {
+      ...Object.fromEntries(locales.map((l) => [localeMeta[l].bcp47, `${site.url}/${l}${path}`])),
+      "x-default": `${site.url}/en${path}`,
+    }
     return locales.map((lang) => ({
       url: `${site.url}/${lang}${path}`,
       lastModified: new Date(),

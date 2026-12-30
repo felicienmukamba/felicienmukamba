@@ -33,7 +33,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/lab/[tool]
     description: info.description,
     alternates: {
       canonical: `/${lang}/lab/${tool}`,
-      languages: Object.fromEntries(locales.map((l) => [localeMeta[l].bcp47, `/${l}/lab/${tool}`])),
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [localeMeta[l].bcp47, `/${l}/lab/${tool}`])),
+        "x-default": `/en/lab/${tool}`,
+      },
     },
   }
 }
