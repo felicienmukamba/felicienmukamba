@@ -197,15 +197,15 @@ export const ecosystemPlatforms: EcosystemPlatformMeta[] = [
       { src: "/images/ecosystem/ai-civitas.webp", url: "ai.soside.org/solutions/civitas", key: "civitas", fit: "top" },
     ],
   },
-  {
-    id: "business",
-    domain: "business.soside.org",
-    url: "https://business.soside.org/",
-    screenshots: [
-      { src: "/images/ecosystem/business-app.webp", url: "business.soside.org", key: "pos", fit: "top" },
-      { src: "/images/ecosystem/business-market.webp", url: "business.soside.org/marche", key: "market", fit: "top" },
-    ],
-  },
+  // {
+  //   id: "business",
+  //   domain: "business.soside.org",
+  //   url: "https://business.soside.org/",
+  //   screenshots: [
+  //     { src: "/images/ecosystem/business-app.webp", url: "business.soside.org", key: "pos", fit: "top" },
+  //     { src: "/images/ecosystem/business-market.webp", url: "business.soside.org/marche", key: "market", fit: "top" },
+  //   ],
+  // },
   {
     id: "school",
     domain: "school.soside.org",
