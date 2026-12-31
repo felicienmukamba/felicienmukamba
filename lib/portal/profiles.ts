@@ -1,3 +1,4 @@
+import type { SosideProjectKey } from "@/lib/cv/soside"
 import type { CvDensity, CvTemplate, SectionId, SkillKey } from "@/lib/cv/types"
 import type { Locale } from "@/lib/i18n"
 import type { ExperienceId, ProjectId } from "@/lib/site"
@@ -29,7 +30,7 @@ export type CvProfile = {
   sections?: SectionId[]
   /** Experiences to show, in order, with optional rewrites. Unlisted ones are hidden. */
   experience?: { id: ExperienceId; role?: Localized; bullets?: Localized[] }[]
-  projects?: ProjectId[]
+  projects?: (ProjectId | SosideProjectKey)[]
   skills?: SkillKey[]
   /** Replaces a skill category's items (comma-separated). */
   skillItems?: Partial<Record<SkillKey, Localized>>
@@ -74,7 +75,7 @@ export const cvProfiles: CvProfile[] = [
     },
     sections: ["summary", "experience", "projects", "skills", "education", "languages"],
     experience: [{ id: "aumsoft" }, { id: "soside" }, { id: "gdsc" }, { id: "gevapom" }],
-    projects: ["ums", "pgcc", "hms", "maago"],
+    projects: ["ums", "soside-suite", "pgcc", "hms"],
     skills: ["languages", "architecture", "ai", "agents", "data", "security"],
     references: ["ref-muhindo", "ref-mbilizi"],
   },
@@ -119,7 +120,7 @@ export const cvProfiles: CvProfile[] = [
       { id: "aumsoft" },
       { id: "gdsc" },
     ],
-    projects: ["hms", "maago", "pgcc", "ums"],
+    projects: ["hms", "soside-suite", "soside-ai", "maago", "pgcc", "ums"],
     skills: ["ai", "agents", "architecture", "languages", "data", "security"],
     references: ["ref-muhindo", "ref-mbilizi"],
   },
@@ -157,7 +158,7 @@ export const cvProfiles: CvProfile[] = [
       },
       { id: "gevapom" },
     ],
-    projects: ["hms", "maago", "ums", "silikivu"],
+    projects: ["hms", "soside-suite", "soside-business", "maago", "ums", "silikivu"],
     skills: ["product", "architecture", "ai", "languages", "data"],
     references: ["ref-muhindo", "ref-bivunga", "ref-mbilizi"],
   },
@@ -182,7 +183,7 @@ export const cvProfiles: CvProfile[] = [
     },
     sections: ["summary", "projects", "experience", "skills", "education", "languages"],
     experience: [{ id: "soside" }, { id: "aumsoft" }, { id: "gdsc" }],
-    projects: ["maago", "hms", "ums", "silikivu"],
+    projects: ["maago", "soside-suite", "soside-business", "hms", "ums", "silikivu"],
     skills: ["languages", "architecture", "product", "data", "ai"],
     references: ["ref-muhindo", "ref-mbilizi"],
   },
@@ -241,7 +242,7 @@ export const cvProfiles: CvProfile[] = [
       { id: "gevapom" },
       { id: "gdsc" },
     ],
-    projects: ["pgcc", "hms", "maago", "ums"],
+    projects: ["pgcc", "soside-suite", "soside-business", "hms", "maago", "ums"],
     skills: ["ai", "agents", "architecture", "product", "languages", "data"],
     references: ["ref-muhindo", "ref-mbilizi"],
   },
@@ -282,7 +283,7 @@ export const cvProfiles: CvProfile[] = [
       { id: "soside" },
       { id: "gdsc" },
     ],
-    projects: ["maago", "hms", "pgcc"],
+    projects: ["maago", "soside-suite", "soside-school", "hms", "pgcc"],
     skills: ["languages", "architecture", "data", "product"],
     skillItems: {
       languages: {
@@ -345,7 +346,7 @@ export const cvProfiles: CvProfile[] = [
         ],
       },
     ],
-    projects: ["maago", "hms", "ums", "mazingira"],
+    projects: ["maago", "soside-suite", "soside-ong", "hms", "ums", "mazingira"],
     skills: ["product", "data", "architecture", "security", "ai"],
     references: ["ref-bivunga", "ref-ibucwa", "ref-mbilizi"],
   },
@@ -390,7 +391,7 @@ export const cvProfiles: CvProfile[] = [
       { id: "aumsoft" },
       { id: "soside" },
     ],
-    projects: ["mazingira", "ums", "hms", "pgcc"],
+    projects: ["mazingira", "soside-suite", "soside-ong", "ums", "hms", "pgcc"],
     skills: ["data", "product", "security", "architecture", "ai"],
     skillItems: {
       data: {
@@ -441,7 +442,7 @@ export const cvProfiles: CvProfile[] = [
       { id: "aumsoft" },
       { id: "soside" },
     ],
-    projects: ["mazingira", "ums", "hms"],
+    projects: ["mazingira", "soside-suite", "soside-ong", "ums", "hms"],
     skills: ["data", "security", "product", "architecture"],
     skillItems: {
       data: {
@@ -493,7 +494,7 @@ export const cvProfiles: CvProfile[] = [
       { id: "aumsoft" },
       { id: "soside" },
     ],
-    projects: ["mazingira", "ums", "hms", "pgcc"],
+    projects: ["mazingira", "soside-suite", "soside-ong", "ums", "hms", "pgcc"],
     skills: ["data", "product", "security", "ai", "architecture"],
     skillItems: {
       data: {
@@ -545,7 +546,7 @@ export const cvProfiles: CvProfile[] = [
       { id: "aumsoft" },
       { id: "gdsc" },
     ],
-    projects: ["mazingira", "ums", "hms"],
+    projects: ["mazingira", "soside-suite", "soside-ong", "ums", "hms"],
     skills: ["data", "product", "security", "architecture"],
     skillItems: {
       data: {
@@ -593,7 +594,7 @@ export const cvProfiles: CvProfile[] = [
       { id: "gevapom" },
       { id: "soside" },
     ],
-    projects: ["mazingira", "silikivu", "ums"],
+    projects: ["mazingira", "soside-suite", "silikivu", "ums"],
     skills: ["product", "data", "security", "ai"],
     references: ["ref-ibucwa", "ref-bivunga", "ref-mbilizi"],
   },
@@ -650,7 +651,7 @@ export const cvProfiles: CvProfile[] = [
       },
       { id: "soside" },
     ],
-    projects: ["ums", "pgcc", "hms", "mazingira"],
+    projects: ["ums", "soside-suite", "soside-ong", "pgcc", "hms", "mazingira"],
     skills: ["data", "security", "architecture", "product"],
     skillItems: {
       data: {
@@ -693,7 +694,7 @@ export const cvProfiles: CvProfile[] = [
       },
       { id: "soside" },
     ],
-    projects: ["mazingira", "pgcc", "ums"],
+    projects: ["mazingira", "soside-suite", "soside-ong", "pgcc", "ums"],
     skills: ["data", "product", "security", "ai"],
     references: ["ref-bivunga", "ref-ibucwa", "ref-mbilizi"],
   },

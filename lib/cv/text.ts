@@ -1,3 +1,4 @@
+import { portfolioHost } from "./portfolio-url"
 import type { CvDoc, SectionId } from "./types"
 
 function sectionText(doc: CvDoc, id: SectionId): string[] {
@@ -123,7 +124,7 @@ export function parseCvForLinkedIn(doc: CvDoc): LinkedInFormattedResult {
   if (h.email) contactParts.push(`✉️ ${h.email}`)
   if (h.showPhone && h.phone) contactParts.push(`📞 ${h.phone}`)
   if (h.location) contactParts.push(`📍 ${h.location}`)
-  contactParts.push("🔗 felicienmukamba.cd")
+  contactParts.push(`🔗 ${portfolioHost()}`)
   aboutLines.push(contactParts.join(" | "))
 
   const about = aboutLines.join("\n").replace(/\n{3,}/g, "\n\n").trim()

@@ -1,8 +1,10 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import Link from "next/link"
 import { ArrowDown, ArrowUp, Briefcase, Download, FileJson, FileText, Linkedin, LoaderCircle, Plus, RotateCcw, Save, Sparkles, Trash2, Upload } from "lucide-react"
 import { Button, ColorField, CopyButton, Field, Panel, Segmented, Select, TextArea, TextInput, Toggle, ToggleRow } from "@/components/kit/controls"
+import { DocumentPicker, pickedDocuments, useDocuments } from "@/components/portal/document-picker"
 import { ItemList } from "@/components/portal/item-list"
 import { applyProfile } from "@/lib/cv/apply"
 import { matchOffer } from "@/lib/cv/match"
@@ -11,7 +13,9 @@ import type { CvDoc, CvTemplate, SectionId } from "@/lib/cv/types"
 import { localeMeta, locales, type Locale } from "@/lib/i18n"
 import { downloadBlob, downloadText, slugify } from "@/lib/kit/download"
 import { PORTAL_REFERENCES } from "@/lib/portal/directory"
+import { formatSize } from "@/lib/portal/documents"
 import type { CvProfile } from "@/lib/portal/profiles"
+import { STORAGE_KEYS, useStored } from "@/lib/portal/storage"
 import { cn } from "@/lib/utils"
 
 export { parseCvForLinkedIn, type LinkedInFormattedResult } from "@/lib/cv/text"
@@ -22,7 +26,7 @@ const VERSIONS_KEY = "fm-cv-studio:versions"
 
 type Draft = { profileId: string; lang: Locale; doc: CvDoc }
 type Version = Draft & { id: string; name: string; savedAt: number }
-type Tab = "design" | "content" | "offer" | "linkedin" | "versions"
+type Tab = "design" | "content" | "annexes" | "offer" | "linkedin" | "versions"
 
 const SECTION_NAMES: Record<SectionId, string> = {
   summary: "Profil / résumé",
@@ -140,6 +144,11 @@ export function CvStudio({ profiles, initialProfileId }: { profiles: CvProfile[]
     downloadBlob(await renderCvDoc(doc), `${fileName}.pdf`)
   }
 
+  async function downloadDocx() {
+    const { cvToDocx } = await import("@/lib/cv/docx")
+    downloadBlob(await cvToDocx(doc), `${fileName}.docx`)
+  }
+
   const profileOptions = profiles.map((p) => ({
     value: p.id,
     label: p.name,
@@ -173,6 +182,9 @@ export function CvStudio({ profiles, initialProfileId }: { profiles: CvProfile[]
             <Button variant="primary" onClick={downloadPdf}>
               <Download className="size-4" aria-hidden /> Télécharger le PDF
             </Button>
+            <Button variant="primary" onClick={() => void downloadDocx()} title="Document Word modifiable, sur une colonne">
+              <FileText className="size-4" aria-hidden /> Word (.docx)
+            </Button>
           </div>
         </div>
         <p className="mx-auto max-w-[1600px] px-4 pb-3 text-[12px] text-muted-foreground md:px-6">
@@ -182,11 +194,12 @@ export function CvStudio({ profiles, initialProfileId }: { profiles: CvProfile[]
 
       <div className="mx-auto grid w-full max-w-[1600px] flex-1 gap-4 p-4 md:p-6 lg:grid-cols-[440px_1fr]">
         <div className="min-w-0 space-y-4">
-          <div role="tablist" aria-label="Sections du studio" className="grid grid-cols-5 rounded-xl border border-line p-1">
+          <div role="tablist" aria-label="Sections du studio" className="grid grid-cols-3 rounded-xl sm:grid-cols-6 border border-line p-1">
             {(
               [
                 ["design", "Design"],
                 ["content", "Contenu"],
+                ["annexes", "Annexes"],
                 ["offer", "Offre"],
                 ["linkedin", "LinkedIn"],
                 ["versions", "Versions"],
@@ -206,6 +219,7 @@ export function CvStudio({ profiles, initialProfileId }: { profiles: CvProfile[]
 
           {tab === "design" && <DesignTab doc={doc} patch={patch} />}
           {tab === "content" && <ContentTab doc={doc} patch={patch} />}
+          {tab === "annexes" && <AnnexesTab doc={doc} fileName={fileName} />}
           {tab === "offer" && <OfferTab doc={doc} patch={patch} profiles={profiles} lang={lang} onChoose={(id) => choose(id, lang)} />}
           {tab === "linkedin" && <LinkedInTab doc={doc} fileName={fileName} />}
           {tab === "versions" && (
@@ -563,6 +577,47 @@ function ContentTab({ doc, patch }: { doc: CvDoc; patch: PatchFn }) {
         )}
       </Panel>
     </>
+  )
+}
+
+/** Diplomas and certificates to send with this CV, joined into the same PDF. */
+function AnnexesTab({ doc, fileName }: { doc: CvDoc; fileName: string }) {
+  const { documents } = useDocuments()
+  const { value: selected, save } = useStored<string[] | null>(STORAGE_KEYS.annexes, null)
+  const [state, setState] = useState<{ busy: boolean; message: string }>({ busy: false, message: "" })
+  const picked = pickedDocuments(documents ?? [], selected)
+
+  async function download() {
+    setState({ busy: true, message: "" })
+    try {
+      const [{ renderCvDoc }, { mergePdf }] = await Promise.all([import("@/components/cv-pdf"), import("@/lib/portal/merge-pdf")])
+      const pdf = await mergePdf([{ name: "CV", blob: await renderCvDoc(doc) }, ...picked.map((d) => ({ name: d.title, blob: d.blob }))], { title: `${doc.header.name} — CV`, author: doc.header.name })
+      downloadBlob(pdf, `${fileName}-avec-annexes.pdf`)
+      setState({ busy: false, message: `Exporté : ${formatSize(pdf.size)}.` })
+    } catch (error) {
+      console.error(error)
+      setState({ busy: false, message: error instanceof Error ? error.message : "L'export a échoué." })
+    }
+  }
+
+  return (
+    <Panel
+      title="Diplômes et attestations"
+      actions={
+        <Link href="/portal/documents" className="text-[12px] font-medium text-accent hover:underline">
+          Gérer
+        </Link>
+      }
+    >
+      <p className="text-[12px] text-muted-foreground">Cochez les documents à placer après le CV, dans le même PDF.</p>
+      <DocumentPicker documents={documents} selected={selected} onChange={save} />
+      <Button variant="primary" className="w-full" disabled={state.busy || !picked.length} onClick={() => void download()}>
+        {state.busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden /> : <Download className="size-4" aria-hidden />} CV + {picked.length} annexe(s) en PDF
+      </Button>
+      <p role="status" className="text-[12px] text-muted-foreground empty:hidden">
+        {state.message}
+      </p>
+    </Panel>
   )
 }
 

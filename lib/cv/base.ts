@@ -2,6 +2,7 @@ import { getDictionary } from "@/lib/dictionaries"
 import type { Locale } from "@/lib/i18n"
 import { PORTAL_REFERENCES } from "@/lib/portal/directory"
 import { experience, projects, site } from "@/lib/site"
+import { sosideProjects } from "./soside"
 import { SECTION_IDS, SKILL_KEYS, type CvDoc } from "./types"
 
 export const DEFAULT_ACCENT = "#5a4bd6"
@@ -51,7 +52,7 @@ export function buildBaseCv(lang: Locale): CvDoc {
         bullets: item.achievements.map((text) => ({ text, visible: true })),
       }
     }),
-    projects: projects.map((p) => {
+    projects: [...projects.map((p) => {
       const item = t.projects.items[p.id]
       return {
         key: p.id,
@@ -61,7 +62,7 @@ export function buildBaseCv(lang: Locale): CvDoc {
         text: item.impact,
         tech: p.tech?.join(" · ") ?? "",
       }
-    }),
+    }), ...sosideProjects(lang, t)],
     skills: t.skills.categories.map((c, i) => ({
       key: SKILL_KEYS[i],
       visible: true,

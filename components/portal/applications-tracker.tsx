@@ -16,6 +16,7 @@ import {
   ExternalLink,
   FileText,
   Filter,
+  FolderArchive,
   HeartHandshake,
   MapPin,
   MessageSquare,
@@ -30,6 +31,8 @@ import {
 } from "lucide-react"
 import { Button, CopyButton, Field, Panel, TextInput } from "@/components/kit/controls"
 import { downloadText } from "@/lib/kit/download"
+import { CompanyDetails, useCompanies } from "@/components/portal/companies-manager"
+import { findCompany } from "@/lib/portal/companies"
 import { PORTAL_REFERENCES } from "@/lib/portal/directory"
 import { cvProfiles } from "@/lib/portal/profiles"
 import { TARGET_CATEGORIES } from "@/lib/portal/roles"
@@ -70,6 +73,8 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
   const [formOfferUrl, setFormOfferUrl] = useState("")
   const [formReferences, setFormReferences] = useState<string[]>([])
   const [formNotes, setFormNotes] = useState("")
+  const { companies } = useCompanies()
+  const formCompanySheet = findCompany(companies, formCompany)
 
   // Load from LocalStorage
   useEffect(() => {
@@ -208,7 +213,7 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
 
   const handleExportJson = () => {
     const jsonStr = JSON.stringify(applications, null, 2)
-    downloadText(`candidatures-felicien-mukamba-${new Date().toISOString().slice(0, 10)}.json`, jsonStr)
+    downloadText(jsonStr, `candidatures-felicien-mukamba-${new Date().toISOString().slice(0, 10)}.json`, "application/json")
   }
 
   const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -511,6 +516,13 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <Link
+                            href={`/portal/dossier?candidature=${encodeURIComponent(app.id)}`}
+                            className="rounded-lg p-1.5 text-accent hover:bg-surface-2"
+                            title="Exporter tout le dossier"
+                          >
+                            <FolderArchive className="size-3.5" />
+                          </Link>
+                          <Link
                             href={`/portal/lettre?role=${app.roleTitle}`}
                             className="rounded-lg p-1.5 text-muted-foreground hover:bg-surface-2 hover:text-foreground"
                             title="Rédiger lettre"
@@ -647,11 +659,30 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
                   <TextInput
                     required
                     placeholder="Ex. : OCHA, Aumsoft, UNICEF..."
+                    list="tracker-companies"
                     value={formCompany}
                     onChange={(e) => setFormCompany(e.target.value)}
                   />
                 </Field>
+                <datalist id="tracker-companies">
+                  {companies.map((c) => (
+                    <option key={c.id} value={c.name} />
+                  ))}
+                </datalist>
               </div>
+
+              {/* Company contact details */}
+              {formCompany.trim() && (
+                <div className="rounded-xl border border-line p-3">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <p className="text-[12px] font-semibold text-muted-foreground">Coordonnées de l'entreprise</p>
+                    <Link href={`/portal/entreprises?nom=${encodeURIComponent(formCompany.trim())}`} target="_blank" className="text-[12px] font-medium text-accent hover:underline">
+                      {formCompanySheet ? "Modifier" : "Ajouter"}
+                    </Link>
+                  </div>
+                  {formCompanySheet ? <CompanyDetails company={formCompanySheet} /> : <p className="text-[12px] text-subtle-foreground">Pas encore enregistrées.</p>}
+                </div>
+              )}
 
               {/* Location & Status */}
               <div className="grid grid-cols-2 gap-3">
@@ -858,6 +889,13 @@ function ApplicationCard({
           <span>{app.referencesProvided.length} réf. citée(s)</span>
         </div>
       )}
+
+      <Link
+        href={`/portal/dossier?candidature=${encodeURIComponent(app.id)}`}
+        className="mt-3 flex items-center justify-center gap-1.5 rounded-lg border border-line-strong py-1.5 text-[11.5px] font-semibold hover:bg-surface-2"
+      >
+        <FolderArchive className="size-3.5" aria-hidden /> Exporter le dossier
+      </Link>
 
       {/* Footer Quick Links & Stage Switcher */}
       <div className="mt-3 pt-2.5 border-t border-line/70 flex items-center justify-between gap-1">

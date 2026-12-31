@@ -4,7 +4,9 @@ import { useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Building2, Check, Copy, Download, FileText, HeartHandshake, Layers, MessageSquare, Printer, RotateCcw, Send, Sparkles, UserCheck } from "lucide-react"
 import { Button, CopyButton, Field, Panel, TextInput } from "@/components/kit/controls"
-import { downloadText } from "@/lib/kit/download"
+import { useCompanies } from "@/components/portal/companies-manager"
+import { downloadBlob, slugify } from "@/lib/kit/download"
+import { companyAddress, companyRecipient, findCompany } from "@/lib/portal/companies"
 import { PORTAL_REFERENCES } from "@/lib/portal/directory"
 import { ACHIEVEMENTS_OPTIONS, generateCoverLetter, generateShortPitch, type LetterConfig, type LetterTone } from "@/lib/portal/letters"
 import { TARGET_CATEGORIES } from "@/lib/portal/roles"
@@ -18,6 +20,8 @@ export function CoverLetterStudio({ initialRoleId }: { initialRoleId?: string })
   const [selectedRoleId, setSelectedRoleId] = useState<string>(defaultRole.id)
   const [customRoleTitle, setCustomRoleTitle] = useState("")
   const [companyName, setCompanyName] = useState("")
+  const { companies } = useCompanies()
+  const company = findCompany(companies, companyName)
   const [location, setLocation] = useState("Bukavu / Télétravail")
   const [lang, setLang] = useState<"fr" | "en">("fr")
   const [tone, setTone] = useState<LetterTone>("institutionnel")
@@ -56,8 +60,10 @@ export function CoverLetterStudio({ initialRoleId }: { initialRoleId?: string })
       tone,
       selectedAchievements,
       selectedReferences,
+      recipient: companyRecipient(company),
+      address: companyAddress(company),
     }),
-    [effectiveTitle, currentRole, sector, companyName, location, lang, tone, selectedAchievements, selectedReferences],
+    [effectiveTitle, currentRole, sector, companyName, location, lang, tone, selectedAchievements, selectedReferences, company],
   )
 
   const letterContent = useMemo(() => generateCoverLetter(config), [config])
@@ -71,9 +77,13 @@ export function CoverLetterStudio({ initialRoleId }: { initialRoleId?: string })
     setSelectedReferences((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
   }
 
-  const handleDownload = () => {
-    const filename = `lettre-motivation-${effectiveTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`
-    downloadText(filename, letterContent)
+  const handleDownload = async (format: "docx" | "pdf") => {
+    const filename = `Felicien-Mukamba-${lang === "en" ? "Cover-Letter" : "Lettre"}-${slugify(effectiveTitle).slice(0, 50)}.${format}`
+    const blob =
+      format === "docx"
+        ? await (await import("@/lib/cv/docx")).letterToDocx(letterContent, lang)
+        : await (await import("@/components/portal/letter-pdf")).renderLetter(letterContent, lang)
+    downloadBlob(blob, filename)
   }
 
   return (
@@ -151,11 +161,17 @@ export function CoverLetterStudio({ initialRoleId }: { initialRoleId?: string })
             <Field label="Organisation / Entreprise">
               <TextInput
                 placeholder="Ex. : OCHA, UNICEF, Aumsoft..."
+                list="letter-companies"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
               />
             </Field>
 
+            <datalist id="letter-companies">
+              {companies.map((c) => (
+                <option key={c.id} value={c.name} />
+              ))}
+            </datalist>
             <Field label="Ville / Lieu">
               <TextInput
                 placeholder="Ex. : Bukavu, Kinshasa, Remote..."
@@ -296,9 +312,14 @@ export function CoverLetterStudio({ initialRoleId }: { initialRoleId?: string })
               size="md"
             />
             {tab === "letter" && (
-              <Button size="md" onClick={handleDownload}>
-                <Download className="size-3.5" aria-hidden /> Télécharger (.txt)
-              </Button>
+              <>
+                <Button size="md" onClick={() => void handleDownload("docx")}>
+                  <Download className="size-3.5" aria-hidden /> Word
+                </Button>
+                <Button size="md" onClick={() => void handleDownload("pdf")}>
+                  <Download className="size-3.5" aria-hidden /> PDF
+                </Button>
+              </>
             )}
           </div>
         </div>

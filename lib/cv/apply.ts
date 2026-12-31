@@ -1,5 +1,7 @@
 import type { Locale } from "@/lib/i18n"
 import type { CvProfile, Localized } from "@/lib/portal/profiles"
+import type { ExperienceId } from "@/lib/site"
+import { ATTESTED_DEGREES, ATTESTED_PERIODS, EXTRA_EXPERIENCE, EXTRA_PROJECTS } from "./attested"
 import { buildBaseCv } from "./base"
 import { SECTION_IDS, type CvDoc, type Toggleable } from "./types"
 
@@ -15,8 +17,26 @@ function arrange<T extends Toggleable>(items: T[], keys: string[] | undefined): 
   return [...listed.map((i) => ({ ...i, visible: true })), ...rest.map((i) => ({ ...i, visible: false }))]
 }
 
-export function applyProfile(profile: CvProfile, lang: Locale): CvDoc {
+/** The portfolio content plus what the certificates prove. */
+function buildStudioCv(lang: Locale): CvDoc {
   const doc = buildBaseCv(lang)
+  doc.education = doc.education.map((e, i) => (ATTESTED_DEGREES[i] ? { ...e, degree: pick(ATTESTED_DEGREES[i], lang) } : e))
+  doc.experience = [
+    ...doc.experience.map((job) => {
+      const period = ATTESTED_PERIODS[job.key as ExperienceId]
+      return period ? { ...job, period: pick(period, lang) } : job
+    }),
+    ...EXTRA_EXPERIENCE.map((e) => ({ ...e, role: pick(e.role, lang), visible: false, bullets: [] })),
+  ]
+  doc.projects = [
+    ...doc.projects,
+    ...EXTRA_PROJECTS.map((p) => ({ key: p.key, visible: false, title: pick(p.title, lang), subtitle: pick(p.subtitle, lang), text: pick(p.text, lang), tech: "" })),
+  ]
+  return doc
+}
+
+export function applyProfile(profile: CvProfile, lang: Locale): CvDoc {
+  const doc = buildStudioCv(lang)
 
   doc.template = profile.template
   doc.density = profile.density

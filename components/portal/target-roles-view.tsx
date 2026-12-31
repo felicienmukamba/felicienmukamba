@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Link from "next/link"
-import { ArrowUpRight, BarChart3, Building2, Check, Code2, Copy, Cpu, FileText, Filter, FolderKanban, Heart, HeartHandshake, Layers, Search, ShieldCheck, Sparkles, UserCheck, Users, Wrench, Zap } from "lucide-react"
+import { ArrowUpRight, BarChart3, Building2, Check, Code2, Copy, Cpu, FileText, Filter, FolderArchive, FolderKanban, Heart, HeartHandshake, Layers, Search, ShieldCheck, Sparkles, UserCheck, Users, Wrench, Zap } from "lucide-react"
 import { CopyButton } from "@/components/kit/controls"
 import { KEY_ASSETS, PLATFORM_KEYWORDS, TARGET_CATEGORIES, type SectorId, type TargetCategory, type TargetRole } from "@/lib/portal/roles"
 import { cn } from "@/lib/utils"
@@ -326,6 +326,12 @@ function RoleCard({ role }: { role: TargetRole }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`/portal/dossier?poste=${role.id}`}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-[12px] font-medium text-foreground hover:bg-surface-2 transition-colors"
+          >
+            <FolderArchive className="size-3.5" aria-hidden /> Dossier complet
+          </Link>
           <Link
             href={`/portal/candidatures?role=${encodeURIComponent(role.title)}`}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-[12px] font-medium text-muted-foreground hover:bg-surface-2 hover:text-foreground transition-colors"

@@ -29,3 +29,5 @@ next-env.d.ts
 
 # prompt
 prompt
+# contacts and originals for the private portal: never publish (public repository)
+/private/

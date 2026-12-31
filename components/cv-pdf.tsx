@@ -1,6 +1,7 @@
 import { Document, Font, Image, Link, Page, StyleSheet, Text, View, pdf } from "@react-pdf/renderer"
 import type { ReactNode } from "react"
 import { buildBaseCv } from "@/lib/cv/base"
+import { portfolioHost, portfolioUrl } from "@/lib/cv/portfolio-url"
 import type { CvDoc, SectionId } from "@/lib/cv/types"
 import type { Locale } from "@/lib/i18n"
 import { site } from "@/lib/site"
@@ -275,7 +276,7 @@ function Section({ id, doc, s, layout, tone = "light" }: { id: SectionId; doc: C
 
 function ContactLine({ doc, s, tone = "light" }: { doc: CvDoc; s: Styles; tone?: Tone }) {
   const h = doc.header
-  const host = origin().replace(/^https?:\/\//, "")
+  const host = portfolioHost()
   const color = tone === "accent" ? s.onAccent : s.link
   const items: ReactNode[] = [
     <Link key="email" src={`mailto:${h.email}`} style={[color, s.contactItem]}>
@@ -296,7 +297,7 @@ function ContactLine({ doc, s, tone = "light" }: { doc: CvDoc; s: Styles; tone?:
   }
   if (h.showWebsite)
     items.push(
-      <Link key="web" src={`${origin()}/${doc.lang}`} style={[color, s.contactItem]}>
+      <Link key="web" src={`${portfolioUrl()}/${doc.lang}`} style={[color, s.contactItem]}>
         {host}
       </Link>,
     )

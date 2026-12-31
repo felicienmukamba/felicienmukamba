@@ -13,47 +13,64 @@ export type LetterConfig = {
   tone: LetterTone
   selectedAchievements: string[]
   selectedReferences: string[]
+  /** From the company address book; both optional. */
+  recipient?: string
+  address?: string
 }
 
 export const ACHIEVEMENTS_OPTIONS = [
   {
     id: "erm-ocha",
     label: "Certification Package ERM OCHA & REACH (Ehtools, PSEA, AAP, Échantillonnage)",
+    labelEn: "OCHA & REACH ERM package training (Ehtools, PSEA, AAP, sampling)",
     category: "ngo",
   },
   {
     id: "gevapom-schools",
     label: "Digitalisation de 8 écoles (GEVAPOM ASBL, 50+ enseignants formés, -60% temps administratif)",
+    labelEn: "Digitization of 8 schools (GEVAPOM ASBL, 50+ teachers trained, 60% less administrative time)",
     category: "ngo",
   },
   {
     id: "unicef-peace",
     label: "Jeune Ambassadeur de la Paix UNICEF (Dialogue communautaire, médiation locale)",
+    labelEn: "UNICEF Youth Peace Ambassador (community dialogue, local mediation)",
     category: "ngo",
   },
   {
     id: "soside-platforms",
     label: "Fondateur SOSIDE COMPANY SAS (3 plateformes B2B livrées, adoption 100%, microservices)",
+    labelEn: "Founder of SOSIDE COMPANY SAS (3 B2B platforms delivered, 100% adoption, microservices)",
     category: "tech",
+  },
+  {
+    id: "soside-suite",
+    label: "Écosystème SOSIDE : 6 plateformes en ligne (écoles, commerces, ONG, mines, IA, e-commerce)",
+    labelEn: "SOSIDE ecosystem: 6 live platforms (schools, retail, NGOs, mining, AI, e-commerce)",
+    category: "both",
   },
   {
     id: "pgcc-biometrics",
     label: "Plateforme biométrique PGCC (Chiffrement AES-256-GCM, <200ms, 10 000+ dossiers)",
+    labelEn: "PGCC biometric platform (AES-256-GCM encryption, <200ms, 10,000+ records)",
     category: "tech",
   },
   {
     id: "hms-ums",
     label: "Logiciel hospitalier HMS & SaaS universitaire UMS (Multi-tenant, HL7/FHIR)",
+    labelEn: "HMS hospital software and UMS university SaaS (multi-tenant, HL7/FHIR)",
     category: "tech",
   },
   {
     id: "maago-pos",
     label: "Caisse & Marketplace Maago (Offline-first, 3 devises, multi-wallets)",
+    labelEn: "Maago point of sale and marketplace (offline-first, 3 currencies, multiple wallets)",
     category: "tech",
   },
   {
     id: "gdsc-devfest",
     label: "Lead GDSC & DevFest KIVU 2023 (Organisation générale, 200+ développeurs, 20+ ateliers)",
+    labelEn: "GDSC Lead and DevFest KIVU 2023 (lead organizer, 200+ developers, 20+ workshops)",
     category: "both",
   },
 ]
@@ -81,9 +98,9 @@ LinkedIn: linkedin.com/in/felicien-mukamba-5b49ab252/
 
 ${today}
 
-To: The Hiring Team / Recruitment Committee
+To: ${config.recipient || "The Hiring Team / Recruitment Committee"}
 ${org}
-${loc}
+${config.address || loc}
 
 Subject: Application for the position of ${config.roleTitle}
 
@@ -99,7 +116,7 @@ ${
 
 Key contributions I bring to ${org} include:
 ${config.selectedAchievements
-  .map((id) => ACHIEVEMENTS_OPTIONS.find((a) => a.id === id)?.label)
+  .map((id) => ACHIEVEMENTS_OPTIONS.find((a) => a.id === id)?.labelEn)
   .filter(Boolean)
   .map((label) => `• ${label}`)
   .join("\n")}
@@ -131,9 +148,9 @@ LinkedIn : linkedin.com/in/felicien-mukamba-5b49ab252/
 
 Bukavu, le ${today}
 
-À l'attention de l'équipe de recrutement
+À l'attention de ${config.recipient || "l'équipe de recrutement"}
 ${org}
-${loc}
+${config.address || loc}
 
 Objet : Candidature au poste de ${config.roleTitle}
 

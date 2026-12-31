@@ -64,7 +64,7 @@ proxy.ts                    Redirects `/` to the visitor's language
 
 ## Private portal (`/portal`)
 
-A password-protected area with the **CV studio**: pick a profile (Big Tech, AI Engineer, Project Manager, Startup, NGO — IT & digital transformation, NGO — Data / M&E…), switch language, then edit everything — layout (modern, classic ATS, coloured sidebar), accent colour, photo, sections and their order, every experience bullet, projects, skills, references. It also scores a pasted job offer against the CV, ranks the profiles for that offer, saves named versions in the browser and exports PDF, JSON or plain text.
+A password-protected area with the **CV studio**: pick a profile (Big Tech, AI Engineer, Project Manager, Startup, NGO — IT & digital transformation, NGO — Data / M&E…), switch language, then edit everything — layout (modern, classic ATS, coloured sidebar), accent colour, photo, sections and their order, every experience bullet, projects, skills, references. It also scores a pasted job offer against the CV, ranks the profiles for that offer, saves named versions in the browser and exports PDF, Word, JSON or plain text.
 
 | What                         | Where                                      |
 | ---------------------------- | ------------------------------------------ |
@@ -72,6 +72,16 @@ A password-protected area with the **CV studio**: pick a profile (Big Tech, AI E
 | Account name + password hash | `lib/portal/credentials.ts`                |
 | CV model / PDF templates     | `lib/cv/*`, `components/cv-pdf.tsx`        |
 | Studio UI                    | `components/portal/cv-studio.tsx`          |
+
+### Application files, documents and companies
+
+- **Dossiers** (`/portal/dossier`): pick an application or a target role, check the letter, and export everything as one ZIP (single PDF to send, plus each piece in PDF and Word) or as a single PDF. Code: `lib/portal/dossier.ts`, `lib/cv/docx.ts`, `lib/portal/merge-pdf.ts`.
+- **Documents** (`/portal/documents`): diplomas and certificates, kept in the browser (IndexedDB).
+- **Entreprises** (`/portal/entreprises`): contact sheets, kept in the browser (localStorage), JSON export and import. They fill the addressee of the letters.
+
+**This repository is public.** Félicien chose to publish his own documents: they are in `documents/*.pdf`, ship with the site, and the portal copies them into the browser through `/portal/prive/documents` (session required). To add one, drop the PDF there and give it a title in `KNOWN` (`lib/portal/documents.ts`). Never put other people's data there: names of pupils, contacts, logins. Contacts stay in `private/companies.json`, which git ignores; on the deployed site, import that JSON once from the Entreprises page.
+
+SOSIDE's products on the CVs are in `lib/cv/soside.ts`; `documents/09-projets-soside.pdf` presents them. Update both when a product goes online or offline.
 
 ### Setting it up
 

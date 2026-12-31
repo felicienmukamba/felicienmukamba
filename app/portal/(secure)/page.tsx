@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowUpRight, Award, Building2, ChevronRight, Compass, FileText, FolderKanban, HeartHandshake, Layers, MessageSquare, Palette, Shapes, Sparkles, UserCheck, Waves, Zap } from "lucide-react"
+import { ArrowUpRight, Award, BookUser, Building2, ChevronRight, Compass, FileBadge, FileText, FolderArchive, FolderKanban, HeartHandshake, Layers, MessageSquare, Palette, Shapes, Sparkles, UserCheck, Waves, Zap } from "lucide-react"
 import { ReferencesManager } from "@/components/portal/references-manager"
 import { TargetRolesView } from "@/components/portal/target-roles-view"
 import { TrainingsView } from "@/components/portal/trainings-view"
@@ -37,7 +37,7 @@ export default async function PortalHome() {
         </p>
 
         {/* Quick stat cards */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <Link
             href="/portal/candidatures"
             className="card flex flex-col justify-between rounded-2xl p-4 transition-colors hover:border-accent/40"
@@ -51,6 +51,54 @@ export default async function PortalHome() {
             <div className="mt-3">
               <p className="text-[14px] font-semibold">Candidatures</p>
               <p className="text-[12px] text-muted-foreground">Pipeline & relances</p>
+            </div>
+          </Link>
+
+          <Link
+            href="/portal/dossier"
+            className="card flex flex-col justify-between rounded-2xl p-4 transition-colors hover:border-accent/40"
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid size-9 place-items-center rounded-xl bg-accent/15 text-accent">
+                <FolderArchive className="size-4" aria-hidden />
+              </span>
+              <ChevronRight className="size-4 text-subtle-foreground" aria-hidden />
+            </div>
+            <div className="mt-3">
+              <p className="text-[14px] font-semibold">Dossiers</p>
+              <p className="text-[12px] text-muted-foreground">Tout exporter pour un poste</p>
+            </div>
+          </Link>
+
+          <Link
+            href="/portal/documents"
+            className="card flex flex-col justify-between rounded-2xl p-4 transition-colors hover:border-accent/40"
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid size-9 place-items-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                <FileBadge className="size-4" aria-hidden />
+              </span>
+              <ChevronRight className="size-4 text-subtle-foreground" aria-hidden />
+            </div>
+            <div className="mt-3">
+              <p className="text-[14px] font-semibold">Mes documents</p>
+              <p className="text-[12px] text-muted-foreground">Diplômes & attestations</p>
+            </div>
+          </Link>
+
+          <Link
+            href="/portal/entreprises"
+            className="card flex flex-col justify-between rounded-2xl p-4 transition-colors hover:border-accent/40"
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid size-9 place-items-center rounded-xl bg-blue-500/15 text-blue-400">
+                <BookUser className="size-4" aria-hidden />
+              </span>
+              <ChevronRight className="size-4 text-subtle-foreground" aria-hidden />
+            </div>
+            <div className="mt-3">
+              <p className="text-[14px] font-semibold">Entreprises</p>
+              <p className="text-[12px] text-muted-foreground">Adresses & contacts</p>
             </div>
           </Link>
 
@@ -98,7 +146,7 @@ export default async function PortalHome() {
             </div>
             <div className="mt-3">
               <p className="text-[14px] font-semibold">{cvProfiles.length} Profils CV</p>
-              <p className="text-[12px] text-muted-foreground">Export PDF & ATS</p>
+              <p className="text-[12px] text-muted-foreground">Export PDF, Word & ATS</p>
             </div>
           </Link>
 
