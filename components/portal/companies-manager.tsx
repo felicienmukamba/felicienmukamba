@@ -7,7 +7,8 @@ import { Button, CopyButton, Field, Panel, Segmented, TextArea, TextInput } from
 import { downloadText } from "@/lib/kit/download"
 import { COMPANY_FIELDS, companyAddress, companyRecipient, findCompany, isCompanyList, loadCompanies, mergeCompanies, type Company } from "@/lib/portal/companies"
 import { STORAGE_KEYS, readStored, writeStored } from "@/lib/portal/storage"
-import { INITIAL_APPLICATIONS, type ApplicationEntry } from "@/lib/portal/tracker"
+import { loadApplications } from "@/lib/portal/applications"
+import type { ApplicationEntry } from "@/lib/portal/tracker"
 
 export function useCompanies() {
   const [companies, setCompanies] = useState<Company[]>([])
@@ -136,7 +137,7 @@ export function CompaniesManager({ initialName }: { initialName?: string }) {
   const [applications, setApplications] = useState<ApplicationEntry[]>([])
   const input = useRef<HTMLInputElement>(null)
 
-  useEffect(() => setApplications(readStored<ApplicationEntry[]>(STORAGE_KEYS.applications) ?? INITIAL_APPLICATIONS), [])
+  useEffect(() => setApplications(loadApplications()), [])
 
   // "/portal/entreprises?nom=…" opens that sheet, or a new one with the name filled in.
   useEffect(() => {

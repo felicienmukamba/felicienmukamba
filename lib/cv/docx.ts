@@ -234,7 +234,7 @@ export function referencesToDocx(refs: ReferencePerson[], lang: "fr" | "en"): Pr
     [
       new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun(title)] }),
       text(site.fullName, { color: MUTED, after: 200 }),
-      ...refs.flatMap((r) => [subheading(r.name), text(`${r.role}, ${r.organization}`, { after: 0, keepNext: true }), text(r.cvContact, { color: MUTED, after: 160 })]),
+      ...refs.flatMap((r) => [subheading(r.name), text(`${r.role}, ${r.organization}`, { after: 0, keepNext: true }), ...(lang === "fr" ? [text(`Lien professionnel : ${r.relationship}`, { after: 0, keepNext: true })] : []), text(r.cvContact, { color: MUTED, after: 160 })]),
     ],
     { title, lang, accent: INK, size: 22 },
   )

@@ -16,6 +16,9 @@ export type LetterConfig = {
   /** From the company address book; both optional. */
   recipient?: string
   address?: string
+  /** Reference of the vacancy notice, and a paragraph written for it (French letters). */
+  reference?: string
+  focus?: string
 }
 
 export const ACHIEVEMENTS_OPTIONS = [
@@ -152,16 +155,17 @@ Bukavu, le ${today}
 ${org}
 ${config.address || loc}
 
-Objet : Candidature au poste de ${config.roleTitle}
+Objet : Candidature au poste de ${config.roleTitle}${config.reference ? ` (réf. ${config.reference})` : ""}
 
 ${salutation}
 
-C'est avec un vif intérêt que je vous soumets ma candidature pour le poste de ${config.roleTitle} au sein de ${org}. Diplômé en Informatique de Gestion (Institut Supérieur Pédagogique de Bukavu), ingénieur full-stack et fondateur de SOSIDE COMPANY SAS, j'allie une maîtrise pointue de l'ingénierie des systèmes d'information à une solide expérience pratique des opérations de terrain et de la gestion de données en contexte complexe.
+C'est avec un vif intérêt que je vous soumets ma candidature pour le poste de ${config.roleTitle} au sein ${/^[aeiouyéèê]/i.test(org) ? "d'" : "de "}${org}. Diplômé en Informatique de Gestion (Institut Supérieur Pédagogique de Bukavu), ingénieur full-stack et fondateur de SOSIDE COMPANY SAS, j'allie une maîtrise pointue de l'ingénierie des systèmes d'information à une solide expérience pratique des opérations de terrain et de la gestion de données en contexte complexe.
 
 ${
-  isTech
+  config.focus ??
+  (isTech
     ? `Concepteur de plateformes distribuées sécurisées (identité biométrique PGCC sous chiffrement militaire AES-256-GCM, logiciel hospitalier HMS, SaaS universitaire UMS et caisse offline-first Maago), je développe des backends robustes (Java/Spring Boot, Python/Django, PostgreSQL) et des interfaces web modernes et performantes (Next.js, React, Tailwind CSS). Mon travail est guidé par l'exigence de la maintenabilité, de la scalabilité et du respect des délais de livraison.`
-    : `Certifié sur le nouveau package d'Évaluation Rapide Multisectorielle (ERM) conjointement facilité par OCHA et REACH Initiative, je maîtrise l'intégralité de la chaîne de gestion de l'information humanitaire : conception des outils de collecte (KoboToolbox, Ehtools), échantillonnage statistique, nettoyage automatisé (Python/Pandas, Excel avancé), création de tableaux de bord décisionnels (Power BI) et intégration stricte des indicateurs transversaux de redevabilité (AAP) et de protection (PSEA).`
+    : `Certifié sur le nouveau package d'Évaluation Rapide Multisectorielle (ERM) conjointement facilité par OCHA et REACH Initiative, je maîtrise l'intégralité de la chaîne de gestion de l'information humanitaire : conception des outils de collecte (KoboToolbox, Ehtools), échantillonnage statistique, nettoyage automatisé (Python/Pandas, Excel avancé), création de tableaux de bord décisionnels (Power BI) et intégration stricte des indicateurs transversaux de redevabilité (AAP) et de protection (PSEA).`)
 }
 
 Parmi les réalisations probantes que je souhaite mettre au service de vos équipes :

@@ -4,7 +4,7 @@ import type { ZipEntry } from "@/lib/kit/zip"
 import { companyAddress, type Company } from "./companies"
 import { PORTAL_REFERENCES, type ReferencePerson } from "./directory"
 import { CATEGORY_ORDER, DOCUMENT_CATEGORIES, type StoredDocument } from "./documents"
-import { STATUS_META, type ApplicationEntry } from "./tracker"
+import { STATUS_META, formatDeadline, type ApplicationEntry } from "./tracker"
 
 export type DossierInput = {
   roleTitle: string
@@ -53,6 +53,7 @@ export async function buildSinglePdf(input: DossierInput): Promise<Blob> {
 
 function memo(input: DossierInput) {
   const { application: app, company: c } = input
+  const offer = app?.offer
   return import("@/lib/cv/docx").then(({ memoToDocx }) =>
     memoToDocx(`${input.roleTitle}${input.companyName ? ` — ${input.companyName}` : ""}`, [
       {
@@ -63,6 +64,16 @@ function memo(input: DossierInput) {
           ["Date d'envoi", app?.dateApplied],
           ["Lien de l'offre", app?.offerUrl],
           ["Notes", app?.notes],
+          ["Référence", offer?.reference],
+          ["Date limite", offer && [formatDeadline(offer.deadline), offer.deadlineNote].filter(Boolean).join(". ")],
+          ["Contrat", offer?.contract],
+          ["Formulaire", offer?.applyUrl],
+          ["E-mail de candidature", offer?.email],
+          ["Objet exact de l'e-mail", offer?.subject],
+          ["À faire", offer?.steps.join(" ")],
+          ["Documents demandés", offer?.documents.join(" ; ")],
+          ["Profil demandé", offer?.requirements?.join(" ; ")],
+          ["À savoir", offer?.watch?.join(" ")],
         ],
       },
       {

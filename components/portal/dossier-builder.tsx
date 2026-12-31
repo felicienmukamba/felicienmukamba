@@ -6,9 +6,11 @@ import { CircleAlert, CircleCheck, FileText, FolderArchive, LoaderCircle, Pencil
 import { Button, Field, Panel, Segmented, Select, TextArea, TextInput, ToggleRow } from "@/components/kit/controls"
 import { CompanyDetails, CompanyForm, useCompanies } from "@/components/portal/companies-manager"
 import { DocumentPicker, pickedDocuments, useDocuments } from "@/components/portal/document-picker"
+import { OfferDetails } from "@/components/portal/offer-details"
 import { applyProfile } from "@/lib/cv/apply"
 import type { CvDoc } from "@/lib/cv/types"
 import { downloadBlob } from "@/lib/kit/download"
+import { loadApplications } from "@/lib/portal/applications"
 import { companyAddress, companyRecipient, findCompany } from "@/lib/portal/companies"
 import { PORTAL_REFERENCES } from "@/lib/portal/directory"
 import { formatSize } from "@/lib/portal/documents"
@@ -17,7 +19,7 @@ import { generateCoverLetter, type LetterTone } from "@/lib/portal/letters"
 import { cvProfiles } from "@/lib/portal/profiles"
 import { TARGET_CATEGORIES } from "@/lib/portal/roles"
 import { STORAGE_KEYS, readStored, useStored } from "@/lib/portal/storage"
-import { INITIAL_APPLICATIONS, type ApplicationEntry } from "@/lib/portal/tracker"
+import { byDeadline, type ApplicationEntry } from "@/lib/portal/tracker"
 
 const ROLES = TARGET_CATEGORIES.flatMap((c) => c.roles)
 const ACHIEVEMENTS = {
@@ -56,7 +58,7 @@ export function DossierBuilder({ applicationId, roleId }: { applicationId?: stri
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null)
 
   useEffect(() => {
-    const list = readStored<ApplicationEntry[]>(STORAGE_KEYS.applications) ?? INITIAL_APPLICATIONS
+    const list = loadApplications().sort(byDeadline)
     setApplications(list)
     setSavedCvs({ draft: readStored<SavedCv>(STORAGE_KEYS.cvDraft), versions: readStored<SavedCv[]>(STORAGE_KEYS.cvVersions) ?? [] })
     if (list.some((a) => a.id === applicationId)) setTarget(`app:${applicationId}`)
@@ -103,14 +105,16 @@ export function DossierBuilder({ applicationId, roleId }: { applicationId?: stri
         location: application?.location ?? "",
         lang,
         tone,
-        selectedAchievements: ACHIEVEMENTS[sector],
+        selectedAchievements: application?.offer?.letter?.achievements ?? ACHIEVEMENTS[sector],
         selectedReferences: referenceIds,
         recipient: companyRecipient(company),
         address: companyAddress(company),
+        reference: application?.offer?.reference,
+        focus: application?.offer?.letter?.focus,
       }),
     // `referenceIds` is a fresh array on each render: compare its content.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [roleTitle, sector, companyName, application?.location, lang, tone, referenceIds.join(), company],
+    [roleTitle, sector, companyName, application, lang, tone, referenceIds.join(), company],
   )
   const letter = settings.letter ?? generated
 
@@ -190,6 +194,7 @@ export function DossierBuilder({ applicationId, roleId }: { applicationId?: stri
             </Field>
           )}
           {application?.notes && <p className="rounded-lg bg-surface-2 p-3 text-[12.5px]">{application.notes}</p>}
+          {application?.offer && <OfferDetails application={application} />}
         </Panel>
 
         <Panel

@@ -81,6 +81,8 @@ A password-protected area with the **CV studio**: pick a profile (Big Tech, AI E
 
 **This repository is public.** Félicien chose to publish his own documents: they are in `documents/*.pdf`, ship with the site, and the portal copies them into the browser through `/portal/prive/documents` (session required). To add one, drop the PDF there and give it a title in `KNOWN` (`lib/portal/documents.ts`). Never put other people's data there: names of pupils, contacts, logins. Contacts stay in `private/companies.json`, which git ignores; on the deployed site, import that JSON once from the Entreprises page.
 
+Open vacancies are in `lib/portal/offers.ts`: deadline, how to apply, exact e-mail subject, documents, letter paragraph. Read each notice at its source first. A browser that already has applications receives each new offer once (`lib/portal/applications.ts`): edits are kept and deleted offers stay deleted. Only public recruitment details go there.
+
 SOSIDE's products on the CVs are in `lib/cv/soside.ts`; `documents/09-projets-soside.pdf` presents them. Update both when a product goes online or offline.
 
 ### Setting it up

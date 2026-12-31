@@ -1,5 +1,25 @@
 export type ApplicationStatus = "draft" | "applied" | "interview" | "offer" | "rejected"
 
+/** What the vacancy notice says, and how to answer it. */
+export type OfferInfo = {
+  reference?: string
+  /** Employer's local time: "2027-01-04" or "2027-01-11T17:00". */
+  deadline: string
+  deadlineNote?: string
+  contract?: string
+  requirements?: string[]
+  documents: string[]
+  /** Online form, or e-mail with the exact subject line. */
+  applyUrl?: string
+  email?: string
+  subject?: string
+  steps: string[]
+  watch?: string[]
+  verifiedOn?: string
+  /** Paragraph of the letter written for this offer, and the achievements to list. */
+  letter?: { focus: string; achievements: string[] }
+}
+
 export type ApplicationEntry = {
   id: string
   roleTitle: string
@@ -12,7 +32,31 @@ export type ApplicationEntry = {
   offerUrl?: string
   referencesProvided?: string[]
   notes?: string
+  offer?: OfferInfo
   updatedAt: number
+}
+
+const deadlineDate = (deadline: string) => new Date(deadline.includes("T") ? deadline : `${deadline}T23:59`)
+
+export function formatDeadline(deadline: string): string {
+  const date = deadlineDate(deadline)
+  const day = date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })
+  return deadline.includes("T") ? `${day}, ${date.getHours()} h${date.getMinutes() ? ` ${String(date.getMinutes()).padStart(2, "0")}` : ""}` : day
+}
+
+/** "J-4", "Dernier jour" or "Date passée". */
+export function deadlineState(deadline: string, now = new Date()): { label: string; urgent: boolean; over: boolean } {
+  const end = deadlineDate(deadline)
+  if (end < now) return { label: "Date passée", urgent: false, over: true }
+  const midnight = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  const days = Math.round((midnight(end) - midnight(now)) / 86_400_000)
+  return { label: days === 0 ? "Dernier jour" : `J-${days}`, urgent: days <= 5, over: false }
+}
+
+/** Nearest open deadline first; entries without a deadline, then expired ones, at the end. */
+export function byDeadline(a: ApplicationEntry, b: ApplicationEntry): number {
+  const rank = (e: ApplicationEntry) => (!e.offer ? 1 : deadlineState(e.offer.deadline).over ? 2 : 0)
+  return rank(a) - rank(b) || (a.offer && b.offer ? deadlineDate(a.offer.deadline).getTime() - deadlineDate(b.offer.deadline).getTime() : 0)
 }
 
 export const STATUS_META: Record<
@@ -70,6 +114,12 @@ export const INITIAL_APPLICATIONS: ApplicationEntry[] = [
     cvProfileId: "ngo-bdd-se",
     referencesProvided: ["Bivunga Missy (GEVAPOM)", "MUHINDO Dieudonné (Aumsoft)", "Prof. Mbilizi (ISP)"],
     notes: "Date limite : 3 janvier 2027, 16 h 30 (heure de Goma). Dépôt par le formulaire en ligne uniquement, un seul PDF de 10 Mo maximum. À joindre : copies des diplômes et attestations de service.",
+    offer: {
+      deadline: "2027-01-03T16:30",
+      deadlineNote: "Heure de Goma.",
+      documents: ["Lettre de motivation et CV", "Copies des diplômes", "Attestations de service"],
+      steps: ["Exportez « Un seul PDF » de 10 Mo maximum.", "Déposez-le par le formulaire en ligne de l'annonce, pas par e-mail."],
+    },
     updatedAt: Date.now(),
   },
   {

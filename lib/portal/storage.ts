@@ -5,8 +5,10 @@ import { useCallback, useEffect, useState } from "react"
 /** Everything typed in the portal stays in this browser, under these keys. */
 export const STORAGE_KEYS = {
   applications: "fm-portal:applications",
+  applicationsSeeded: "fm-portal:applications-seeded",
   companies: "fm-portal:companies",
   companiesSeeded: "fm-portal:companies-seeded",
+  companiesFromOffers: "fm-portal:companies-from-offers",
   documentsSeeded: "fm-portal:documents-seeded",
   dossiers: "fm-portal:dossiers",
   annexes: "fm-cv-studio:annexes",

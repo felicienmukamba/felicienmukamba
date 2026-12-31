@@ -1,4 +1,5 @@
 import { slugify } from "@/lib/kit/download"
+import { OFFER_COMPANIES } from "./offers"
 import { STORAGE_KEYS, readStored, writeStored } from "./storage"
 
 /** Contact sheet of a company or NGO. Stored in the browser only, never in the repository. */
@@ -66,8 +67,24 @@ export function mergeCompanies(current: Company[], incoming: Company[]): Company
   return [...incoming, ...current.filter((c) => !ids.has(c.id) && !names.has(slugify(c.name)))]
 }
 
-/** Reads the address book, filling it once from `private/companies.json` when the server has that file. */
+/** The address book, with the organisations of the open offers. */
 export async function loadCompanies(): Promise<Company[]> {
+  return addOfferCompanies(await loadAddressBook())
+}
+
+/** Each organisation is added once: a sheet typed by hand wins, and a deleted one does not come back. */
+function addOfferCompanies(companies: Company[]): Company[] {
+  const received = readStored<unknown>(STORAGE_KEYS.companiesFromOffers)
+  const done = new Set<string>(Array.isArray(received) ? received : [])
+  const waiting = OFFER_COMPANIES.filter((c) => !done.has(c.id))
+  if (!waiting.length) return companies
+  const merged = [...companies, ...waiting.filter((c) => !findCompany(companies, c.name))]
+  if (writeStored(STORAGE_KEYS.companies, merged)) writeStored(STORAGE_KEYS.companiesFromOffers, [...done, ...waiting.map((c) => c.id)])
+  return merged
+}
+
+/** Fills the address book once from `private/companies.json` when the server has that file. */
+async function loadAddressBook(): Promise<Company[]> {
   const stored = readStored<Company[]>(STORAGE_KEYS.companies)
   if (readStored<boolean>(STORAGE_KEYS.companiesSeeded)) return stored ?? []
   try {

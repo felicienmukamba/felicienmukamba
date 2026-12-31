@@ -32,13 +32,15 @@ import {
 import { Button, CopyButton, Field, Panel, TextInput } from "@/components/kit/controls"
 import { downloadText } from "@/lib/kit/download"
 import { CompanyDetails, useCompanies } from "@/components/portal/companies-manager"
+import { DeadlineBadge, OfferDetails } from "@/components/portal/offer-details"
 import { findCompany } from "@/lib/portal/companies"
 import { PORTAL_REFERENCES } from "@/lib/portal/directory"
 import { cvProfiles } from "@/lib/portal/profiles"
 import { TARGET_CATEGORIES } from "@/lib/portal/roles"
+import { DEFAULT_APPLICATIONS, loadApplications } from "@/lib/portal/applications"
 import {
-  INITIAL_APPLICATIONS,
   STATUS_META,
+  byDeadline,
   type ApplicationEntry,
   type ApplicationStatus,
 } from "@/lib/portal/tracker"
@@ -78,19 +80,8 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
 
   // Load from LocalStorage
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (stored) {
-        const parsed = JSON.parse(stored) as ApplicationEntry[]
-        setApplications(parsed)
-      } else {
-        setApplications(INITIAL_APPLICATIONS)
-      }
-    } catch {
-      setApplications(INITIAL_APPLICATIONS)
-    } finally {
-      setIsLoaded(true)
-    }
+    setApplications(loadApplications())
+    setIsLoaded(true)
   }, [])
 
   // Persist to LocalStorage
@@ -207,7 +198,7 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
 
   const handleResetToDefault = () => {
     if (confirm("Réinitialiser le suivi avec les candidatures de démonstration ?")) {
-      saveApplications(INITIAL_APPLICATIONS)
+      saveApplications(DEFAULT_APPLICATIONS)
     }
   }
 
@@ -237,7 +228,7 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
   // Filtered List
   const filteredApps = useMemo(() => {
     const q = search.trim().toLowerCase()
-    return applications.filter((app) => {
+    return [...applications].sort(byDeadline).filter((app) => {
       const matchSector = selectedSector === "all" || app.sector === selectedSector
       const matchStatus = selectedStatus === "all" || app.status === selectedStatus
       const matchSearch =
@@ -479,6 +470,7 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
                       <td className="py-3 px-4">
                         <p className="font-semibold text-foreground">{app.roleTitle}</p>
                         <p className="text-[11.5px] text-muted-foreground">{app.company}</p>
+                        {app.offer && app.status === "draft" && <DeadlineBadge deadline={app.offer.deadline} />}
                       </td>
                       <td className="py-3 px-4">
                         <span
@@ -684,6 +676,12 @@ export function ApplicationsTracker({ initialRoleTitle }: { initialRoleTitle?: s
                 </div>
               )}
 
+              {editingApp?.offer && (
+                <div className="rounded-xl border border-line p-3">
+                  <OfferDetails application={editingApp} />
+                </div>
+              )}
+
               {/* Location & Status */}
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Lieu">
@@ -836,8 +834,9 @@ function ApplicationCard({
         >
           {isTech ? "Tech" : "ONG"}
         </span>
+        {app.offer && app.status === "draft" && <DeadlineBadge deadline={app.offer.deadline} />}
 
-        <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100">
+        <div className="ml-auto flex items-center gap-1 opacity-80 group-hover:opacity-100">
           <button
             type="button"
             onClick={onEdit}

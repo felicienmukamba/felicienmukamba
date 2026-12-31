@@ -52,6 +52,7 @@ export function renderReferences(refs: ReferencePerson[], lang: "fr" | "en"): Pr
           <View key={r.id} style={s.person} wrap={false}>
             <Text style={s.subject}>{r.name}</Text>
             <Text>{`${r.role}, ${r.organization}`}</Text>
+            {lang === "fr" && <Text>{`Lien professionnel : ${r.relationship}`}</Text>}
             <Text style={s.muted}>{r.cvContact}</Text>
           </View>
         ))}
